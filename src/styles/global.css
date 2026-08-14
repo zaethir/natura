@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-deep: #0f1712;
+  --bg-forest: #1a2b1f;
+  --bg-panel: rgba(24, 36, 28, 0.92);
+  --bg-panel-border: #3d5a44;
+
+  /* Panel frame material. Depth comes from the double border and the inset
+     well, never from a shadow — see the panel style guide. */
+  --panel-fill: #18241c;
+  --panel-well: #101a13;
+  --frame-bark: #241c13;
+  --frame-edge: #4a3a28;
+  --frame-rule: #7d6930;
+  --frame-rule-focus: #c9a84c;
+  --rule: #2f4a37;
+
+  /* Text */
+  --text-primary: #e8efe3;
+  --text-muted: #a8b8a0;
+  --text-faint: #6f8069;
+
+  /* Accents */
+  --accent-gold: #c9a84c;
+  --accent-gold-dim: #7d6930;
+  --accent-moss: #6b9b5e;
+  --accent-amber: #d4a056;
+  --danger: #c45c5c;
+
+  /* Resources */
+  --res-hp: #a8483c;
+  --res-sp: #4a7fa8;
+  --res-xp: #c9a84c;
+
+  /* Rarity. Nothing outside item names, slot borders and tooltips may use
+     these five, so rarity always reads as rarity. */
+  --rarity-common: #b9c4b2;
+  --rarity-uncommon: #6b9b5e;
+  --rarity-rare: #4f86b8;
+  --rarity-epic: #9b6bc4;
+  --rarity-fabled: #d4a056;
+
+  /* Geometry */
+  --shadow: none;
+  --radius: 3px;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 10px;
+  --space-5: 16px;
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-deep);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--bg-panel-border);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #4f7d47;
+  border-color: #8fbf82;
+  color: #f4fff0;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #5d9053;
+}
+
+.btn-danger {
+  background: #6b2e2e;
+  border-color: #c45c5c;
+  color: #ffd6d6;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #7e3838;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--accent-moss);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--bg-panel-border);
+  color: var(--text-primary);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.link-button {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--accent-amber);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.link-button:hover {
+  color: var(--accent-gold);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field span {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--bg-panel-border);
+  background: var(--panel-well);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.field input:focus {
+  outline: 2px solid rgba(107, 155, 94, 0.55);
+  outline-offset: 1px;
+}
+
+.form-error {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius);
+  background: rgba(196, 92, 92, 0.15);
+  border: 1px solid rgba(196, 92, 92, 0.45);
+  color: #ffb3b3;
+}
+
+.section-label {
+  margin: 0 0 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.stat-grid.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat-cell {
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius);
+  background: var(--panel-well);
+  border: 1px solid var(--rule);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--accent-gold);
+}
+
+.advantage-list,
+.skill-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.advantage-list li,
+.skill-list li {
+  margin-bottom: 0.45rem;
+}
+
+.skill-list li strong {
+  display: block;
+  color: var(--accent-amber);
+}
+
+.skill-list li span {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 720px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

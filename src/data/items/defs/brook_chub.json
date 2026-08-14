@@ -1,0 +1,10 @@
+{
+  "id": "brook_chub",
+  "name": "Brook Chub",
+  "description": "Silver, wriggling, and already regretting the shore.",
+  "glyph": "🐟",
+  "rarity": "common",
+  "stack": 20,
+  "material": true,
+  "consumable": true
+}

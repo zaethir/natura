@@ -1,0 +1,25 @@
+{
+  "id": "slime",
+  "name": "Slime",
+  "glyph": "🟢",
+  "hp": 16,
+  "str": 4,
+  "agi": 5,
+  "toughness": 3,
+  "will": 2,
+  "speed": 4,
+  "evade": 12,
+  "xp": 12,
+  "gold": 2,
+  "damage": "1d4",
+  "spitDamage": "1d3",
+  "moves": [
+    { "id": "strike", "weight": 4 },
+    { "id": "spit", "weight": 2 },
+    { "id": "idle", "weight": 1 }
+  ],
+  "drops": [
+    { "itemId": "slime_jelly", "faceMin": 1, "faceMax": 16, "qty": "1" },
+    { "itemId": "moss_tuft", "faceMin": 17, "faceMax": 20, "qty": "1" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "bent_lockpick",
+  "name": "Bent Lockpick",
+  "description": "Someone already failed with this one.",
+  "glyph": "📌",
+  "rarity": "common",
+  "stack": 10,
+  "key": true
+}

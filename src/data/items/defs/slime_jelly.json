@@ -1,0 +1,9 @@
+{
+  "id": "slime_jelly",
+  "name": "Slime Jelly",
+  "description": "Still wobbles. Do not leave it on the satchel cloth.",
+  "glyph": "🟢",
+  "rarity": "common",
+  "stack": 50,
+  "material": true
+}

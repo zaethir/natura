@@ -1,0 +1,9 @@
+{
+  "id": "stick",
+  "name": "Stick",
+  "description": "It's a stick, duh.",
+  "glyph": "🪾",
+  "rarity": "common",
+  "stack": 10,
+  "material": true
+}

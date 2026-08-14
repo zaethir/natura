@@ -1,0 +1,9 @@
+{
+  "id": "trail_ration",
+  "name": "Trail Ration",
+  "description": "Dry, salty, and older than it admits.",
+  "glyph": "🍖",
+  "rarity": "common",
+  "stack": 20,
+  "consumable": true
+}

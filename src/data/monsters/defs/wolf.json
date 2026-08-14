@@ -1,0 +1,26 @@
+{
+  "id": "wolf",
+  "name": "Wolf",
+  "glyph": "🐺",
+  "hp": 20,
+  "str": 7,
+  "agi": 6,
+  "toughness": 2,
+  "will": 2,
+  "speed": 6,
+  "evade": 14,
+  "xp": 20,
+  "gold": 10,
+  "damage": "1d5",
+  "moves": [
+    {
+      "id": "strike",
+      "weight": 1
+    },
+    {
+      "id": "idle",
+      "weight": 1
+    }
+  ],
+  "drops": []
+}

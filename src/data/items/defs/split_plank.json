@@ -1,0 +1,12 @@
+{
+  "id": "split_plank",
+  "name": "Split Plank",
+  "description": "Better than an empty hand. Barely.",
+  "glyph": "🛡️",
+  "rarity": "common",
+  "stack": 1,
+  "slot": "offhand",
+  "bonuses": {
+    "toughness": 1
+  }
+}

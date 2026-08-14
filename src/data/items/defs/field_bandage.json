@@ -1,0 +1,9 @@
+{
+  "id": "field_bandage",
+  "name": "Field Bandage",
+  "description": "Boiled cloth. It will do.",
+  "glyph": "🩹",
+  "rarity": "common",
+  "stack": 10,
+  "consumable": true
+}

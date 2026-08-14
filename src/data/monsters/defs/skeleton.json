@@ -1,0 +1,23 @@
+{
+  "id": "skeleton",
+  "name": "Skeleton",
+  "glyph": "💀",
+  "hp": 22,
+  "str": 8,
+  "agi": 6,
+  "toughness": 6,
+  "will": 4,
+  "speed": 5,
+  "evade": 13,
+  "xp": 20,
+  "gold": 6,
+  "damage": "1d6",
+  "moves": [
+    { "id": "strike", "weight": 5 },
+    { "id": "idle", "weight": 1 }
+  ],
+  "drops": [
+    { "itemId": "old_bone", "faceMin": 1, "faceMax": 16, "qty": "1" },
+    { "itemId": "copper_key", "faceMin": 17, "faceMax": 20, "qty": "1" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "moss_tuft",
+  "name": "Moss Tuft",
+  "description": "Still damp. Smells like the clearing.",
+  "glyph": "🌱",
+  "rarity": "common",
+  "stack": 50,
+  "material": true
+}

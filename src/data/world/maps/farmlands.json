@@ -1,0 +1,1112 @@
+{
+  "id": "farmlands",
+  "name": "Farmlands",
+  "width": 16,
+  "height": 12,
+  "tileSize": 32,
+  "spawn": {
+    "x": 6,
+    "y": 6
+  },
+  "edges": {
+    "north": {
+      "mapId": "moss_clearing",
+      "blocked": false
+    },
+    "south": {
+      "mapId": null,
+      "blocked": true
+    },
+    "east": {
+      "mapId": null,
+      "blocked": true
+    },
+    "west": {
+      "mapId": null,
+      "blocked": true
+    }
+  },
+  "ground": [
+    [
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:path",
+      "tile:path",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:path",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:farmland",
+      "tile:farmland",
+      "tile:path",
+      "tile:path",
+      "tile:farmland",
+      "tile:farmland",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:forest",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:farmland",
+      "tile:farmland",
+      "tile:path",
+      "tile:path",
+      "tile:farmland",
+      "tile:farmland",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:farmland",
+      "tile:farmland",
+      "tile:path",
+      "tile:path",
+      "tile:farmland",
+      "tile:farmland",
+      "tile:plains",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:path",
+      "tile:path",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:path",
+      "tile:path",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:grass_dark"
+    ],
+    [
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:path",
+      "tile:path",
+      "tile:path",
+      "tile:path",
+      "tile:path",
+      "tile:path",
+      "tile:plains",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:grass_dark"
+    ],
+    [
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:farmland",
+      "tile:farmland",
+      "tile:path",
+      "tile:path",
+      "tile:farmland",
+      "tile:farmland",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest"
+    ],
+    [
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:farmland",
+      "tile:farmland",
+      "tile:path",
+      "tile:path",
+      "tile:farmland",
+      "tile:farmland",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:path",
+      "tile:path",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:path",
+      "tile:path",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest"
+    ]
+  ],
+  "collision": [
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  ],
+  "objects": [
+    {
+      "id": "fl-31",
+      "assetId": "location:farm",
+      "x": 11,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "fl-32",
+      "assetId": "prop:wheat",
+      "x": 3,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "fl-33",
+      "assetId": "prop:wheat",
+      "x": 4,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "fl-34",
+      "assetId": "prop:wheat",
+      "x": 3,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "fl-38",
+      "assetId": "prop:wheat",
+      "x": 4,
+      "y": 8,
+      "layer": 1
+    },
+    {
+      "id": "fl-39",
+      "assetId": "prop:wheat",
+      "x": 3,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-374e0363",
+      "assetId": "prop:tree",
+      "x": 11,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-61bc5d7b",
+      "assetId": "prop:tree",
+      "x": 12,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-297e474a",
+      "assetId": "prop:pine",
+      "x": 2,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-d098eb15",
+      "assetId": "prop:pine",
+      "x": 1,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-4c1f1a89",
+      "assetId": "prop:pine",
+      "x": 1,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-7efa8be1",
+      "assetId": "prop:pine",
+      "x": 2,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-3a8ba750",
+      "assetId": "prop:pine",
+      "x": 11,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-f6daba8e",
+      "assetId": "prop:pine",
+      "x": 10,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-9d7ae5b4",
+      "assetId": "prop:pine",
+      "x": 12,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-d02b5a3a",
+      "assetId": "prop:pine",
+      "x": 12,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-d615fdd5",
+      "assetId": "prop:tree",
+      "x": 1,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-da80fc5b",
+      "assetId": "prop:tree",
+      "x": 1,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-346df671",
+      "assetId": "prop:tree",
+      "x": 2,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-0aa767a2",
+      "assetId": "prop:tree",
+      "x": 0,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-5ad037a5",
+      "assetId": "prop:tree",
+      "x": 0,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-c0ce3bde",
+      "assetId": "prop:tree",
+      "x": 0,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-02f5c619",
+      "assetId": "prop:tree",
+      "x": 13,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-5446e9c2",
+      "assetId": "prop:tree",
+      "x": 14,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-7a119bcc",
+      "assetId": "prop:tree",
+      "x": 15,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-ddb9f5d5",
+      "assetId": "prop:tree",
+      "x": 14,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-0159597b",
+      "assetId": "prop:tree",
+      "x": 13,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-67a6f5cb",
+      "assetId": "prop:tree",
+      "x": 14,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-bb5185c9",
+      "assetId": "prop:tree",
+      "x": 15,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-b0ea2ba9",
+      "assetId": "prop:tree",
+      "x": 12,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-3aa25d52",
+      "assetId": "prop:tree",
+      "x": 14,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-6f80a728",
+      "assetId": "prop:tree",
+      "x": 13,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-512ef422",
+      "assetId": "prop:tree",
+      "x": 15,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-8c9729b5",
+      "assetId": "prop:pine",
+      "x": 14,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-7e5e2e4f",
+      "assetId": "prop:pine",
+      "x": 13,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-955920ef",
+      "assetId": "prop:pine",
+      "x": 13,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-8bfceb98",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-e1f238f7",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-3b983cdb",
+      "assetId": "prop:pine",
+      "x": 13,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-a582b1e6",
+      "assetId": "prop:pine",
+      "x": 12,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-a643dc57",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-cc61aa57",
+      "assetId": "prop:pine",
+      "x": 14,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-3a062b8d",
+      "assetId": "prop:pine",
+      "x": 0,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-acf9c4bf",
+      "assetId": "prop:pine",
+      "x": 0,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-564bbe0b",
+      "assetId": "prop:tree",
+      "x": 11,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-bc5d03d4",
+      "assetId": "prop:tree",
+      "x": 14,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-aa6b0e11",
+      "assetId": "prop:tree",
+      "x": 13,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-9296cef2",
+      "assetId": "prop:tree",
+      "x": 15,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-d8f419b7",
+      "assetId": "prop:pine",
+      "x": 12,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-6fa8d152",
+      "assetId": "prop:pine",
+      "x": 13,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-6074bf90",
+      "assetId": "prop:pine",
+      "x": 12,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-423980bb",
+      "assetId": "prop:pine",
+      "x": 14,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-f1b6e2d2",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-a57e7c54",
+      "assetId": "prop:pine",
+      "x": 14,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-5c2f84ce",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 8,
+      "layer": 1
+    },
+    {
+      "id": "obj-8a8d75d6",
+      "assetId": "prop:pine",
+      "x": 14,
+      "y": 6,
+      "layer": 1
+    },
+    {
+      "id": "obj-c51a90b3",
+      "assetId": "prop:pine",
+      "x": 13,
+      "y": 6,
+      "layer": 1
+    },
+    {
+      "id": "obj-dc2e77e2",
+      "assetId": "prop:tree",
+      "x": 13,
+      "y": 7,
+      "layer": 1
+    },
+    {
+      "id": "obj-94232efd",
+      "assetId": "prop:tree",
+      "x": 15,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-6886cf65",
+      "assetId": "prop:tree",
+      "x": 3,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-ae9824fb",
+      "assetId": "prop:tree",
+      "x": 8,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-72c0c139",
+      "assetId": "prop:tree",
+      "x": 9,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-b49becfc",
+      "assetId": "prop:tree",
+      "x": 10,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-f1012216",
+      "assetId": "prop:tree",
+      "x": 11,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-97f8b692",
+      "assetId": "prop:tree",
+      "x": 11,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-15438227",
+      "assetId": "prop:tree",
+      "x": 12,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-7f2842c5",
+      "assetId": "prop:pine",
+      "x": 10,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-c0dadecb",
+      "assetId": "prop:pine",
+      "x": 9,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-9796f425",
+      "assetId": "prop:pine",
+      "x": 8,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-43f6021d",
+      "assetId": "prop:pine",
+      "x": 3,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-e1ce9f7e",
+      "assetId": "prop:pine",
+      "x": 4,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-21fc3a13",
+      "assetId": "prop:tree",
+      "x": 4,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-9eb5751d",
+      "assetId": "prop:tree",
+      "x": 7,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-11437288",
+      "assetId": "prop:wheat",
+      "x": 7,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-654ca1a9",
+      "assetId": "prop:wheat",
+      "x": 8,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-c5300130",
+      "assetId": "prop:wheat",
+      "x": 7,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-1620498c",
+      "assetId": "prop:fence",
+      "x": 3,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-2fa9a21f",
+      "assetId": "prop:fence",
+      "x": 4,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-57a6368c",
+      "assetId": "prop:fence",
+      "x": 7,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-c4ff73cc",
+      "assetId": "prop:fence",
+      "x": 8,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-9e2b9476",
+      "assetId": "prop:fence",
+      "x": 3,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-ebf41ff5",
+      "assetId": "prop:fence",
+      "x": 4,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-bcc6693b",
+      "assetId": "prop:fence",
+      "x": 7,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-f21321a9",
+      "assetId": "prop:fence",
+      "x": 8,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-8171a062",
+      "assetId": "prop:wheat",
+      "x": 7,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-29ffcc84",
+      "assetId": "prop:sign",
+      "x": 7,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-bacfdb68",
+      "assetId": "location:house",
+      "x": 10,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-3bb22807",
+      "assetId": "location:well",
+      "x": 12,
+      "y": 6,
+      "layer": 1
+    },
+    {
+      "id": "obj-e412cb68",
+      "assetId": "prop:log",
+      "x": 2,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-ed938ef4",
+      "assetId": "prop:log",
+      "x": 11,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-776a59c9",
+      "assetId": "prop:flower",
+      "x": 1,
+      "y": 6,
+      "layer": 1
+    },
+    {
+      "id": "obj-6600a860",
+      "assetId": "prop:flower",
+      "x": 11,
+      "y": 8,
+      "layer": 1
+    }
+  ],
+  "events": []
+}

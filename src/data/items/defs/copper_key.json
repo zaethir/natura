@@ -1,0 +1,10 @@
+{
+  "id": "copper_key",
+  "name": "Copper Key",
+  "description": "Warm from a pocket. Fits something nearby.",
+  "glyph": "🔑",
+  "rarity": "uncommon",
+  "stack": 1,
+  "key": true,
+  "quest": true
+}

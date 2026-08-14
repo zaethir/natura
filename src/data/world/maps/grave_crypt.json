@@ -1,0 +1,78 @@
+{
+  "id": "grave_crypt",
+  "name": "Mossy Crypt",
+  "width": 10,
+  "height": 8,
+  "tileSize": 32,
+  "spawn": { "x": 5, "y": 5 },
+  "edges": {
+    "north": { "mapId": null, "blocked": true },
+    "south": { "mapId": null, "blocked": true },
+    "east": { "mapId": null, "blocked": true },
+    "west": { "mapId": null, "blocked": true }
+  },
+  "ground": [
+    ["tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave","tile:cave","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave","tile:cave","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall"]
+  ],
+  "collision": [
+    [true,true,true,true,true,true,true,true,true,true],
+    [true,false,false,false,false,false,false,false,false,true],
+    [true,false,false,false,false,false,false,false,false,true],
+    [true,false,false,false,false,false,false,false,false,true],
+    [true,false,false,false,false,false,false,false,false,true],
+    [true,false,false,false,false,false,false,false,false,true],
+    [true,false,false,false,false,false,false,false,false,true],
+    [true,true,true,true,true,true,true,true,true,true]
+  ],
+  "objects": [
+    { "id": "gc-stairs", "assetId": "location:stairs_up", "x": 5, "y": 6, "layer": 2 },
+    { "id": "gc-chest", "assetId": "prop:chest", "x": 5, "y": 2, "layer": 1 },
+    { "id": "gc-bone-a", "assetId": "prop:bone", "x": 2, "y": 3, "layer": 1 },
+    { "id": "gc-bone-b", "assetId": "prop:bone", "x": 7, "y": 4, "layer": 1 },
+    { "id": "gc-web", "assetId": "prop:web", "x": 1, "y": 1, "layer": 1 },
+    { "id": "gc-torch", "assetId": "prop:torch", "x": 8, "y": 2, "layer": 1 }
+  ],
+  "events": [
+    {
+      "id": "ev-gc-arrive",
+      "type": "arrival",
+      "x": 5,
+      "y": 5,
+      "trigger": "enter",
+      "name": "crypt_mouth"
+    },
+    {
+      "id": "ev-gc-ascend",
+      "type": "warp",
+      "x": 5,
+      "y": 6,
+      "trigger": "interact",
+      "label": "Climb back up",
+      "mapId": "deep_woods",
+      "toX": 14,
+      "toY": 2,
+      "facing": "south"
+    },
+    {
+      "id": "ev-gc-chest",
+      "type": "loot",
+      "x": 5,
+      "y": 2,
+      "trigger": "interact",
+      "label": "Old coffer",
+      "once": true,
+      "emptyText": "Dust and splinters.",
+      "entries": [
+        { "itemId": "trail_ration", "faceMin": 1, "faceMax": 12, "qty": "1" },
+        { "itemId": "field_bandage", "faceMin": 13, "faceMax": 20, "qty": "1" }
+      ]
+    }
+  ]
+}

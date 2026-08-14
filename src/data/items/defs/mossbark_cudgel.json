@@ -1,0 +1,13 @@
+{
+  "id": "mossbark_cudgel",
+  "name": "Mossbark Cudgel",
+  "description": "A green branch that has not quite forgotten it was a tree.",
+  "glyph": "🪵",
+  "rarity": "uncommon",
+  "stack": 1,
+  "slot": "weapon",
+  "bonuses": {
+    "str": 2
+  },
+  "satchelH": 2
+}

@@ -1,0 +1,12 @@
+{
+  "id": "bound_boots",
+  "name": "Bound Boots",
+  "description": "Cloth wrapped around the ankle until it holds.",
+  "glyph": "🥾",
+  "rarity": "common",
+  "stack": 1,
+  "slot": "feet",
+  "bonuses": {
+    "agi": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "old_bone",
+  "name": "Old Bone",
+  "description": "Picked clean a long time ago. Still white enough to keep.",
+  "glyph": "🦴",
+  "rarity": "common",
+  "stack": 50,
+  "material": true
+}

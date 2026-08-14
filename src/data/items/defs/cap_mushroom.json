@@ -1,0 +1,10 @@
+{
+  "id": "cap_mushroom",
+  "name": "Cap Mushroom",
+  "description": "Edible if you are sure. You are not sure.",
+  "glyph": "🍄",
+  "rarity": "uncommon",
+  "stack": 20,
+  "material": true,
+  "consumable": true
+}

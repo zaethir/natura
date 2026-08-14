@@ -1,0 +1,11 @@
+{
+  "id": "crab",
+  "name": "Crab",
+  "description": "Those pincers look sharp.",
+  "glyph": "🦀",
+  "rarity": "common",
+  "stack": 20,
+  "consumable": true,
+  "material": true,
+  "satchelW": 2
+}

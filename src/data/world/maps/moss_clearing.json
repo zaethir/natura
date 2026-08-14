@@ -1,0 +1,1487 @@
+{
+  "id": "moss_clearing",
+  "name": "Moss Clearing",
+  "width": 16,
+  "height": 12,
+  "tileSize": 32,
+  "edges": {
+    "north": {
+      "mapId": "deep_woods",
+      "blocked": false
+    },
+    "south": {
+      "mapId": "farmlands",
+      "blocked": false
+    },
+    "east": {
+      "mapId": null,
+      "blocked": true
+    },
+    "west": {
+      "mapId": "standing_stones",
+      "blocked": false
+    }
+  },
+  "ground": [
+    [
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest_deep",
+      "tile:path",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep"
+    ],
+    [
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:path",
+      "tile:path",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep"
+    ],
+    [
+      "tile:forest_deep",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:path",
+      "tile:path",
+      "tile:dirt",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep"
+    ],
+    [
+      "tile:forest_deep",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:path",
+      "tile:dirt",
+      "tile:dirt",
+      "tile:dirt",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:sand",
+      "tile:sand",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest_deep"
+    ],
+    [
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:path",
+      "tile:dirt",
+      "tile:path",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:sand",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:sand",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:forest",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:path",
+      "tile:path",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:sand",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:sand",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:forest",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:sand",
+      "tile:sand",
+      "tile:sand",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest"
+    ],
+    [
+      "tile:forest_deep",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest"
+    ],
+    [
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:path",
+      "tile:path",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest_deep"
+    ],
+    [
+      "tile:forest_deep",
+      "tile:forest",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:path",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest_deep",
+      "tile:forest_deep"
+    ],
+    [
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:plains",
+      "tile:path",
+      "tile:plains",
+      "tile:grass_dark",
+      "tile:grass_dark",
+      "tile:forest",
+      "tile:forest",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep"
+    ],
+    [
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest",
+      "tile:plains",
+      "tile:plains",
+      "tile:path",
+      "tile:plains",
+      "tile:plains",
+      "tile:plains",
+      "tile:forest",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep",
+      "tile:forest_deep"
+    ]
+  ],
+  "collision": [
+    [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true
+    ],
+    [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true
+    ],
+    [
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true
+    ],
+    [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true
+    ],
+    [
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  ],
+  "objects": [
+    {
+      "id": "obj-pine-a",
+      "assetId": "prop:pine",
+      "x": 0,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-pine-b",
+      "assetId": "prop:pine",
+      "x": 1,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-pine-c",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-tree-a",
+      "assetId": "prop:tree",
+      "x": 0,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-tree-b",
+      "assetId": "prop:tree",
+      "x": 0,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-tree-c",
+      "assetId": "prop:tree",
+      "x": 1,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-pine-d",
+      "assetId": "prop:pine",
+      "x": 0,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-pine-e",
+      "assetId": "prop:pine",
+      "x": 1,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-tree-d",
+      "assetId": "prop:tree",
+      "x": 2,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-pine-g",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-tree-e",
+      "assetId": "prop:tree",
+      "x": 13,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-pine-h",
+      "assetId": "prop:pine",
+      "x": 14,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-camp",
+      "assetId": "location:camp",
+      "x": 5,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-rock-b",
+      "assetId": "prop:rock",
+      "x": 12,
+      "y": 8,
+      "layer": 1
+    },
+    {
+      "id": "obj-sign",
+      "assetId": "prop:sign",
+      "x": 7,
+      "y": 8,
+      "layer": 1
+    },
+    {
+      "id": "obj-flower-a",
+      "assetId": "prop:flower",
+      "x": 8,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-cave",
+      "assetId": "location:cave",
+      "x": 14,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-wolf",
+      "assetId": "monster:wolf",
+      "x": 11,
+      "y": 9,
+      "layer": 2
+    },
+    {
+      "id": "obj-c44f2657",
+      "assetId": "prop:pine",
+      "x": 0,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-943441eb",
+      "assetId": "prop:pine",
+      "x": 1,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-d1b3bb5c",
+      "assetId": "prop:pine",
+      "x": 2,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-070b2a9e",
+      "assetId": "prop:pine",
+      "x": 13,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-38866a42",
+      "assetId": "prop:pine",
+      "x": 14,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-896c79ae",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-63978a46",
+      "assetId": "prop:pine",
+      "x": 13,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-5fea3e3e",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-a58b5aa3",
+      "assetId": "prop:pine",
+      "x": 14,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-62848aba",
+      "assetId": "prop:pine",
+      "x": 14,
+      "y": 8,
+      "layer": 1
+    },
+    {
+      "id": "obj-e04036b3",
+      "assetId": "prop:pine",
+      "x": 14,
+      "y": 7,
+      "layer": 1
+    },
+    {
+      "id": "obj-b60c7ad4",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 7,
+      "layer": 1
+    },
+    {
+      "id": "obj-3b9db05c",
+      "assetId": "prop:pine",
+      "x": 13,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-37792495",
+      "assetId": "prop:pine",
+      "x": 12,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-0c95a3ca",
+      "assetId": "prop:pine",
+      "x": 12,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-de7c65c6",
+      "assetId": "prop:pine",
+      "x": 10,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-44a6a2d4",
+      "assetId": "prop:pine",
+      "x": 1,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-0fa542c1",
+      "assetId": "prop:pine",
+      "x": 0,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-c6ad4b58",
+      "assetId": "prop:pine",
+      "x": 2,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-218cae6f",
+      "assetId": "prop:pine",
+      "x": 0,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-054a4777",
+      "assetId": "prop:pine",
+      "x": 1,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-0cf97830",
+      "assetId": "prop:pine",
+      "x": 0,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-8fae1f6d",
+      "assetId": "prop:tree",
+      "x": 1,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-300183bf",
+      "assetId": "prop:tree",
+      "x": 0,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-4887ade4",
+      "assetId": "prop:tree",
+      "x": 13,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-89a6a8f3",
+      "assetId": "prop:tree",
+      "x": 12,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-590b5833",
+      "assetId": "prop:tree",
+      "x": 15,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-37b31fa6",
+      "assetId": "prop:tree",
+      "x": 15,
+      "y": 8,
+      "layer": 1
+    },
+    {
+      "id": "obj-96ccd549",
+      "assetId": "prop:tree",
+      "x": 13,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-bdae579d",
+      "assetId": "prop:tree",
+      "x": 14,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-efa66236",
+      "assetId": "prop:tree",
+      "x": 11,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-2d86f42d",
+      "assetId": "prop:tree",
+      "x": 12,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-90a861c8",
+      "assetId": "prop:tree",
+      "x": 15,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-0accbeb9",
+      "assetId": "prop:tree",
+      "x": 13,
+      "y": 8,
+      "layer": 1
+    },
+    {
+      "id": "obj-350a3f62",
+      "assetId": "prop:tree",
+      "x": 0,
+      "y": 6,
+      "layer": 1
+    },
+    {
+      "id": "obj-33cb5e49",
+      "assetId": "prop:palm",
+      "x": 10,
+      "y": 6,
+      "layer": 1
+    },
+    {
+      "id": "obj-0e073061",
+      "assetId": "prop:pine",
+      "x": 1,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-e1bcbf63",
+      "assetId": "prop:tree",
+      "x": 2,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-3017c52f",
+      "assetId": "prop:tree",
+      "x": 4,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-95a1a3a5",
+      "assetId": "prop:pine",
+      "x": 3,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-6339bbc0",
+      "assetId": "prop:pine",
+      "x": 0,
+      "y": 8,
+      "layer": 1
+    },
+    {
+      "id": "obj-2999dc1d",
+      "assetId": "prop:pine",
+      "x": 2,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-0310a4da",
+      "assetId": "prop:tree",
+      "x": 3,
+      "y": 11,
+      "layer": 1
+    },
+    {
+      "id": "obj-1387ce88",
+      "assetId": "prop:pine",
+      "x": 2,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-77b48890",
+      "assetId": "prop:pine",
+      "x": 10,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-00194538",
+      "assetId": "prop:flower",
+      "x": 10,
+      "y": 8,
+      "layer": 1
+    },
+    {
+      "id": "obj-8cad520d",
+      "assetId": "prop:campfire",
+      "x": 5,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-afe92670",
+      "assetId": "prop:chest",
+      "x": 11,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-d5a389ce",
+      "assetId": "prop:crate",
+      "x": 6,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-ecb8d143",
+      "assetId": "prop:log",
+      "x": 1,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "obj-c28a5dce",
+      "assetId": "prop:tree",
+      "x": 9,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-5908aade",
+      "assetId": "prop:pine",
+      "x": 8,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-7ff94d6a",
+      "assetId": "prop:pine",
+      "x": 9,
+      "y": 1,
+      "layer": 1
+    },
+    {
+      "id": "obj-044c5ff3",
+      "assetId": "monster:frog",
+      "x": 12,
+      "y": 6,
+      "layer": 2
+    },
+    {
+      "id": "obj-636a0e22",
+      "assetId": "monster:fish",
+      "x": 10,
+      "y": 5,
+      "layer": 2
+    },
+    {
+      "id": "obj-78e0bb25",
+      "assetId": "monster:crab",
+      "x": 11,
+      "y": 3,
+      "layer": 2
+    },
+    {
+      "id": "obj-c0812c03",
+      "assetId": "prop:tree",
+      "x": 6,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-994e3fc2",
+      "assetId": "prop:pine",
+      "x": 5,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-3859085a",
+      "assetId": "prop:pine",
+      "x": 7,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-fc63113f",
+      "assetId": "prop:pine",
+      "x": 10,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-94ca3a9d",
+      "assetId": "prop:tree",
+      "x": 12,
+      "y": 0,
+      "layer": 1
+    },
+    {
+      "id": "obj-192a4649",
+      "assetId": "monster:boar",
+      "x": 11,
+      "y": 1,
+      "layer": 2
+    },
+    {
+      "id": "obj-09bfdc03",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-2b50f45e",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-0b39809c",
+      "assetId": "prop:pine",
+      "x": 15,
+      "y": 6,
+      "layer": 1
+    },
+    {
+      "id": "obj-2ad2ccbf",
+      "assetId": "prop:tree",
+      "x": 15,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-8ff4f77e",
+      "assetId": "prop:tree",
+      "x": 13,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-0acb8ee9",
+      "assetId": "prop:tree",
+      "x": 11,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-466c6d2b",
+      "assetId": "prop:pine",
+      "x": 12,
+      "y": 3,
+      "layer": 1
+    },
+    {
+      "id": "obj-47cb4c06",
+      "assetId": "prop:sign",
+      "x": 13,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-8f3e1af7",
+      "assetId": "prop:rock",
+      "x": 3,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-4899aa51",
+      "assetId": "prop:flower",
+      "x": 2,
+      "y": 6,
+      "layer": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-mc-arrive-cave",
+      "type": "arrival",
+      "x": 14,
+      "y": 1,
+      "trigger": "enter",
+      "name": "clearing_cave"
+    },
+    {
+      "id": "ev-mc-cave",
+      "type": "warp",
+      "x": 14,
+      "y": 1,
+      "trigger": "interact",
+      "label": "Enter the cave",
+      "mapId": "cave_entrance",
+      "arrival": "cave_mouth",
+      "toX": 7,
+      "toY": 10,
+      "facing": "north"
+    },
+    {
+      "id": "ev-mc-sign-cave",
+      "type": "sign",
+      "x": 13,
+      "y": 2,
+      "trigger": "interact",
+      "label": "Read the marker",
+      "title": "Weathered Marker",
+      "text": "MOSS CLEARING — you are here.\n\nNorth, the Deep Woods. West, the Standing Stones. South, the Farmlands.\n\nThe cave mouth above was boarded up years ago. Whoever pulled the boards off did not put them back."
+    },
+    {
+      "id": "ev-mc-sign-road",
+      "type": "sign",
+      "x": 7,
+      "y": 8,
+      "trigger": "interact",
+      "label": "Read the signpost",
+      "title": "Signpost",
+      "text": "The road south runs down to the Farmlands. Mind the ruts.\n\nSomeone has scratched underneath, in a smaller hand: wolves after dark. Do not sleep on the road."
+    },
+    {
+      "id": "ev-mc-tent",
+      "type": "choice",
+      "x": 5,
+      "y": 4,
+      "trigger": "interact",
+      "label": "Use the tent",
+      "title": "Traveller's Tent",
+      "text": "Patched canvas, still dry inside. The bedroll has been aired recently, which means somebody means to come back for it.",
+      "choices": [
+        {
+          "label": "Make this your camp",
+          "action": {
+            "kind": "respawn",
+            "text": "You bank the fire and set your pack down by the flap. This is where you will return."
+          }
+        },
+        {
+          "label": "Leave it be",
+          "action": {
+            "kind": "close"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ev-mc-crate",
+      "type": "loot",
+      "x": 6,
+      "y": 2,
+      "trigger": "bump",
+      "label": "Open the crate",
+      "once": true,
+      "emptyText": "Splinters and damp straw. Nothing left.",
+      "entries": [
+        {
+          "itemId": "mossbark_cudgel",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1"
+        },
+        {
+          "itemId": "trail_ration",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "3"
+        },
+        {
+          "itemId": "bent_lockpick",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "2"
+        },
+        {
+          "itemId": "moss_tuft",
+          "faceMin": 5,
+          "faceMax": 20,
+          "qty": "1d2"
+        },
+        {
+          "itemId": "copper_key",
+          "faceMin": 16,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "obj-ae34436a",
+      "type": "loot",
+      "x": 11,
+      "y": 10,
+      "trigger": "bump",
+      "label": "Open the chest!",
+      "once": false,
+      "emptyText": "The crate is empty.",
+      "entries": [
+        {
+          "itemId": "trail_ration",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "3"
+        }
+      ]
+    },
+    {
+      "id": "ev-mc-flower-a",
+      "type": "gather",
+      "x": 8,
+      "y": 2,
+      "trigger": "bump",
+      "label": "Pick the flowers",
+      "skill": "forage",
+      "difficulty": 8,
+      "cooldownMs": 30000,
+      "failText": "The stems slip through your fingers.",
+      "busyText": "The patch is still closing over.",
+      "entries": [
+        {
+          "itemId": "daisy",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1"
+        },
+        {
+          "itemId": "moss_tuft",
+          "faceMin": 12,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "ev-mc-flower-b",
+      "type": "gather",
+      "x": 10,
+      "y": 8,
+      "trigger": "bump",
+      "label": "Pick the flowers",
+      "skill": "forage",
+      "difficulty": 8,
+      "cooldownMs": 30000,
+      "failText": "The stems slip through your fingers.",
+      "busyText": "The patch is still closing over.",
+      "entries": [
+        {
+          "itemId": "daisy",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "ev-mc-flower-c",
+      "type": "gather",
+      "x": 2,
+      "y": 6,
+      "trigger": "bump",
+      "label": "Pick the flowers",
+      "skill": "forage",
+      "difficulty": 8,
+      "cooldownMs": 30000,
+      "failText": "The stems slip through your fingers.",
+      "busyText": "The patch is still closing over.",
+      "entries": [
+        {
+          "itemId": "daisy",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "ev-mc-log",
+      "type": "gather",
+      "x": 1,
+      "y": 9,
+      "trigger": "bump",
+      "label": "Break the log",
+      "skill": "woodcut",
+      "difficulty": 10,
+      "cooldownMs": 30000,
+      "failText": "The wood holds. Your hands sting.",
+      "busyText": "The log is still settling.",
+      "entries": [
+        {
+          "itemId": "kindling",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1d3"
+        }
+      ]
+    },
+    {
+      "id": "ev-mc-rock-a",
+      "type": "gather",
+      "x": 3,
+      "y": 4,
+      "trigger": "bump",
+      "label": "Chip the rock",
+      "skill": "mine",
+      "difficulty": 10,
+      "cooldownMs": 30000,
+      "failText": "A spark, then nothing.",
+      "busyText": "The stone is still ringing.",
+      "entries": [
+        {
+          "itemId": "river_pebble",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1d2"
+        }
+      ]
+    },
+    {
+      "id": "ev-mc-rock-b",
+      "type": "gather",
+      "x": 12,
+      "y": 8,
+      "trigger": "bump",
+      "label": "Chip the rock",
+      "skill": "mine",
+      "difficulty": 10,
+      "cooldownMs": 30000,
+      "failText": "A spark, then nothing.",
+      "busyText": "The stone is still ringing.",
+      "entries": [
+        {
+          "itemId": "river_pebble",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1d2"
+        }
+      ]
+    },
+    {
+      "id": "obj-48dd9eac",
+      "type": "encounter",
+      "x": 5,
+      "y": 6,
+      "trigger": "enter",
+      "label": "Slime patch",
+      "monsterId": "slime",
+      "chance": 30,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "obj-42535744",
+      "type": "encounter",
+      "x": 7,
+      "y": 5,
+      "trigger": "enter",
+      "label": "Slime patch",
+      "monsterId": "slime",
+      "chance": 30,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "obj-fa0c81e6",
+      "type": "encounter",
+      "x": 3,
+      "y": 1,
+      "trigger": "enter",
+      "label": "Slime patch",
+      "monsterId": "slime",
+      "chance": 30,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "obj-55424fb3",
+      "type": "encounter",
+      "x": 3,
+      "y": 10,
+      "trigger": "enter",
+      "label": "Slime patch",
+      "monsterId": "slime",
+      "chance": 30,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "obj-1330c4c4",
+      "type": "encounter",
+      "x": 14,
+      "y": 4,
+      "trigger": "enter",
+      "label": "Slime patch",
+      "monsterId": "slime",
+      "chance": 30,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "obj-d11bf2f3",
+      "type": "encounter",
+      "x": 9,
+      "y": 7,
+      "trigger": "enter",
+      "label": "Slime patch",
+      "monsterId": "slime",
+      "chance": 30,
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "obj-4fc3e7a2",
+      "type": "battle",
+      "x": 11,
+      "y": 1,
+      "trigger": "interact",
+      "label": "Fight",
+      "monsterId": "boar",
+      "text": "The mother boar looks furious, you're too close to her young!"
+    },
+    {
+      "id": "obj-34cddc7d",
+      "type": "battle",
+      "x": 11,
+      "y": 9,
+      "trigger": "interact",
+      "label": "Fight",
+      "monsterId": "wolf",
+      "text": "If you want that chest, you're gonna have to go through this guy. And he has a tiny leg sticking out of the side of his mouth."
+    },
+    {
+      "id": "obj-63e1da9d",
+      "type": "gather",
+      "x": 11,
+      "y": 3,
+      "trigger": "bump",
+      "label": "Harvest",
+      "skill": "forage",
+      "difficulty": 4,
+      "cooldownMs": 30000,
+      "failText": "All you get a pincer to the finger.",
+      "busyText": "The crabs have all scuttled away.",
+      "entries": [
+        {
+          "itemId": "crab",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "obj-1d00db50",
+      "type": "gather",
+      "x": 12,
+      "y": 6,
+      "trigger": "bump",
+      "label": "Harvest",
+      "skill": "forage",
+      "difficulty": 6,
+      "cooldownMs": 30000,
+      "failText": "Outhopped.",
+      "busyText": "Make sure you put it in a nice tank.",
+      "entries": [
+        {
+          "itemId": "frog",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
+    }
+  ]
+}

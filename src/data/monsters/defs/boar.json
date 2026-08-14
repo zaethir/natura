@@ -1,0 +1,26 @@
+{
+  "id": "boar",
+  "name": "Boar",
+  "glyph": "🐗",
+  "hp": 18,
+  "str": 6,
+  "agi": 5,
+  "toughness": 5,
+  "will": 2,
+  "speed": 4,
+  "evade": 10,
+  "xp": 15,
+  "gold": 4,
+  "damage": "1d5",
+  "moves": [
+    {
+      "id": "strike",
+      "weight": 1
+    },
+    {
+      "id": "idle",
+      "weight": 1
+    }
+  ],
+  "drops": []
+}

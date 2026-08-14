@@ -1,0 +1,570 @@
+/*
+ * Panel shell. Carved Bark frame, Bar title, glyph controls, corner grip.
+ * Depth is the 3px outer edge plus the 1px brass inner rule plus the dark
+ * inset well — never a shadow or a gradient.
+ */
+
+.panel-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.panel {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  padding: 3px;
+  border: 3px solid var(--frame-edge);
+  border-radius: var(--radius);
+  background: var(--frame-bark);
+  font-family: var(--font-body);
+  pointer-events: auto;
+  opacity: 0.85;
+  min-width: 220px;
+  min-height: 90px;
+}
+
+.panel.is-focused {
+  opacity: 1;
+}
+
+.panel-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--frame-rule);
+  background: var(--panel-fill);
+}
+
+.panel.is-focused .panel-inner {
+  border-color: var(--frame-rule-focus);
+}
+
+/* Title bar doubles as the drag handle, so it needs grabbable dead space. */
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 0 0 auto;
+  padding: var(--space-3) var(--space-2) var(--space-3) var(--space-3);
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel-well);
+  cursor: grab;
+  user-select: none;
+}
+
+.panel.is-dragging .panel-title {
+  cursor: grabbing;
+}
+
+.panel-title-mark {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  transform: rotate(45deg);
+  background: var(--accent-gold-dim);
+}
+
+.panel.is-focused .panel-title-mark {
+  background: var(--accent-gold);
+}
+
+.panel-title-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.panel-controls {
+  display: flex;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+}
+
+.panel-control {
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0 var(--space-2);
+  line-height: 1;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.panel-control:hover {
+  color: var(--text-primary);
+}
+
+.panel-control[data-action='close']:hover {
+  color: var(--danger);
+}
+
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-4);
+}
+
+.panel.is-collapsed .panel-body,
+.panel.is-collapsed .panel-grip {
+  display: none;
+}
+
+.panel.is-collapsed {
+  height: auto !important;
+  min-height: 0;
+}
+
+/* Two diagonal rules in the frame edge colour. */
+.panel-grip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+
+.panel-grip::before,
+.panel-grip::after {
+  content: '';
+  position: absolute;
+  right: 2px;
+  background: var(--frame-rule);
+}
+
+.panel-grip::before {
+  bottom: 2px;
+  width: 8px;
+  height: 1px;
+  transform: rotate(-45deg);
+  transform-origin: right bottom;
+}
+
+.panel-grip::after {
+  bottom: 6px;
+  width: 4px;
+  height: 1px;
+  transform: rotate(-45deg);
+  transform-origin: right bottom;
+}
+
+/* ------------------------------------------------------------------ *
+ * Panel content elements
+ * ------------------------------------------------------------------ */
+
+.panel-section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.panel-divider {
+  height: 1px;
+  background: var(--rule);
+  margin: var(--space-3) 0;
+}
+
+.panel-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.panel-portrait {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+  background: var(--panel-well);
+  border: 1px solid var(--rule);
+}
+
+.panel-identity-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.panel-identity-meta {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Micro meter: number for precision, fill for the shape of the build. */
+.stat-meter-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.stat-meter-value {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+}
+
+.stat-meter-track {
+  height: 3px;
+  margin-top: var(--space-1);
+  background: var(--panel-well);
+}
+
+.stat-meter-fill {
+  height: 100%;
+  background: var(--accent-gold);
+}
+
+/* Segmented resource bar. Notches are discrete so you can count hits. */
+.res-bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.res-bar-value {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  letter-spacing: 0;
+}
+
+.res-bar-track {
+  display: flex;
+  gap: 2px;
+  margin-top: var(--space-1);
+}
+
+.res-bar-notch {
+  flex: 1;
+  height: 8px;
+  background: var(--panel-well);
+  border: 1px solid var(--rule);
+}
+
+.res-bar.is-hp .res-bar-notch.is-filled {
+  background: var(--res-hp);
+  border-color: var(--res-hp);
+}
+
+.res-bar.is-compact .res-bar-notch {
+  height: 6px;
+}
+
+/*
+ * Outline cursor. One element covers lists, slot grids and loose items:
+ * hover is the same box at 40%, selection at full.
+ */
+.panel-list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.panel-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 3px var(--space-2);
+  border: 1px solid transparent;
+  font-size: 12px;
+  color: var(--text-primary);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.panel-row:hover {
+  border-color: rgba(201, 168, 76, 0.4);
+}
+
+.panel-row.is-selected {
+  border-color: var(--accent-gold);
+}
+
+.panel-row-trail {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.panel-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Message log. The list fills the body and scrolls itself so new lines
+   stay pinned to the bottom of the visible area. */
+.panel-body.is-log {
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.log-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.log-line {
+  padding: 2px 0 2px 8px;
+  border-left: 2px solid var(--rule);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.log-line.is-system {
+  color: var(--text-muted);
+}
+
+.log-line.is-travel {
+  border-left-color: var(--accent-gold);
+}
+
+.log-line.is-examine {
+  border-left-color: var(--accent-amber);
+}
+
+.log-line.is-loot {
+  border-left-color: var(--accent-moss);
+}
+
+.log-line.is-combat {
+  border-left-color: var(--res-hp);
+}
+
+.panel-body.is-bag {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.satchel-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--panel-well);
+  border-bottom: 1px solid var(--rule);
+}
+
+.satchel-token {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+}
+
+.satchel-token:hover,
+.satchel-token:focus-visible {
+  outline: 1px solid rgba(201, 168, 76, 0.4);
+  outline-offset: 0;
+}
+
+.satchel-token.is-dragging {
+  outline: 1px solid var(--accent-gold);
+  z-index: 50;
+}
+
+.satchel-token.is-common { border-color: color-mix(in srgb, var(--rarity-common) 35%, transparent); }
+.satchel-token.is-uncommon { border-color: color-mix(in srgb, var(--rarity-uncommon) 55%, transparent); }
+.satchel-token.is-rare { border-color: color-mix(in srgb, var(--rarity-rare) 55%, transparent); }
+.satchel-token.is-epic { border-color: color-mix(in srgb, var(--rarity-epic) 55%, transparent); }
+.satchel-token.is-fabled { border-color: color-mix(in srgb, var(--rarity-fabled) 55%, transparent); }
+
+.satchel-glyph {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: 22px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.satchel-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  min-width: 1.1rem;
+  padding: 0 3px;
+  background: var(--panel-fill);
+  border: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-size: 9px;
+  line-height: 1.2;
+  color: var(--text-primary);
+  pointer-events: none;
+}
+
+.satchel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  flex: 0 0 auto;
+}
+
+.satchel-count {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.satchel-count.is-full {
+  color: var(--accent-amber);
+}
+
+.satchel-hint {
+  margin-right: auto;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.item-tooltip {
+  position: fixed;
+  z-index: 80;
+  width: min(240px, calc(100vw - 16px));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--frame-rule);
+  background: #10140f;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.item-tooltip strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.item-tooltip strong.is-common { color: var(--rarity-common); }
+.item-tooltip strong.is-uncommon { color: var(--rarity-uncommon); }
+.item-tooltip strong.is-rare { color: var(--rarity-rare); }
+.item-tooltip strong.is-epic { color: var(--rarity-epic); }
+.item-tooltip strong.is-fabled { color: var(--rarity-fabled); }
+
+.item-tooltip-meta,
+.item-tooltip-stats {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.item-tooltip em {
+  display: block;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.item-tooltip-hint {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.panel-body.is-equipment {
+  padding: var(--space-4);
+}
+
+.equip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.equip-slot {
+  appearance: none;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) 0 var(--space-1);
+  border: 1px solid var(--rule);
+  background: var(--panel-well);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.equip-slot.is-empty {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.equip-slot:hover:not(.is-empty),
+.equip-slot:focus-visible:not(.is-empty) {
+  outline: 1px solid rgba(201, 168, 76, 0.4);
+  outline-offset: 0;
+}
+
+.equip-slot.is-common { border-color: var(--rarity-common); }
+.equip-slot.is-uncommon { border-color: var(--rarity-uncommon); }
+.equip-slot.is-rare { border-color: var(--rarity-rare); }
+.equip-slot.is-epic { border-color: var(--rarity-epic); }
+.equip-slot.is-fabled { border-color: var(--rarity-fabled); }
+
+.equip-glyph {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.equip-label {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}

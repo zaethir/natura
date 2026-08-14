@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "defaultMapId": "moss_clearing",
+  "tileSize": 32,
+  "assets": [],
+  "maps": [
+    "moss_clearing",
+    "deep_woods",
+    "farmlands",
+    "standing_stones",
+    "cave_entrance",
+    "damp_cave",
+    "grave_crypt"
+  ]
+}

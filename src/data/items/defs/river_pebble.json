@@ -1,0 +1,9 @@
+{
+  "id": "river_pebble",
+  "name": "River Pebble",
+  "description": "Smooth enough to skip. Heavy enough to throw.",
+  "glyph": "🪨",
+  "rarity": "common",
+  "stack": 50,
+  "material": true
+}

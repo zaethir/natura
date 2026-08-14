@@ -1,0 +1,63 @@
+.dialogue-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: var(--space-5);
+  padding-bottom: calc(var(--space-5) + 2.6rem);
+  background: rgba(8, 12, 9, 0.55);
+  pointer-events: auto;
+}
+
+.game-main > .dialogue-overlay {
+  position: absolute;
+}
+
+.dialogue-panel {
+  width: min(42rem, 100%);
+  padding: 1.1rem 1.3rem 1rem;
+  border: 2px solid var(--accent-gold, #c9a84c);
+  border-radius: 6px;
+  background: #1a1512;
+  color: var(--text-body, #e6ddcd);
+}
+
+.dialogue-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-gold, #c9a84c);
+}
+
+.dialogue-body p {
+  margin: 0 0 0.6rem;
+  line-height: 1.55;
+}
+
+.dialogue-body p:last-child {
+  margin-bottom: 0;
+}
+
+.dialogue-warning {
+  margin: 0.75rem 0 0;
+  color: var(--danger);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.dialogue-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.28);
+}
+
+.dialogue-choice {
+  min-width: 7rem;
+}

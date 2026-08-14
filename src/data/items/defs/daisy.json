@@ -1,0 +1,9 @@
+{
+  "id": "daisy",
+  "name": "Daisy",
+  "description": "A small white face that does not mind being picked.",
+  "glyph": "🌼",
+  "rarity": "common",
+  "stack": 50,
+  "material": true
+}

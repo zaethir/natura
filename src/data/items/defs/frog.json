@@ -1,0 +1,11 @@
+{
+  "id": "frog",
+  "name": "Frog",
+  "description": "It croaks sadly as you pick it up.",
+  "glyph": "🐸",
+  "rarity": "common",
+  "stack": 20,
+  "consumable": true,
+  "material": true,
+  "satchelW": 2
+}

@@ -1,0 +1,120 @@
+{
+  "id": "cave_entrance",
+  "name": "Cave Entrance",
+  "width": 16,
+  "height": 12,
+  "tileSize": 32,
+  "spawn": { "x": 7, "y": 10 },
+  "edges": {
+    "north": { "mapId": null, "blocked": true },
+    "south": { "mapId": null, "blocked": true },
+    "east": { "mapId": null, "blocked": true },
+    "west": { "mapId": null, "blocked": true }
+  },
+  "ground": [
+    ["tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave","tile:cave","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave","tile:cave","tile:gravel","tile:gravel","tile:cave","tile:cave","tile:cave","tile:gravel","tile:gravel","tile:cave","tile:cave","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave","tile:cave","tile:gravel","tile:gravel","tile:cave","tile:cave","tile:cave","tile:gravel","tile:gravel","tile:cave","tile:cave","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave","tile:cave","tile:cave","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave","tile:cave","tile:cave","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave_moss","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall"],
+    ["tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_moss","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall","tile:cave_wall"]
+  ],
+  "collision": [
+    [true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],
+    [true,true,true,true,true,true,true,false,false,true,true,true,true,true,true,true],
+    [true,true,true,true,true,false,false,false,false,false,true,true,true,true,true,true],
+    [true,true,true,false,false,false,false,false,false,false,false,false,true,true,true,true],
+    [true,true,false,false,false,true,false,false,false,false,false,false,false,true,true,true],
+    [true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true],
+    [true,true,false,false,false,false,false,false,false,false,false,false,false,true,true,true],
+    [true,true,false,false,false,false,false,false,false,false,true,false,false,true,true,true],
+    [true,true,true,false,false,false,false,false,false,false,false,false,true,true,true,true],
+    [true,true,true,true,false,false,false,false,false,false,false,true,true,true,true,true],
+    [true,true,true,true,true,false,false,false,false,false,true,true,true,true,true,true],
+    [true,true,true,true,true,true,true,false,true,true,true,true,true,true,true,true]
+  ],
+  "objects": [
+    { "id": "ce-01", "assetId": "location:cave", "x": 7, "y": 11, "layer": 2 },
+    { "id": "ce-02", "assetId": "location:stairs_down", "x": 7, "y": 1, "layer": 2 },
+    { "id": "ce-03", "assetId": "prop:torch", "x": 4, "y": 10, "layer": 1 },
+    { "id": "ce-04", "assetId": "prop:torch", "x": 10, "y": 10, "layer": 1 },
+    { "id": "ce-05", "assetId": "prop:torch", "x": 1, "y": 5, "layer": 1 },
+    { "id": "ce-06", "assetId": "prop:torch", "x": 13, "y": 6, "layer": 1 },
+    { "id": "ce-07", "assetId": "prop:stalagmite", "x": 5, "y": 4, "layer": 1 },
+    { "id": "ce-08", "assetId": "prop:stalagmite", "x": 10, "y": 7, "layer": 1 },
+    { "id": "ce-09", "assetId": "prop:web", "x": 11, "y": 3, "layer": 1 },
+    { "id": "ce-10", "assetId": "prop:web", "x": 8, "y": 1, "layer": 1 },
+    { "id": "ce-11", "assetId": "prop:mushroom", "x": 3, "y": 8, "layer": 1 },
+    { "id": "ce-12", "assetId": "prop:mushroom", "x": 11, "y": 8, "layer": 1 },
+    { "id": "ce-13", "assetId": "prop:bone", "x": 4, "y": 7, "layer": 1 },
+    { "id": "ce-14", "assetId": "prop:gem", "x": 10, "y": 5, "layer": 1 }
+  ],
+  "events": [
+    {
+      "id": "ev-ce-arrive-mouth",
+      "type": "arrival",
+      "x": 7,
+      "y": 10,
+      "trigger": "enter",
+      "name": "cave_mouth"
+    },
+    {
+      "id": "ev-ce-exit",
+      "type": "warp",
+      "x": 7,
+      "y": 11,
+      "trigger": "enter",
+      "label": "Back outside",
+      "mapId": "moss_clearing",
+      "arrival": "clearing_cave",
+      "toX": 14,
+      "toY": 1,
+      "facing": "south"
+    },
+    {
+      "id": "ev-ce-arrive-stairs",
+      "type": "arrival",
+      "x": 8,
+      "y": 1,
+      "trigger": "enter",
+      "name": "lower_stairs"
+    },
+    {
+      "id": "ev-ce-descend",
+      "type": "warp",
+      "x": 7,
+      "y": 1,
+      "trigger": "interact",
+      "label": "Go down",
+      "mapId": "damp_cave",
+      "arrival": "upper_stairs",
+      "toX": 4,
+      "toY": 3,
+      "facing": "south"
+    },
+    {
+      "id": "ev-ce-gem",
+      "type": "examine",
+      "x": 10,
+      "y": 5,
+      "trigger": "interact",
+      "label": "Inspect the seam",
+      "text": "A bright seam runs through the gravel, catching what little light reaches this far in. You have nothing on you that would cut it free."
+    },
+    {
+      "id": "ev-ce-mouth-look",
+      "type": "examine",
+      "x": 7,
+      "y": 9,
+      "trigger": "interact",
+      "label": "Look back",
+      "text": "Daylight reaches this far and no further. Behind you the passage climbs into the dark, and the air coming down it is a good deal colder."
+    }
+  ]
+}

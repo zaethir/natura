@@ -1,0 +1,94 @@
+{
+  "id": "damp_cave",
+  "name": "Damp Cave",
+  "width": 16,
+  "height": 12,
+  "tileSize": 32,
+  "spawn": { "x": 4, "y": 3 },
+  "edges": {
+    "north": { "mapId": null, "blocked": true },
+    "south": { "mapId": null, "blocked": true },
+    "east": { "mapId": null, "blocked": true },
+    "west": { "mapId": null, "blocked": true }
+  },
+  "ground": [
+    ["tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain"],
+    ["tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain"],
+    ["tile:mountain","tile:mountain","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain"],
+    ["tile:mountain","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain"],
+    ["tile:mountain","tile:cave","tile:cave","tile:cave","tile:stone","tile:stone","tile:cave","tile:cave","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain"],
+    ["tile:mountain","tile:cave","tile:cave","tile:cave","tile:stone","tile:stone","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:mountain","tile:mountain","tile:mountain","tile:mountain"],
+    ["tile:mountain","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:mountain","tile:mountain","tile:mountain","tile:cave","tile:cave","tile:cave","tile:mountain","tile:mountain"],
+    ["tile:mountain","tile:mountain","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:cave","tile:water_shallow","tile:cave","tile:mountain","tile:mountain"],
+    ["tile:mountain","tile:mountain","tile:mountain","tile:cave","tile:cave","tile:cave","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:cave","tile:cave","tile:water_shallow","tile:cave","tile:cave","tile:mountain"],
+    ["tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:cave","tile:cave","tile:cave","tile:cave","tile:cave","tile:mountain"],
+    ["tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:cave","tile:cave","tile:cave","tile:mountain","tile:mountain"],
+    ["tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain","tile:mountain"]
+  ],
+  "collision": [
+    [true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],
+    [true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],
+    [true,true,false,false,false,false,false,true,true,true,true,true,true,true,true,true],
+    [true,false,false,false,false,false,false,false,true,true,true,true,true,true,true,true],
+    [true,false,false,false,true,true,false,false,true,true,true,true,true,true,true,true],
+    [true,false,false,false,true,true,false,false,false,false,false,false,true,true,true,true],
+    [true,false,false,false,false,false,false,false,true,true,true,false,false,false,true,true],
+    [true,true,false,false,false,false,false,true,true,true,true,false,true,false,true,true],
+    [true,true,true,false,false,false,true,true,true,true,false,false,true,false,false,true],
+    [true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,true],
+    [true,true,true,true,true,true,true,true,true,true,true,false,false,false,true,true],
+    [true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]
+  ],
+  "objects": [
+    { "id": "dc-01", "assetId": "prop:rock", "x": 4, "y": 4, "layer": 1 },
+    { "id": "dc-02", "assetId": "prop:rock", "x": 5, "y": 4, "layer": 1 },
+    { "id": "dc-03", "assetId": "prop:rock", "x": 4, "y": 5, "layer": 1 },
+    { "id": "dc-04", "assetId": "prop:rock", "x": 5, "y": 5, "layer": 1 },
+    { "id": "dc-05", "assetId": "prop:mushroom", "x": 2, "y": 3, "layer": 1 },
+    { "id": "dc-06", "assetId": "prop:mushroom", "x": 3, "y": 8, "layer": 1 },
+    { "id": "dc-07", "assetId": "prop:bone", "x": 6, "y": 6, "layer": 1 },
+    { "id": "dc-08", "assetId": "prop:gem", "x": 13, "y": 9, "layer": 1 },
+    { "id": "dc-09", "assetId": "prop:bone", "x": 12, "y": 10, "layer": 1 },
+    { "id": "dc-10", "assetId": "location:stairs_up", "x": 4, "y": 2, "layer": 2 }
+  ],
+  "events": [
+    {
+      "id": "ev-dc-arrive",
+      "type": "arrival",
+      "x": 4,
+      "y": 3,
+      "trigger": "enter",
+      "name": "upper_stairs"
+    },
+    {
+      "id": "ev-dc-ascend",
+      "type": "warp",
+      "x": 4,
+      "y": 2,
+      "trigger": "interact",
+      "label": "Climb back up",
+      "mapId": "cave_entrance",
+      "arrival": "lower_stairs",
+      "toX": 8,
+      "toY": 1,
+      "facing": "south"
+    },
+    {
+      "id": "ev-dc-pool",
+      "type": "blocked_message",
+      "x": 12,
+      "y": 7,
+      "trigger": "bump",
+      "text": "The pool is black and a good deal colder than it looks. Something moves under the surface and is gone before you can name it."
+    },
+    {
+      "id": "ev-dc-bones",
+      "type": "examine",
+      "x": 12,
+      "y": 10,
+      "trigger": "interact",
+      "label": "Examine the bones",
+      "text": "Picked clean and stacked, not scattered. Someone or something tidied up down here."
+    }
+  ]
+}

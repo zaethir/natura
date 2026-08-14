@@ -1,0 +1,9 @@
+{
+  "id": "kindling",
+  "name": "Kindling",
+  "description": "Dry twigs snapped to length.",
+  "glyph": "🌿",
+  "rarity": "common",
+  "stack": 50,
+  "material": true
+}
