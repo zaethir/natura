@@ -1,0 +1,11 @@
+{
+  "id": "moss_clearing",
+  "name": "Moss Clearing",
+  "summary": "Slimes in the grass, boars in the scrub, wolves on the high faces. The Boar King is mythic — 1 in 10,000.",
+  "rows": [
+    { "monsterId": "slime" },
+    { "monsterId": "boar" },
+    { "monsterId": "wolf" },
+    { "monsterId": "boar_king" }
+  ]
+}

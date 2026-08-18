@@ -84,8 +84,16 @@ export function statMeter(label: string, value: number, cap: number): HTMLElemen
   return wrap
 }
 
+export function spriteWell(): HTMLElement {
+  const well = document.createElement('div')
+  well.className = 'sprite-well'
+  well.setAttribute('aria-hidden', 'true')
+  well.innerHTML = '<span class="sprite-well-head"></span><span class="sprite-well-body"></span>'
+  return well
+}
+
 export function resourceBar(options: {
-  kind: 'hp' | 'sp'
+  kind: 'hp' | 'sp' | 'xp'
   label: string
   current: number
   max: number

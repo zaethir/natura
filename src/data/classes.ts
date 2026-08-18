@@ -36,7 +36,7 @@ export const CLASSES: Record<ClassId, GameClass> = {
       sp: 14,
     },
     advantages: [
-      '+30% gold when selling items to shops',
+      '+30% Arc when selling items to shops',
       '+10% rare item find rate from merchants',
       'Reduced aggro — enemies less likely to target you',
       'Sturdy pack — +15% max HP from gear bonuses',
@@ -44,7 +44,7 @@ export const CLASSES: Record<ClassId, GameClass> = {
     skills: [
       { name: 'Haggle', description: 'Lower shop prices for one purchase' },
       { name: 'Pocket Sand', description: 'Blind foe, raise evasion briefly' },
-      { name: 'Liquidate', description: 'Convert junk into immediate gold' },
+      { name: 'Liquidate', description: 'Convert junk into immediate coin' },
     ],
   },
   troubadour: {
@@ -64,7 +64,7 @@ export const CLASSES: Record<ClassId, GameClass> = {
       sp: 28,
     },
     advantages: [
-      '+20% quest gold and item rewards',
+      '+20% quest coin and item rewards',
       '−10% shop buy prices',
       'High SP pool for frequent skill use',
       'Party-facing buffs scale with Will',

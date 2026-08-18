@@ -3,6 +3,7 @@ import { addToInventory, bagCapacity, DEFAULT_BAG_CAPACITY, removeQty } from './
 import type { EquipSlot, InventoryEntry } from './types'
 import { EQUIP_SLOT_ORDER } from './types'
 import type { Stats } from '../stats'
+import { STAT_LABELS } from '../stats'
 
 export type Equipment = Partial<Record<EquipSlot, InventoryEntry>>
 
@@ -86,6 +87,28 @@ export function unequipToBag(
 
 export function equippedSlots(equipment: Equipment): EquipSlot[] {
   return EQUIP_SLOT_ORDER.filter((slot) => equipment[slot])
+}
+
+export function wornBonusLine(equipment: Equipment | undefined): string {
+  const totals: Partial<Record<keyof Stats, number>> = {}
+  if (!equipment) return ''
+  for (const worn of Object.values(equipment)) {
+    if (!worn) continue
+    const bonuses = getItem(worn.itemId)?.bonuses
+    if (!bonuses) continue
+    for (const [stat, value] of Object.entries(bonuses)) {
+      if (!value) continue
+      const key = stat as keyof Stats
+      totals[key] = (totals[key] ?? 0) + value
+    }
+  }
+  return Object.entries(totals)
+    .filter(([, value]) => value)
+    .map(([stat, value]) => {
+      const label = STAT_LABELS[stat as keyof typeof STAT_LABELS] ?? stat
+      return `${label} ${value! > 0 ? '+' : ''}${value}`
+    })
+    .join(' · ')
 }
 
 export function applyEquipmentBonuses(base: Stats, equipment: Equipment | undefined): Stats {

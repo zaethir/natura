@@ -93,6 +93,7 @@ export class ShopEditorScreen implements Screen {
     this.on(root.querySelector('#goto-items-btn'), 'click', () => this.leave('admin-item-editor'))
     this.on(root.querySelector('#goto-monsters-btn'), 'click', () => this.leave('admin-monster-editor'))
     this.on(root.querySelector('#goto-quests-btn'), 'click', () => this.leave('admin-quest-editor'))
+    this.on(root.querySelector('#goto-encounters-btn'), 'click', () => this.leave('admin-encounter-editor'))
     this.on(root.querySelector('#back-game-btn'), 'click', () => this.leave('game'))
     this.on(root.querySelector('#new-shop-btn'), 'click', () => void this.handleNew())
     this.on(root.querySelector('#duplicate-shop-btn'), 'click', () => void this.handleDuplicate())
@@ -114,7 +115,7 @@ export class ShopEditorScreen implements Screen {
     })
   }
 
-  private leave(route: 'admin-map-editor' | 'admin-item-editor' | 'admin-monster-editor' | 'admin-quest-editor' | 'game'): void {
+  private leave(route: 'admin-map-editor' | 'admin-item-editor' | 'admin-monster-editor' | 'admin-quest-editor' | 'admin-encounter-editor' | 'game'): void {
     if (!this.confirmLeave()) return
     navigate(route)
   }

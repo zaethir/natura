@@ -1,0 +1,13 @@
+{
+  "id": "damp_cave",
+  "name": "Damp Cave",
+  "summary": "Bones and drip. The Grotto Spider is a boss event, not a table face.",
+  "rows": [
+    {
+      "monsterId": "skeleton"
+    },
+    {
+      "monsterId": "slime"
+    }
+  ]
+}

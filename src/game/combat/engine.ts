@@ -1,7 +1,9 @@
 import { CLASSES } from '../../data/classes'
 import { applyEquipmentBonuses } from '../../data/items/equipment'
+import { getItem } from '../../data/items/catalog'
 import { removeQty } from '../../data/items/inventory'
 import type { InventoryEntry } from '../../data/items/types'
+import { itemRestore } from '../../data/items/use'
 import type { EnemyMoveId, MonsterDef } from '../../data/monsters/types'
 import { currentHp, currentSp } from '../../data/vitals'
 import type { Character } from '../../storage/auth'
@@ -45,15 +47,8 @@ export interface CombatSnapshot {
   resolvingSlot: number | null
 }
 
-const ITEM_HEAL: Record<string, { hp?: number; sp?: number }> = {
-  field_bandage: { hp: 10 },
-  trail_ration: { hp: 6 },
-  cap_mushroom: { hp: 4 },
-  brook_chub: { hp: 5 },
-}
-
-export function combatHealFor(itemId: string): { hp?: number; sp?: number } | null {
-  return ITEM_HEAL[itemId] ?? null
+export function combatHealFor(itemId: string): { hp: number; sp: number } | null {
+  return itemRestore(getItem(itemId))
 }
 
 export function playerDamageDice(character: Character): string {
@@ -293,8 +288,8 @@ export class CombatEngine {
     if (!heal) return this.beat('player', '—', slot)
 
     this.inventory = removeQty(this.inventory, uid, 1)
-    const hpGain = heal.hp ?? 0
-    const spGain = heal.sp ?? 0
+    const hpGain = heal.hp
+    const spGain = heal.sp
     this.player.hp = Math.min(this.player.maxHp, this.player.hp + hpGain)
     this.player.sp = Math.min(this.player.maxSp, this.player.sp + spGain)
 

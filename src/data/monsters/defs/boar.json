@@ -2,6 +2,7 @@
   "id": "boar",
   "name": "Boar",
   "glyph": "🐗",
+  "rarity": "uncommon",
   "hp": 18,
   "str": 6,
   "agi": 5,
@@ -10,7 +11,7 @@
   "speed": 4,
   "evade": 10,
   "xp": 15,
-  "gold": 4,
+  "copper": 4,
   "damage": "1d5",
   "moves": [
     {

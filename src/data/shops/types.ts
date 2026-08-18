@@ -3,6 +3,7 @@ import type { ItemDef, Rarity } from '../items/types'
 
 export const SHOP_ID_PATTERN = /^[a-z][a-z0-9_]*$/
 
+/** Default listed prices in copper when an item has no `value`. 10c = 1s, 10s = 1g. */
 export const RARITY_VALUE: Record<Rarity, number> = {
   common: 8,
   uncommon: 20,
@@ -15,7 +16,7 @@ export interface ShopStockRow {
   itemId: string
   /** Absent or 0 means infinite stock. */
   stock?: number
-  /** Overrides catalog value for this shop's buy price. */
+  /** Overrides catalog value for this shop's buy price, in copper. */
   price?: number
   /** Merchant will sell this row to the player. Default true. */
   canBuy?: boolean
@@ -38,6 +39,8 @@ export interface ShopDef {
   allowSell: boolean
   /** If set, shop does nothing until this world flag is on. */
   requireFlag?: string
+  /** Glyph shown in the stall portrait well. NPC portraits can share this later. */
+  portrait?: string
   inventory: ShopStockRow[]
 }
 
@@ -131,6 +134,7 @@ export function normalizeShop(raw: unknown): ShopDef {
     allowBuy: data.allowBuy !== false,
     allowSell: data.allowSell !== false,
     requireFlag: String(data.requireFlag ?? '').trim() || undefined,
+    portrait: String(data.portrait ?? '').trim() || undefined,
     inventory,
   }
 }
@@ -158,5 +162,6 @@ export function serializeShop(shop: ShopDef): ShopDef {
   if (normalized.farewell) out.farewell = normalized.farewell
   if (normalized.closedText) out.closedText = normalized.closedText
   if (normalized.requireFlag) out.requireFlag = normalized.requireFlag
+  if (normalized.portrait) out.portrait = normalized.portrait
   return out
 }

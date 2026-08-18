@@ -9,18 +9,36 @@ import {
   updatePilePose,
 } from '../data/items/inventory'
 import { RARITY_LABELS, EQUIP_SLOT_LABELS, type InventoryEntry, type ItemDef } from '../data/items/types'
-import { canConsume, describeUse } from '../data/items/use'
+import { canConsume, describeUse, itemRestore } from '../data/items/use'
 import { STAT_LABELS } from '../data/stats'
 import type { LogWriter } from '../game/log'
 import { escapeHtml } from '../router'
+import { purseCoinsHtml } from './coins'
 import type { PanelDefinition } from './PanelManager'
+
+type BagFilter = 'all' | 'gear' | 'mats' | 'quest'
+
+const FILTERS: BagFilter[] = ['all', 'gear', 'mats', 'quest']
+
+const FILTER_LABELS: Record<BagFilter, string> = {
+  all: 'All',
+  gear: 'Gear',
+  mats: 'Mats',
+  quest: 'Quest',
+}
 
 export class BagView {
   private entries: InventoryEntry[] = []
   private capacity = DEFAULT_BAG_CAPACITY
   private canvas: HTMLElement | null = null
   private countEl: HTMLElement | null = null
+  private purseEl: HTMLElement | null = null
+  private actionsEl: HTMLElement | null = null
   private tooltip: HTMLElement | null = null
+  private copper = 0
+  private arclight = 0
+  private filter: BagFilter = 'all'
+  private selected: string | null = null
   private drag: {
     uid: string
     pointerId: number
@@ -35,32 +53,40 @@ export class BagView {
   private readonly onLog: LogWriter
   private readonly onEquip: (uid: string) => void
   private readonly onDrop: (uid: string) => void
+  private readonly onUse: ((uid: string, item: ItemDef) => InventoryEntry[] | null) | null
 
   constructor(options: {
     onChange: (inventory: InventoryEntry[]) => void
     onLog: LogWriter
     onEquip: (uid: string) => void
     onDrop: (uid: string) => void
+    onUse?: (uid: string, item: ItemDef) => InventoryEntry[] | null
   }) {
     this.onChange = options.onChange
     this.onLog = options.onLog
     this.onEquip = options.onEquip
     this.onDrop = options.onDrop
+    this.onUse = options.onUse ?? null
   }
 
   attach(body: HTMLElement): void {
     body.classList.add('is-bag')
     body.innerHTML = `
+      <div class="satchel-tabs" data-satchel-tabs></div>
       <div class="satchel-canvas" data-satchel></div>
+      <div class="satchel-actions" data-satchel-actions hidden></div>
       <footer class="satchel-footer">
+        <div class="satchel-purse" data-satchel-purse></div>
         <span class="satchel-count" data-satchel-count></span>
-        <span class="muted satchel-hint">Right-click to drop</span>
         <button type="button" class="btn btn-secondary btn-small" data-satchel-tidy>Tidy</button>
       </footer>
     `
     this.canvas = body.querySelector('[data-satchel]')
     this.countEl = body.querySelector('[data-satchel-count]')
+    this.purseEl = body.querySelector('[data-satchel-purse]')
+    this.actionsEl = body.querySelector('[data-satchel-actions]')
     body.querySelector('[data-satchel-tidy]')?.addEventListener('click', () => this.tidy())
+    this.paintTabs(body.querySelector('[data-satchel-tabs]'))
     this.ensureTooltip()
     this.paint()
   }
@@ -68,7 +94,14 @@ export class BagView {
   setState(entries: InventoryEntry[], capacity = DEFAULT_BAG_CAPACITY): void {
     this.entries = entries.map((entry) => ({ ...entry }))
     this.capacity = bagCapacity(capacity)
+    if (this.selected && !this.entries.some((entry) => entry.uid === this.selected)) this.selected = null
     this.paint()
+  }
+
+  setPurse(copper: number, arclight = 0): void {
+    this.copper = Math.max(0, Math.floor(copper))
+    this.arclight = Math.max(0, Math.floor(arclight))
+    this.paintPurse()
   }
 
   destroy(): void {
@@ -77,8 +110,25 @@ export class BagView {
     this.tooltip = null
     this.canvas = null
     this.countEl = null
+    this.purseEl = null
+    this.actionsEl = null
     this.drag = null
     this.lastTap = null
+  }
+
+  private paintTabs(host: HTMLElement | null): void {
+    if (!host) return
+    host.innerHTML = FILTERS.map(
+      (tab) =>
+        `<button type="button" class="panel-chip ${this.filter === tab ? 'is-active' : ''}" data-bag-filter="${tab}">${FILTER_LABELS[tab]}</button>`,
+    ).join('')
+    host.querySelectorAll<HTMLButtonElement>('[data-bag-filter]').forEach((button) => {
+      button.addEventListener('click', () => {
+        this.filter = (button.dataset.bagFilter as BagFilter) ?? 'all'
+        this.paintTabs(host)
+        this.paint()
+      })
+    })
   }
 
   private commit(next: InventoryEntry[]): void {
@@ -94,6 +144,13 @@ export class BagView {
     this.commit(next)
   }
 
+  private matchesFilter(item: ItemDef): boolean {
+    if (this.filter === 'all') return true
+    if (this.filter === 'gear') return Boolean(item.slot)
+    if (this.filter === 'mats') return Boolean(item.material)
+    return Boolean(item.quest || item.key)
+  }
+
   private paint(): void {
     const canvas = this.canvas
     if (!canvas) return
@@ -102,19 +159,81 @@ export class BagView {
       this.countEl.textContent = `${this.entries.length} / ${this.capacity}`
       this.countEl.classList.toggle('is-full', this.entries.length >= this.capacity)
     }
+    this.paintPurse()
+    this.paintActions()
 
     canvas.replaceChildren()
     this.entries.forEach((entry, index) => {
       const item = getItem(entry.itemId)
-      if (!item) return
+      if (!item || !this.matchesFilter(item)) return
       canvas.append(this.renderToken(entry, item, index))
     })
+  }
+
+  private paintPurse(): void {
+    if (!this.purseEl) return
+    this.purseEl.innerHTML = purseCoinsHtml(this.copper, this.arclight)
+  }
+
+  private paintActions(): void {
+    const host = this.actionsEl
+    if (!host) return
+    const entry = this.entries.find((pile) => pile.uid === this.selected)
+    const item = entry ? getItem(entry.itemId) : undefined
+    if (!entry || !item || !this.matchesFilter(item)) {
+      host.hidden = true
+      host.replaceChildren()
+      return
+    }
+
+    const actions: Array<{ id: string; label: string }> = []
+    if (item.slot) actions.push({ id: 'equip', label: 'Equip' })
+    if (canConsume(entry.itemId)) actions.push({ id: 'use', label: 'Use' })
+    if (item.material) actions.push({ id: 'cook', label: 'Cook' })
+    actions.push({ id: 'examine', label: 'Examine' }, { id: 'drop', label: 'Drop' })
+
+    host.hidden = false
+    host.innerHTML = `
+      <div class="satchel-actions-name">${escapeHtml(item.glyph)} ${escapeHtml(item.name)}</div>
+      <div class="satchel-actions-row">
+        ${actions.map((action) => `<button type="button" class="panel-chip" data-bag-act="${action.id}">${action.label}</button>`).join('')}
+      </div>
+    `
+    host.querySelectorAll<HTMLButtonElement>('[data-bag-act]').forEach((button) => {
+      button.addEventListener('click', () => this.runAction(entry.uid, button.dataset.bagAct ?? ''))
+    })
+  }
+
+  private runAction(uid: string, action: string): void {
+    const entry = this.entries.find((pile) => pile.uid === uid)
+    const item = entry ? getItem(entry.itemId) : undefined
+    if (!entry || !item) return
+    if (action === 'equip') {
+      this.onEquip(uid)
+      return
+    }
+    if (action === 'use') {
+      this.activate(uid)
+      return
+    }
+    if (action === 'cook') {
+      this.onLog('system', 'You need a campfire to cook that.')
+      return
+    }
+    if (action === 'examine') {
+      this.onLog('examine', item.description)
+      return
+    }
+    if (action === 'drop') {
+      this.hideTooltip()
+      this.onDrop(uid)
+    }
   }
 
   private renderToken(entry: InventoryEntry, item: ItemDef, index: number): HTMLElement {
     const token = document.createElement('button')
     token.type = 'button'
-    token.className = `satchel-token is-${item.rarity}`
+    token.className = `satchel-token is-${item.rarity}${this.selected === entry.uid ? ' is-selected' : ''}`
     token.style.left = `${entry.x}px`
     token.style.top = `${entry.y}px`
     token.style.transform = `rotate(${entry.rotation}deg)`
@@ -191,6 +310,16 @@ export class BagView {
       token.classList.remove('is-dragging')
 
       if (dragged) {
+        token.style.pointerEvents = 'none'
+        const drop = document.elementFromPoint(up.clientX, up.clientY)?.closest<HTMLElement>('[data-equip-slot]')
+        token.style.pointerEvents = ''
+        const item = getItem(this.entries.find((pile) => pile.uid === uid)?.itemId ?? '')
+        if (drop && item?.slot && drop.dataset.equipSlot === item.slot) {
+          this.drag = null
+          this.lastTap = null
+          this.onEquip(uid)
+          return
+        }
         const x = Number.parseFloat(token.style.left) || 0
         const y = Number.parseFloat(token.style.top) || 0
         const next = updatePilePose(this.entries, uid, { x: Math.round(x), y: Math.round(y) })
@@ -202,6 +331,8 @@ export class BagView {
 
       this.drag = null
       const now = performance.now()
+      this.selected = uid
+      this.paint()
       if (this.lastTap && this.lastTap.uid === uid && now - this.lastTap.at < 400) {
         this.lastTap = null
         this.activate(uid)
@@ -229,6 +360,16 @@ export class BagView {
     if (!canConsume(entry.itemId)) {
       this.onLog('system', `The ${item.name} is not something you use from the bag.`)
       return
+    }
+
+    if (this.onUse) {
+      const next = this.onUse(uid, item)
+      if (next) {
+        this.entries = next.map((pile) => ({ ...pile }))
+        if (this.selected && !this.entries.some((pile) => pile.uid === this.selected)) this.selected = null
+        this.paint()
+        return
+      }
     }
 
     this.onLog('system', describeUse(item))
@@ -263,12 +404,18 @@ export class BagView {
       item.quest ? 'Quest' : '',
     ].filter(Boolean)
 
+    const restore = itemRestore(item)
+    const restoreText = restore
+      ? [restore.hp > 0 ? `+${restore.hp} HP` : '', restore.sp > 0 ? `+${restore.sp} SP` : ''].filter(Boolean).join(' · ')
+      : ''
+
     tip.innerHTML = `
       <strong class="is-${item.rarity}">${escapeHtml(item.glyph)} ${escapeHtml(item.name)}</strong>
       <span class="item-tooltip-meta">${RARITY_LABELS[item.rarity]}${entry.qty > 1 ? ` · ×${entry.qty}` : ''}${flags.length ? ` · ${flags.join(' · ')}` : ''}</span>
+      ${restoreText ? `<span class="item-tooltip-stats">${escapeHtml(restoreText)}</span>` : ''}
       ${bonuses ? `<span class="item-tooltip-stats">${escapeHtml(bonuses)}</span>` : ''}
       <em>${escapeHtml(item.description)}</em>
-      <span class="item-tooltip-hint">Right-click to drop</span>
+      <span class="item-tooltip-hint">Click for actions · Right-click to drop</span>
     `
     tip.hidden = false
 
@@ -291,9 +438,9 @@ export function bagPanelDefinition(bag: BagView): PanelDefinition {
   return {
     id: 'bag',
     title: 'Bag',
-    defaultRect: { x: 300, y: 16, width: 280, height: 320 },
+    defaultRect: { x: 300, y: 16, width: 280, height: 360 },
     minWidth: 220,
-    minHeight: 200,
+    minHeight: 220,
     render: (body) => bag.attach(body),
   }
 }

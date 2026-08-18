@@ -196,7 +196,7 @@ export function openBattle(options: BattleOpenOptions): Promise<BattleClose> {
             button.className = 'combat-cmd'
             button.dataset.itemUid = pile.uid
             button.dataset.itemId = pile.itemId
-            button.textContent = `${item?.glyph ?? '·'} ${item?.name ?? pile.itemId} ×${pile.qty}${heal?.hp ? `  +${heal.hp} HP` : ''}`
+            button.textContent = `${item?.glyph ?? '·'} ${item?.name ?? pile.itemId} ×${pile.qty}${heal?.hp ? `  +${heal.hp} HP` : ''}${heal?.sp ? `  +${heal.sp} SP` : ''}`
             return button
           }),
           backButton(),

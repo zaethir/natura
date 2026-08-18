@@ -4,101 +4,185 @@
  * panel layer both need a parent with a definite height to size against.
  */
 .game-shell {
+  --rail-width: 204px;
   position: relative;
   height: 100vh;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 190px 1fr;
+  grid-template-columns: var(--rail-width) 1fr;
   background: var(--bg-deep);
+  transition: grid-template-columns 0.22s ease;
+}
+
+.game-shell.is-rail-folded {
+  --rail-width: 56px;
 }
 
 .game-sidebar {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
-  padding: var(--space-5) var(--space-4);
+  gap: 8px;
   min-height: 0;
+  padding: 8px 0 10px;
+  overflow-x: hidden;
   overflow-y: auto;
-  border-right: 1px solid var(--frame-edge);
-  background: var(--frame-bark);
+  background: transparent;
 }
 
-.sidebar-brand h2 {
-  margin: 0.15rem 0;
-  color: var(--accent-gold);
-  font-size: 1rem;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.sidebar-class {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-}
-
-.sidebar-nav {
+.sidebar-logo {
   display: grid;
-  gap: var(--space-1);
-  align-content: start;
-  flex: 1;
+  place-items: center;
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--accent-gold);
+  flex: 0 0 auto;
+}
+
+.sidebar-logo:hover svg path:first-child {
+  stroke: var(--text-primary);
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 3px;
+  border: 2px solid rgba(232, 239, 227, 0.82);
+  background: rgba(10, 16, 12, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(125, 105, 48, 0.95);
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  text-align: left;
-  padding: var(--space-3) var(--space-3);
-  border-radius: var(--radius);
-  border: 1px solid transparent;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--text-muted);
   font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-align: left;
   cursor: pointer;
 }
 
-.nav-item:hover:not(:disabled) {
-  color: var(--text-primary);
-  border-color: var(--rule);
-}
-
-.nav-item:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-/* Filled marker means the panel is currently open. */
-.nav-item::before {
-  content: '';
-  width: 6px;
-  height: 6px;
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
   flex: 0 0 auto;
-  transform: rotate(45deg);
-  border: 1px solid var(--accent-gold-dim);
 }
 
-.nav-item.is-open::before {
-  background: var(--accent-gold);
-  border-color: var(--accent-gold);
+.nav-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 11rem;
+  transition: max-width 0.22s ease, opacity 0.16s ease;
+}
+
+.nav-item:hover:not(:disabled),
+.nav-item.is-open {
+  color: #fff;
+  background: rgba(201, 168, 76, 0.22);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+    inset 0 0 14px rgba(255, 255, 255, 0.12);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+}
+
+.nav-item:hover:not(:disabled) .nav-icon,
+.nav-item.is-open .nav-icon {
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
 }
 
 .nav-item.is-open {
-  color: var(--text-primary);
+  background: rgba(201, 168, 76, 0.32);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.42),
+    inset 0 0 16px rgba(232, 239, 227, 0.18);
 }
 
-/* The rail is narrow, so the global .btn padding is far too generous here. */
+.nav-item:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.sidebar-identity {
+  padding: 4px 12px 0;
+  min-height: 2.6rem;
+}
+
+.sidebar-identity h2 {
+  margin: 0;
+  color: var(--accent-gold);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sidebar-class {
+  margin: 0.15rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-logout {
+  margin-top: auto;
+  width: calc(100% - 6px);
+  margin-left: 3px;
+  margin-right: 3px;
+  border: 2px solid rgba(232, 239, 227, 0.55);
+  background: rgba(10, 16, 12, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(125, 105, 48, 0.7);
+}
+
+.sidebar-dev {
+  display: grid;
+  gap: 4px;
+  padding: 0 8px;
+}
+
 .game-sidebar .btn {
   padding: var(--space-3) var(--space-4);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   letter-spacing: 0.04em;
 }
 
-.game-sidebar .auth-kicker {
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+.game-shell.is-rail-folded .nav-item {
+  justify-content: center;
+  padding: 9px 0;
+  gap: 0;
+}
+
+.game-shell.is-rail-folded .nav-label,
+.game-shell.is-rail-folded .sidebar-identity,
+.game-shell.is-rail-folded .sidebar-dev {
+  max-width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.game-shell.is-rail-folded .sidebar-logout {
+  width: calc(100% - 6px);
 }
 
 /*
@@ -185,11 +269,14 @@
  */
 @media (max-width: 900px) {
   .game-shell {
-    grid-template-columns: 150px 1fr;
+    --rail-width: 176px;
+  }
+
+  .game-shell.is-rail-folded {
+    --rail-width: 52px;
   }
 
   .nav-item {
-    font-size: 0.74rem;
-    letter-spacing: 0.02em;
+    font-size: 0.76rem;
   }
 }

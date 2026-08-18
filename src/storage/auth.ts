@@ -54,8 +54,15 @@ export interface Character {
   sp?: number
   /** Unspent experience toward the next level. */
   xp?: number
-  /** Coin. Metallic and Gilded variants pay this out. */
+  /**
+   * Purse in copper, the smallest Exilian Arc. Display as gold/silver/copper.
+   * Old saves used `gold` for this number; `purseCopper()` still reads it.
+   */
+  copper?: number
+  /** @deprecated Old single-unit purse. Treated as copper when `copper` is absent. */
   gold?: number
+  /** Premium currency. Never mixed into the copper purse. */
+  arclight?: number
   /** Named world flags: opened crates, dead bosses, and the like. */
   flags?: Record<string, boolean>
   /** Quest journal, keyed by quest id. */

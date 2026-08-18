@@ -2,6 +2,7 @@
   "id": "wolf",
   "name": "Wolf",
   "glyph": "🐺",
+  "rarity": "rare",
   "hp": 20,
   "str": 7,
   "agi": 6,
@@ -10,7 +11,7 @@
   "speed": 6,
   "evade": 14,
   "xp": 20,
-  "gold": 10,
+  "copper": 10,
   "damage": "1d5",
   "moves": [
     {

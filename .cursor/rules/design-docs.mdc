@@ -1,0 +1,28 @@
+---
+description: Where Natura design docs live, and that live code wins over canvases
+alwaysApply: true
+---
+
+# Design docs
+
+Before changing UI, combat, currency, events, or the prototype plan, read `AGENTS.md` at the repo root.
+
+Design locks are Cursor canvases **outside git**:
+
+`C:\Users\Jasper\.cursor\projects\c-Users-Jasper-RPG-Natura\canvases\`
+
+If that folder is missing, glob `**/*.canvas.tsx` under the Cursor project directory.
+
+| Need | File |
+|---|---|
+| Build order | `natura-prototype-plan.canvas.tsx` |
+| Panel chrome | `natura-panel-style-guide.canvas.tsx` |
+| Panel contents / shop | `natura-panel-redesigns.canvas.tsx` |
+| Combat math | `natura-combat-formulas.canvas.tsx` |
+| Battle layout | `natura-combat-layouts.canvas.tsx` |
+| Events | `event-system-catalogue.canvas.tsx` |
+| Clearing props | `moss-clearing-interactables.canvas.tsx` |
+| Arc / arclight | `exilian-arc.canvas.tsx` |
+| Backend (later) | `natura-backend-for-dummies.canvas.tsx`, `natura-social-backend.canvas.tsx` |
+
+Live TypeScript wins if a canvas disagrees (`src/game/combat/math.ts`, `src/data/stats.ts`, `src/data/currency.ts`). Do not invent a second style guide.

@@ -1,5 +1,16 @@
+import { formatArc } from '../data/currency'
 import { isDiceExpr } from '../data/dice'
-import { ENEMY_MOVE_LABELS, type EnemyMoveId, type MonsterDef, type MonsterMove } from '../data/monsters/types'
+import { listEncounterTables } from '../data/encounters/catalog'
+import {
+  ENEMY_MOVE_LABELS,
+  SPAWN_RARITIES,
+  SPAWN_RARITY_HINT,
+  SPAWN_RARITY_LABELS,
+  type EnemyMoveId,
+  type MonsterDef,
+  type MonsterMove,
+  type SpawnRarity,
+} from '../data/monsters/types'
 import type { LootEntry } from '../data/items/types'
 import { escapeHtml } from '../router'
 
@@ -23,6 +34,7 @@ export function blankMonster(): MonsterDef {
     id: '',
     name: '',
     glyph: '💀',
+    rarity: 'common',
     hp: 16,
     str: 4,
     agi: 5,
@@ -31,7 +43,7 @@ export function blankMonster(): MonsterDef {
     speed: 4,
     evade: 12,
     xp: 12,
-    gold: 2,
+    copper: 2,
     damage: '1d4',
     moves: [{ id: 'strike', weight: 1 }],
     drops: [],
@@ -100,6 +112,30 @@ export function renderMonsterFields(monster: MonsterDef, options: { lockId: bool
         <small class="muted">Type or paste any emoji.</small>
       </label>
       <label class="field">
+        <span>Spawn rarity</span>
+        <select name="rarity">
+          ${SPAWN_RARITIES.map(
+            (rarity) =>
+              `<option value="${rarity}" ${monster.rarity === rarity ? 'selected' : ''}>${SPAWN_RARITY_LABELS[rarity]} — ${SPAWN_RARITY_HINT[rarity]}</option>`,
+          ).join('')}
+        </select>
+        <small class="muted">Area tables use this unless a table row overrides it. Mythic is four d20s: 20, 20, 20, then 5+ (1 in 10,000).</small>
+      </label>
+      <fieldset class="item-flags item-form-wide">
+        <legend>Appears in</legend>
+        <div class="item-bonus-grid">
+          ${
+            listEncounterTables()
+              .map((table) => {
+                const checked = table.rows.some((row) => row.monsterId === monster.id)
+                return `<label class="toggle-field"><input type="checkbox" data-area-table value="${escapeHtml(table.id)}" ${checked ? 'checked' : ''} /><span>${escapeHtml(table.name)}</span></label>`
+              })
+              .join('') || '<p class="muted">No area tables yet. Add one in the Encounter editor.</p>'
+          }
+        </div>
+        <small class="muted">Checking a table adds this monster to it. Spawn rate still comes from rarity.</small>
+      </fieldset>
+      <label class="field">
         <span>HP</span>
         <input name="hp" type="number" min="1" value="${monster.hp}" />
       </label>
@@ -133,8 +169,9 @@ export function renderMonsterFields(monster: MonsterDef, options: { lockId: bool
         <input name="xp" type="number" min="0" value="${monster.xp}" />
       </label>
       <label class="field">
-        <span>Gold</span>
-        <input name="gold" type="number" min="0" value="${monster.gold ?? 0}" />
+        <span>Copper drop</span>
+        <input name="copper" type="number" min="0" value="${monster.copper ?? 0}" data-copper-drop />
+        <small class="muted" data-copper-preview>${escapeHtml(formatArc(monster.copper ?? 0))} — 10c = 1s, 10s = 1g</small>
       </label>
       <label class="field">
         <span>Damage</span>
@@ -178,6 +215,12 @@ export function bindMonsterForm(form: HTMLFormElement, options: { lockId: boolea
     if (preview) preview.textContent = glyphInput.value || '·'
   })
 
+  const copperInput = form.querySelector<HTMLInputElement>('[data-copper-drop]')
+  const copperPreview = form.querySelector<HTMLElement>('[data-copper-preview]')
+  copperInput?.addEventListener('input', () => {
+    if (copperPreview) copperPreview.textContent = `${formatArc(Number(copperInput.value) || 0)} — 10c = 1s, 10s = 1g`
+  })
+
   if (options.lockId || !idInput || !nameInput) return
 
   let idTouched = Boolean(idInput.value)
@@ -209,6 +252,9 @@ export function readMonsterForm(form: HTMLFormElement): MonsterDef {
     id,
     name: String(data.get('name') ?? '').trim() || id,
     glyph: String(data.get('glyph') ?? '').trim() || '·',
+    rarity: (SPAWN_RARITIES.includes(String(data.get('rarity') ?? '') as SpawnRarity)
+      ? (String(data.get('rarity')) as SpawnRarity)
+      : 'common'),
     hp: Math.max(1, Math.floor(Number(data.get('hp')) || 1)),
     str: Math.max(0, Math.floor(Number(data.get('str')) || 0)),
     agi: Math.max(0, Math.floor(Number(data.get('agi')) || 0)),
@@ -217,7 +263,7 @@ export function readMonsterForm(form: HTMLFormElement): MonsterDef {
     speed: Math.max(0, Math.floor(Number(data.get('speed')) || 0)),
     evade: Math.max(1, Math.floor(Number(data.get('evade')) || 10)),
     xp: Math.max(0, Math.floor(Number(data.get('xp')) || 0)),
-    gold: Math.max(0, Math.floor(Number(data.get('gold')) || 0)) || undefined,
+    copper: Math.max(0, Math.floor(Number(data.get('copper')) || 0)) || undefined,
     damage: String(data.get('damage') ?? '').trim() || '1d4',
     spitDamage: spitDamage || undefined,
     moves: moves.length ? moves : [{ id: 'strike', weight: 1 }],

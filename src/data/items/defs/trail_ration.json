@@ -5,5 +5,6 @@
   "glyph": "🍖",
   "rarity": "common",
   "stack": 20,
-  "consumable": true
+  "consumable": true,
+  "healHp": 6
 }

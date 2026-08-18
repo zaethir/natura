@@ -1,0 +1,27 @@
+---
+description: Commit and push to GitHub when a numbered prototype step is completed
+alwaysApply: true
+---
+
+# Prototype step commits
+
+When a numbered prototype step from the Natura plan is finished (the step works in the browser, not just sketched), commit and push to `origin` (`https://github.com/zaethir/natura.git`).
+
+Do this without asking again. Do not wait for "please commit."
+
+## What counts
+
+- Completing or closing a numbered prototype step (e.g. step 12 Boar King).
+- A follow-up that finishes the same step after a fix.
+
+Do not auto-commit for questions, planning, editor QoL, or work that is not a numbered step unless the user asks.
+
+## How
+
+Follow the existing git commit protocol (status, diff, log; no config changes; no `--no-verify`; no force push). Then:
+
+1. Stage the step's project files. Do not stage secrets (`.env`, credentials).
+2. Commit with 1–2 sentences: `Complete prototype step N: <why>.`
+3. Push: `git push -u origin HEAD` (needs network). On PowerShell, pass the message with a here-string, not a bash heredoc.
+
+If push fails, say so and leave the local commit in place.

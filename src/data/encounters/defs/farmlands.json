@@ -1,0 +1,9 @@
+{
+  "id": "farmlands",
+  "name": "Farmlands",
+  "summary": "Slimes in the furrows, a boar when the hedge is thin.",
+  "rows": [
+    { "monsterId": "slime" },
+    { "monsterId": "boar" }
+  ]
+}

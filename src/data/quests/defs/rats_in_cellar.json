@@ -3,6 +3,7 @@
   "title": "Rats in the Cellar",
   "giver": "Seymour Heerlez",
   "summary": "Clear Seymour's farmhouse cellar of giant rats and recover the family locket.",
+  "track": "side",
   "autoAccept": true,
   "stages": [
     {
@@ -30,7 +31,7 @@
       "objective": { "kind": "talk", "targetId": "seymour_window", "count": 1 },
       "reward": {
         "xp": 50,
-        "gold": 30,
+          "copper": 30,
         "items": [{ "itemId": "trail_ration", "qty": 3 }]
       }
     }

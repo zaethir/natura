@@ -279,6 +279,30 @@
   font-size: 0.85rem;
 }
 
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--frame-rule, #7d6930);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--accent-gold);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent-gold);
+}
+
 .inspector-buttons {
   display: flex;
   flex-wrap: wrap;

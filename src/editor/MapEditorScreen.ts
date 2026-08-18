@@ -10,6 +10,7 @@ import {
   type WorldAsset,
   type WorldManifest,
 } from '../data/world/types'
+import { listEncounterTables } from '../data/encounters/catalog'
 import { escapeHtml, navigate } from '../router'
 import type { Screen } from '../screens/screenUtils'
 import { canOpenMapEditor, grantAdminSession } from '../storage/admin'
@@ -218,6 +219,19 @@ export class MapEditorScreen implements Screen {
               <span>Display Name</span>
               <input id="map-name" type="text" />
             </label>
+            <label class="field">
+              <span class="field-head">
+                <span>Area table</span>
+                <button type="button" class="icon-btn" id="edit-area-table-btn" title="Edit area tables">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                    <rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" />
+                    <path d="M1.5 6h13M1.5 10.5h13M6 1.5v13" fill="none" stroke="currentColor" stroke-width="1.4" />
+                  </svg>
+                </button>
+              </span>
+              <select id="map-encounter-table"></select>
+              <small class="muted">Wilds on this map roll this table. Use the grid to add or edit tables. A tile can still add a frequent or infrequent special. Bosses stay Battle events.</small>
+            </label>
             <div class="inspector-row">
               <span class="muted" id="map-size-label">—</span>
               <button type="button" class="btn btn-secondary btn-small" id="resize-map-btn">Resize</button>
@@ -355,11 +369,19 @@ export class MapEditorScreen implements Screen {
     this.on(root.querySelector('#goto-monsters-btn'), 'click', () => void this.handleGotoMonsters())
     this.on(root.querySelector('#goto-shops-btn'), 'click', () => void this.handleGotoShops())
     this.on(root.querySelector('#goto-quests-btn'), 'click', () => void this.handleGotoQuests())
+    this.on(root.querySelector('#goto-encounters-btn'), 'click', () => void this.handleGotoEncounters())
+    this.on(root.querySelector('#edit-area-table-btn'), 'click', () => void this.handleGotoEncounters())
     this.on(root.querySelector('#back-game-btn'), 'click', () => void this.handleExit())
 
     this.on(root.querySelector('#map-name'), 'input', (event: Event) => {
       if (!this.map) return
       this.map.name = (event.target as HTMLInputElement).value
+      this.markDirty()
+    })
+
+    this.on(root.querySelector('#map-encounter-table'), 'change', (event: Event) => {
+      if (!this.map) return
+      this.map.encounterTableId = (event.target as HTMLSelectElement).value.trim() || undefined
       this.markDirty()
     })
 
@@ -528,6 +550,17 @@ export class MapEditorScreen implements Screen {
 
     this.setInputValue('#map-id', this.map.id)
     this.setInputValue('#map-name', this.map.name)
+
+    const tableSelect = this.root.querySelector<HTMLSelectElement>('#map-encounter-table')
+    if (tableSelect) {
+      const current = this.map.encounterTableId ?? ''
+      tableSelect.innerHTML = `<option value="">None</option>${listEncounterTables()
+        .map(
+          (table) =>
+            `<option value="${escapeHtml(table.id)}" ${table.id === current ? 'selected' : ''}>${escapeHtml(table.name)}</option>`,
+        )
+        .join('')}`
+    }
 
     const sizeLabel = this.root.querySelector('#map-size-label')
     if (sizeLabel) sizeLabel.textContent = `${this.map.width} × ${this.map.height} tiles`
@@ -1274,6 +1307,12 @@ export class MapEditorScreen implements Screen {
     if (!(await this.confirmDiscard())) return
     this.clearDirty()
     navigate('admin-quest-editor')
+  }
+
+  private async handleGotoEncounters(): Promise<void> {
+    if (!(await this.confirmDiscard())) return
+    this.clearDirty()
+    navigate('admin-encounter-editor')
   }
 
   private async handleExit(): Promise<void> {

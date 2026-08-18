@@ -1,14 +1,18 @@
+import { formatArc } from '../data/currency'
 import { listItems } from '../data/items/catalog'
 import { listMonsters } from '../data/monsters/catalog'
 import { escapeHtml } from '../router'
 import {
   OBJECTIVE_LABELS,
   QUEST_ID_PATTERN,
+  QUEST_TRACK_LABELS,
+  QUEST_TRACKS,
   slugifyQuestId,
   slugifyStageId,
   type QuestDef,
   type QuestObjectiveKind,
   type QuestStage,
+  type QuestTrack,
 } from '../data/quests/types'
 
 export { QUEST_ID_PATTERN, slugifyQuestId }
@@ -89,8 +93,9 @@ function stageRow(stage: QuestStage, index: number): string {
           <input data-field="xp" type="number" min="0" value="${reward?.xp ?? ''}" placeholder="0" />
         </label>
         <label class="field">
-          <span>Reward gold</span>
-          <input data-field="gold" type="number" min="0" value="${reward?.gold ?? ''}" placeholder="0" />
+          <span>Reward copper</span>
+          <input data-field="copper" type="number" min="0" value="${reward?.copper ?? ''}" placeholder="0" />
+          <small class="muted">${escapeHtml(formatArc(reward?.copper ?? 0))} — 10c = 1s, 10s = 1g</small>
         </label>
         <label class="field item-form-wide">
           <span>Reward items</span>
@@ -118,6 +123,15 @@ export function renderQuestFields(quest: QuestDef, options: { lockId: boolean })
       <label class="field">
         <span>Giver</span>
         <input name="giver" type="text" value="${escapeHtml(quest.giver)}" placeholder="Seymour Heerlez" />
+      </label>
+      <label class="field">
+        <span>Track</span>
+        <select name="track">
+          ${QUEST_TRACKS.map(
+            (track) =>
+              `<option value="${track}" ${quest.track === track ? 'selected' : ''}>${escapeHtml(QUEST_TRACK_LABELS[track])}</option>`,
+          ).join('')}
+        </select>
       </label>
       <fieldset class="item-flags">
         <legend>Start</legend>
@@ -219,9 +233,9 @@ function readStages(form: HTMLFormElement): QuestStage[] {
   return [...form.querySelectorAll<HTMLElement>('[data-quest-stage]')].map((row, index) => {
     const id = row.querySelector<HTMLInputElement>('[data-field="id"]')?.value.trim() || `stage_${index + 1}`
     const xp = Math.max(0, Math.floor(Number(row.querySelector<HTMLInputElement>('[data-field="xp"]')?.value) || 0))
-    const gold = Math.max(0, Math.floor(Number(row.querySelector<HTMLInputElement>('[data-field="gold"]')?.value) || 0))
+    const copper = Math.max(0, Math.floor(Number(row.querySelector<HTMLInputElement>('[data-field="copper"]')?.value) || 0))
     const items = parseRewardItems(row.querySelector<HTMLTextAreaElement>('[data-field="rewardItems"]')?.value ?? '')
-    const reward = xp || gold || items.length ? { xp: xp || undefined, gold: gold || undefined, items: items.length ? items : undefined } : undefined
+    const reward = xp || copper || items.length ? { xp: xp || undefined, copper: copper || undefined, items: items.length ? items : undefined } : undefined
     return {
       id,
       label: row.querySelector<HTMLInputElement>('[data-field="label"]')?.value.trim() || id,
@@ -249,6 +263,7 @@ export function readQuestForm(form: HTMLFormElement): QuestDef {
     title: String(data.get('title') ?? '').trim() || id,
     giver: String(data.get('giver') ?? '').trim(),
     summary: String(data.get('summary') ?? '').trim(),
+    track: (String(data.get('track') ?? 'errand') as QuestTrack) || 'errand',
     autoAccept: form.querySelector<HTMLInputElement>('input[name="autoAccept"]')?.checked !== false,
     stages,
   }

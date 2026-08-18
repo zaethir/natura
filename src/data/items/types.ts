@@ -59,8 +59,12 @@ export interface ItemDef {
   /** Footprint for the later sized-grid tidy mode. Default 1x1. */
   satchelW?: number
   satchelH?: number
-  /** Base gold price. Shops fall back to a rarity default when this is absent. */
+  /** Base Arc price in copper. Shops fall back to a rarity default when this is absent. */
   value?: number
+  /** HP restored when used from the bag or in combat. */
+  healHp?: number
+  /** SP restored when used from the bag or in combat. */
+  healSp?: number
 }
 
 /** One pile in the bag. Stackables share an entry; uniques each get their own. */

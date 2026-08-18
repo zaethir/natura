@@ -1,6 +1,7 @@
 {
   "id": "damp_cave",
   "name": "Damp Cave",
+  "encounterTableId": "damp_cave",
   "width": 16,
   "height": 12,
   "tileSize": 32,
@@ -117,6 +118,17 @@
       "entries": [
         { "itemId": "cave_pearl", "faceMin": 1, "faceMax": 20, "qty": "1" }
       ]
+    },
+    {
+      "id": "ev-dc-wilds",
+      "type": "encounter",
+      "x": 2,
+      "y": 3,
+      "trigger": "enter",
+      "label": "Wilds",
+      "chance": 25,
+      "w": 5,
+      "h": 4
     }
   ]
 }

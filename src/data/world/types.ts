@@ -141,6 +141,7 @@ export type ChoiceAction =
   | { kind: 'close' }
   | { kind: 'message'; text: string }
   | { kind: 'respawn'; text?: string }
+  | { kind: 'rest'; text?: string; setSpawn?: boolean }
   | ({ kind: 'warp' } & WarpTarget)
   | { kind: 'battle'; monsterId: string; setFlag?: string }
   | { kind: 'shop'; shopId: string }
@@ -180,15 +181,29 @@ export interface GatherEvent extends MapEventBase {
   successText?: string
 }
 
+export interface EncounterFocus {
+  monsterId: string
+  /** 0–100. After the zone chance hits, this roll can steal the spawn from the table. */
+  chance: number
+}
+
 export interface EncounterEvent extends MapEventBase {
   type: 'encounter'
-  monsterId: string
   /** Percent chance per step on any tile of the zone. */
   chance: number
   /** Zone width in tiles. Default 1. */
   w?: number
   /** Zone height in tiles. Default 1. */
   h?: number
+  /** Overrides the map's encounterTableId for this zone. */
+  tableId?: string
+  /** Optional extra spawn on this tile — frequent, infrequent, or always. */
+  focus?: EncounterFocus
+  /**
+   * @deprecated Old single-monster zones. Still rolls if no table resolves.
+   * Prefer `focus` plus an area table.
+   */
+  monsterId?: string
 }
 
 /** A specific monster, not a random zone. Used for graves, bosses, and choice-led fights. */
@@ -253,6 +268,8 @@ export interface MapScreen {
   events: MapEvent[]
   /** Where a player lands with no other arrival rule. Falls back to map centre. */
   spawn?: TilePoint
+  /** Default d20 table for generic encounter zones on this map. */
+  encounterTableId?: string
 }
 
 export interface WorldManifest {
@@ -335,11 +352,36 @@ export function normalizeMap(raw: MapScreen): MapScreen {
     ),
     events: (raw.events ?? [])
       .filter((event) => event.x >= 0 && event.y >= 0 && event.x < width && event.y < height)
-      .map((event) =>
-        event.type === 'loot' || event.type === 'gather'
-          ? { ...event, entries: normalizeLootEntries(event.entries) }
-          : event,
-      ),
+      .map((event) => {
+        if (event.type === 'loot' || event.type === 'gather') {
+          return { ...event, entries: normalizeLootEntries(event.entries) }
+        }
+        if (event.type === 'encounter') return normalizeEncounterEvent(event)
+        return event
+      }),
+    encounterTableId: String(raw.encounterTableId ?? '').trim() || undefined,
+  }
+}
+
+function normalizeEncounterEvent(event: EncounterEvent): EncounterEvent {
+  const chance = Math.max(1, Math.min(100, Math.floor(Number(event.chance) || 30)))
+  const w = Math.max(1, Math.floor(event.w ?? 1))
+  const h = Math.max(1, Math.floor(event.h ?? 1))
+  const tableId = String(event.tableId ?? '').trim() || undefined
+  const focusRaw = event.focus
+  const focusMonster = String(focusRaw?.monsterId ?? '').trim()
+  const focusChance = Math.max(0, Math.min(100, Math.floor(Number(focusRaw?.chance) || 0)))
+  const focus =
+    focusMonster && focusChance > 0 ? { monsterId: focusMonster, chance: focusChance } : undefined
+  const monsterId = String(event.monsterId ?? '').trim() || undefined
+  return {
+    ...event,
+    chance,
+    w,
+    h,
+    tableId,
+    focus,
+    monsterId: focus ? undefined : monsterId,
   }
 }
 

@@ -2,6 +2,7 @@
   "id": "grotto_spider",
   "name": "Grotto Spider",
   "glyph": "🕷️",
+  "rarity": "fabled",
   "hp": 40,
   "str": 9,
   "agi": 8,
@@ -10,7 +11,7 @@
   "speed": 7,
   "evade": 15,
   "xp": 60,
-  "gold": 32,
+  "copper": 32,
   "damage": "1d6",
   "spitDamage": "1d4",
   "moves": [

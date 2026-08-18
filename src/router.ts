@@ -3,6 +3,7 @@ export type RouteId =
   | 'login'
   | 'register'
   | 'character-create'
+  | 'prologue'
   | 'game'
   | 'admin'
   | 'admin-map-editor'
@@ -10,6 +11,7 @@ export type RouteId =
   | 'admin-monster-editor'
   | 'admin-shop-editor'
   | 'admin-quest-editor'
+  | 'admin-encounter-editor'
 
 type RouteHandler = (params: URLSearchParams) => void
 

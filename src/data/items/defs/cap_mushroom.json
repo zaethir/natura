@@ -6,5 +6,6 @@
   "rarity": "uncommon",
   "stack": 20,
   "material": true,
-  "consumable": true
+  "consumable": true,
+  "healHp": 4
 }

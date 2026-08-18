@@ -1,5 +1,5 @@
 import { getItem } from '../data/items/catalog'
-import type { Equipment } from '../data/items/equipment'
+import { wornBonusLine, type Equipment } from '../data/items/equipment'
 import { EQUIP_SLOT_LABELS, EQUIP_SLOT_ORDER, type EquipSlot, type InventoryEntry, type ItemDef } from '../data/items/types'
 import { STAT_LABELS } from '../data/stats'
 import { escapeHtml } from '../router'
@@ -7,8 +7,11 @@ import type { PanelDefinition } from './PanelManager'
 
 export class EquipmentView {
   private equipment: Equipment = {}
+  private body: HTMLElement | null = null
   private grid: HTMLElement | null = null
+  private wornEl: HTMLElement | null = null
   private tooltip: HTMLElement | null = null
+  private doll = false
   private lastTap: { slot: EquipSlot; at: number } | null = null
   private readonly onUnequip: (slot: EquipSlot) => void
 
@@ -18,8 +21,20 @@ export class EquipmentView {
 
   attach(body: HTMLElement): void {
     body.classList.add('is-equipment')
-    body.innerHTML = `<div class="equip-grid" data-equip-grid></div>`
+    body.innerHTML = `
+      <div class="equip-toolbar">
+        <button type="button" class="panel-chip" data-equip-doll>Doll</button>
+      </div>
+      <div class="equip-grid" data-equip-grid></div>
+      <p class="equip-worn" data-equip-worn></p>
+    `
+    this.body = body
     this.grid = body.querySelector('[data-equip-grid]')
+    this.wornEl = body.querySelector('[data-equip-worn]')
+    body.querySelector('[data-equip-doll]')?.addEventListener('click', () => {
+      this.doll = !this.doll
+      this.paint()
+    })
     this.ensureTooltip()
     this.paint()
   }
@@ -33,15 +48,27 @@ export class EquipmentView {
     this.hideTooltip()
     this.tooltip?.remove()
     this.tooltip = null
+    this.body = null
     this.grid = null
+    this.wornEl = null
   }
 
   private paint(): void {
     const grid = this.grid
-    if (!grid) return
+    const body = this.body
+    if (!grid || !body) return
+    const dollBtn = body.querySelector('[data-equip-doll]')
+    dollBtn?.classList.toggle('is-active', this.doll)
+    grid.className = this.doll ? 'equip-doll' : 'equip-grid'
     grid.replaceChildren()
     for (const slot of EQUIP_SLOT_ORDER) {
       grid.append(this.renderSlot(slot, this.equipment[slot]))
+    }
+    if (this.wornEl) {
+      const line = wornBonusLine(this.equipment)
+      this.wornEl.innerHTML = line
+        ? `<span class="panel-kicker">Worn</span> ${escapeHtml(line)}`
+        : `<span class="panel-kicker">Worn</span> <span class="panel-note">Nothing extra.</span>`
     }
   }
 
@@ -49,7 +76,8 @@ export class EquipmentView {
     const item = worn ? getItem(worn.itemId) : undefined
     const cell = document.createElement('button')
     cell.type = 'button'
-    cell.className = `equip-slot ${item ? `is-${item.rarity}` : 'is-empty'}`
+    cell.className = `equip-slot ${item ? `is-${item.rarity}` : 'is-empty'}${this.doll ? ` is-doll is-${slot}` : ''}`
+    cell.dataset.equipSlot = slot
     cell.innerHTML = `
       <span class="equip-glyph">${item ? escapeHtml(item.glyph) : ''}</span>
       <span class="equip-label">${escapeHtml(EQUIP_SLOT_LABELS[slot])}</span>
@@ -117,9 +145,9 @@ export function equipmentPanelDefinition(view: EquipmentView): PanelDefinition {
   return {
     id: 'equipment',
     title: 'Equipment',
-    defaultRect: { x: 596, y: 16, width: 280, height: 280 },
+    defaultRect: { x: 596, y: 16, width: 280, height: 320 },
     minWidth: 220,
-    minHeight: 180,
+    minHeight: 200,
     render: (body) => view.attach(body),
   }
 }

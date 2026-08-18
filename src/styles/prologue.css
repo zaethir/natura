@@ -1,0 +1,120 @@
+.prologue {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: #000;
+  color: var(--accent-gold);
+  font-family: var(--font-display);
+  user-select: none;
+}
+
+.prologue-stage {
+  position: absolute;
+  inset: 12vh 0 28vh;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
+.prologue-still {
+  grid-area: 1 / 1;
+  width: min(92vw, calc((100vh - 40vh) * 16 / 9));
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.prologue-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: #000;
+}
+
+.prologue-bar.is-top {
+  top: 0;
+  height: 12vh;
+}
+
+.prologue-bar.is-bottom {
+  bottom: 0;
+  height: 28vh;
+  overflow: hidden;
+}
+
+.prologue-crawl {
+  width: min(38rem, 86vw);
+  margin: 0 auto;
+  will-change: transform;
+}
+
+.prologue-stanza {
+  min-height: 22vh;
+  padding: 1.2rem 0 2.4rem;
+  text-align: center;
+}
+
+.prologue-roman {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent-gold-dim);
+}
+
+.prologue-body {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.7vw, 1.15rem);
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--accent-gold);
+}
+
+.prologue-hint,
+.prologue-paused,
+.prologue-begin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: var(--accent-gold-dim);
+}
+
+.prologue-hint {
+  bottom: 1.1rem;
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+.prologue-hint.is-gone {
+  opacity: 0;
+}
+
+.prologue-paused,
+.prologue-begin {
+  top: 46%;
+  pointer-events: none;
+}
+
+.prologue-begin {
+  top: auto;
+  bottom: 32vh;
+}
+
+.prologue-black {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s linear;
+}
+
+.prologue-black.is-on {
+  opacity: 1;
+}

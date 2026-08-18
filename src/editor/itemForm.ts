@@ -65,9 +65,18 @@ export function renderItemFields(item: ItemDef, options: { lockId: boolean }): s
         <input name="satchelH" type="number" min="1" max="8" value="${item.satchelH ?? 1}" />
       </label>
       <label class="field">
-        <span>Gold value</span>
+        <span>Value (copper)</span>
         <input name="value" type="number" min="0" value="${item.value ?? ''}" placeholder="rarity default" />
-        <small class="muted">Shops use this as the listed price. Blank falls back to rarity.</small>
+        <small class="muted">Listed shop price in copper. Blank falls back to rarity. 10c = 1s, 10s = 1g.</small>
+      </label>
+      <label class="field">
+        <span>Restore HP</span>
+        <input name="healHp" type="number" min="0" value="${item.healHp ?? ''}" placeholder="0" />
+        <small class="muted">Used from the bag and in combat. 0 does nothing.</small>
+      </label>
+      <label class="field">
+        <span>Restore SP</span>
+        <input name="healSp" type="number" min="0" value="${item.healSp ?? ''}" placeholder="0" />
       </label>
       <fieldset class="item-flags item-form-wide">
         <legend>Flags</legend>
@@ -157,5 +166,7 @@ export function readItemForm(form: HTMLFormElement): ItemDef {
     satchelW: satchelW > 1 ? satchelW : undefined,
     satchelH: satchelH > 1 ? satchelH : undefined,
     value: Math.max(0, Math.floor(Number(data.get('value')) || 0)) || undefined,
+    healHp: Math.max(0, Math.floor(Number(data.get('healHp')) || 0)) || undefined,
+    healSp: Math.max(0, Math.floor(Number(data.get('healSp')) || 0)) || undefined,
   }
 }

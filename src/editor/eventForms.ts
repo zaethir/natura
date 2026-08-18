@@ -8,6 +8,8 @@ import type {
 } from '../data/world/types'
 import type { LootEntry } from '../data/items/types'
 import { isDiceExpr } from '../data/dice'
+import { listEncounterTables } from '../data/encounters/catalog'
+import { FOCUS_PRESETS } from '../data/encounters/types'
 import { listMonsters } from '../data/monsters/catalog'
 import { listQuests } from '../data/quests/catalog'
 import { listShops } from '../data/shops/catalog'
@@ -24,8 +26,8 @@ export const EVENT_TYPE_LABELS: Record<EventType, string> = {
   choice: 'Choice — text with buttons',
   loot: 'Loot — container or drop table',
   gather: 'Gather — harvest a node',
-  encounter: 'Encounter — random combat zone',
-  battle: 'Battle — a specific monster, once or scripted',
+  encounter: 'Encounter — random zone from the area table',
+  battle: 'Boss / scripted — a specific monster you can see',
   shop: 'Shop — open a merchant stall',
   quest: 'Quest — start or advance a quest',
 }
@@ -62,7 +64,7 @@ const FACING_OPTIONS = [
 ]
 
 const CHOICE_HINT =
-  'One per line: Label | action. Actions: close, respawn, message: text, warp: mapId, x, y, battle: monsterId, flag, shop: shopId, quest: questId'
+  'One per line: Label | action. Actions: close, respawn, rest, message: text, warp: mapId, x, y, battle: monsterId, flag, shop: shopId, quest: questId'
 
 function flagFields(existing: MapEvent | null): ModalField[] {
   return [
@@ -133,6 +135,8 @@ function serializeChoices(choices: EventChoice[]): string {
           return `${choice.label} | close`
         case 'respawn':
           return `${choice.label} | respawn${action.text ? `: ${action.text}` : ''}`
+        case 'rest':
+          return `${choice.label} | rest${action.text ? `: ${action.text}` : ''}`
         case 'message':
           return `${choice.label} | message: ${action.text}`
         case 'warp':
@@ -154,6 +158,7 @@ function parseChoiceAction(raw: string): ChoiceAction {
   const argument = rest.join(':').trim()
 
   if (keyword === 'respawn') return argument ? { kind: 'respawn', text: argument } : { kind: 'respawn' }
+  if (keyword === 'rest') return argument ? { kind: 'rest', text: argument } : { kind: 'rest' }
   if (keyword === 'message') return { kind: 'message', text: argument }
   if (keyword === 'warp') {
     const [mapId, x, y] = argument.split(',').map((part) => part.trim())
@@ -380,15 +385,22 @@ function fieldsFor(type: EventType, existing: MapEvent | null, mapIds: string[])
 
     case 'encounter': {
       const previous = existing?.type === 'encounter' ? existing : null
+      const tables = listEncounterTables()
+      const focusChance = previous?.focus?.chance ?? 0
+      const focusPreset = FOCUS_PRESETS.find((preset) => preset.chance === focusChance)?.id ?? (focusChance > 0 ? 'frequent' : 'none')
       return [
         triggerField(trigger ?? 'enter'),
-        labelField(label || 'Slime patch'),
+        labelField(label || 'Wilds'),
         {
-          name: 'monsterId',
-          label: 'Monster',
+          name: 'tableId',
+          label: 'Encounter table',
           type: 'select',
-          value: previous?.monsterId ?? 'slime',
-          options: listMonsters().map((monster) => ({ value: monster.id, label: monster.name })),
+          value: previous?.tableId ?? '',
+          options: [
+            { value: '', label: 'Map default' },
+            ...tables.map((table) => ({ value: table.id, label: table.name })),
+          ],
+          hint: 'Blank uses the map’s area table (woods, beach, cave…).',
         },
         {
           name: 'chance',
@@ -397,6 +409,24 @@ function fieldsFor(type: EventType, existing: MapEvent | null, mapIds: string[])
           value: String(previous?.chance ?? 30),
           min: 1,
           max: 100,
+        },
+        {
+          name: 'focusPreset',
+          label: 'Special on this tile',
+          type: 'select',
+          value: previous?.focus ? focusPreset : 'none',
+          options: FOCUS_PRESETS.map((preset) => ({ value: preset.id, label: preset.label })),
+          hint: 'Rolled after the zone chance. Miss falls through to the area table. Bosses use Battle, not this.',
+        },
+        {
+          name: 'focusMonsterId',
+          label: 'Special monster',
+          type: 'select',
+          value: previous?.focus?.monsterId ?? previous?.monsterId ?? '',
+          options: [
+            { value: '', label: '—' },
+            ...listMonsters().map((monster) => ({ value: monster.id, label: monster.name })),
+          ],
         },
         {
           name: 'w',
@@ -570,7 +600,13 @@ function build(
         entries: parsed.length ? parsed : [{ itemId: 'daisy', faceMin: 1, faceMax: 20, qty: '1' }],
       }
     }
-    case 'encounter':
+    case 'encounter': {
+      const focusPreset = FOCUS_PRESETS.find((preset) => preset.id === form.focusPreset)
+      const focusMonster = form.focusMonsterId?.trim()
+      const focus =
+        focusPreset && focusPreset.chance > 0 && focusMonster
+          ? { monsterId: focusMonster, chance: focusPreset.chance }
+          : undefined
       return {
         id,
         type,
@@ -578,11 +614,13 @@ function build(
         y,
         trigger: 'enter',
         label,
-        monsterId: form.monsterId || 'slime',
+        tableId: form.tableId?.trim() || undefined,
         chance: Math.max(1, Math.min(100, Math.floor(Number(form.chance) || 30))),
         w: Math.max(1, Math.floor(Number(form.w) || 1)),
         h: Math.max(1, Math.floor(Number(form.h) || 1)),
+        focus,
       }
+    }
     case 'battle':
       return {
         id,
@@ -685,8 +723,11 @@ export function describeEvent(event: MapEvent): string {
       return `${event.entries.length} drop${event.entries.length === 1 ? '' : 's'}`
     case 'gather':
       return `${event.skill} DC ${event.difficulty}`
-    case 'encounter':
-      return `${event.monsterId} ${event.chance}% ${event.w ?? 1}×${event.h ?? 1}`
+    case 'encounter': {
+      const table = event.tableId ? event.tableId : 'map table'
+      const special = event.focus ? ` + ${event.focus.monsterId} ${event.focus.chance}%` : ''
+      return `${table} ${event.chance}% ${event.w ?? 1}×${event.h ?? 1}${special}`
+    }
     case 'battle':
       return `${event.monsterId}${event.setFlag ? ` → ${event.setFlag}` : ''}`
     case 'shop':

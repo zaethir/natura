@@ -2,3 +2,9 @@
 export type LogKind = 'system' | 'travel' | 'examine' | 'loot' | 'combat'
 
 export type LogWriter = (kind: LogKind, text: string) => void
+
+export interface FightRecap {
+  foe: string
+  result: 'victory' | 'flee' | 'defeat'
+  line: string
+}

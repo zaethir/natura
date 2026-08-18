@@ -15,9 +15,12 @@ import {
   type WarpTarget,
   type WorldManifest,
 } from '../data/world/types'
+import { rollEncounterTable } from '../data/encounters/catalog'
 import { applyEquipmentBonuses } from '../data/items/equipment'
 import { addToInventory, bagCapacity, describeDrop, rollLootTable } from '../data/items/inventory'
 import type { InventoryEntry } from '../data/items/types'
+import { formatArc, purseCopper } from '../data/currency'
+import { LANDING_STORAGE_KEY } from '../data/lore/prologue'
 import { getMonster } from '../data/monsters/catalog'
 import { applyVariant, rollVariant, VARIANT_LABELS, type VariantResult } from '../data/monsters/variants'
 import {
@@ -36,23 +39,20 @@ import { CombatEngine } from './combat/engine'
 import { rollPercent } from './combat/math'
 import { updateCharacter, getSessionAccount, type Character, type CharacterPosition, type WarpExit } from '../storage/auth'
 import { openDialogue, type DialogueOptions } from './dialogue'
-import type { LogKind, LogWriter } from './log'
+import type { FightRecap, LogKind, LogWriter } from './log'
 import { getDefaultMapId, getGameMap } from './mapRegistry'
 import { FACING_VECTORS, WorldView, type Facing } from './WorldView'
 import { openShop } from '../ui/ShopModal'
+import { canCampRest } from './time'
+import { actionForCode, isTypingTarget, loadBindings } from '../storage/keybindings'
 
-const KEY_FACINGS: Record<string, Facing> = {
-  ArrowUp: 'north',
-  KeyW: 'north',
-  ArrowDown: 'south',
-  KeyS: 'south',
-  ArrowLeft: 'west',
-  KeyA: 'west',
-  ArrowRight: 'east',
-  KeyD: 'east',
+const MOVE_ACTIONS: Array<'north' | 'south' | 'west' | 'east'> = ['north', 'south', 'west', 'east']
+const MOVE_FACING: Record<'north' | 'south' | 'west' | 'east', Facing> = {
+  north: 'north',
+  south: 'south',
+  west: 'west',
+  east: 'east',
 }
-
-const INTERACT_KEYS = new Set(['KeyE', 'Space', 'Enter'])
 
 const PERSIST_DELAY_MS = 300
 
@@ -67,6 +67,7 @@ export interface GameSessionOptions {
   character: Character
   onStatusChange: (status: GameStatus) => void
   onLog?: LogWriter
+  onFightRecap?: (recap: FightRecap) => void
   onInventoryChange?: (inventory: InventoryEntry[]) => void
   onCharacterChange?: (character: Character) => void
 }
@@ -79,6 +80,7 @@ export class GameSession {
   private accountId: string
   private onStatusChange: (status: GameStatus) => void
   private onLog: LogWriter | null
+  private onFightRecap: ((recap: FightRecap) => void) | null
   private onInventoryChange: ((inventory: InventoryEntry[]) => void) | null
   private onCharacterChange: ((character: Character) => void) | null
   private canvas: HTMLCanvasElement
@@ -99,6 +101,7 @@ export class GameSession {
     this.accountId = options.accountId
     this.onStatusChange = options.onStatusChange
     this.onLog = options.onLog ?? null
+    this.onFightRecap = options.onFightRecap ?? null
     this.onInventoryChange = options.onInventoryChange ?? null
     this.onCharacterChange = options.onCharacterChange ?? null
     this.canvas = options.canvas
@@ -117,17 +120,19 @@ export class GameSession {
     this.handleKeyDown = (event: KeyboardEvent) => {
       if (this.busy || event.ctrlKey || event.altKey || event.metaKey) return
       if (isTypingTarget(event.target)) return
+      if (document.querySelector('[data-keybind-capture]')) return
 
-      if (INTERACT_KEYS.has(event.code)) {
+      const bindings = loadBindings()
+      if (actionForCode(bindings, event.code, ['interact'])) {
         event.preventDefault()
         void this.interact()
         return
       }
 
-      const facing = KEY_FACINGS[event.code]
-      if (!facing) return
+      const move = actionForCode(bindings, event.code, MOVE_ACTIONS)
+      if (!move) return
       event.preventDefault()
-      void this.step(facing)
+      void this.step(MOVE_FACING[move])
     }
 
     window.addEventListener('keydown', this.handleKeyDown)
@@ -135,7 +140,7 @@ export class GameSession {
     this.syncView()
     // The stored position may have been repaired or backfilled during resolve.
     this.persistNow()
-    this.log('system', `You stand in ${this.map.name}.`)
+    this.logArrival()
   }
 
   destroy(): void {
@@ -274,6 +279,8 @@ export class GameSession {
         await this.talk({ text: action.text ?? 'This is where you will return.' })
         this.log('system', 'You make camp. This is where you will return.')
         return false
+      case 'rest':
+        return this.restAtCamp(action.text, action.setSpawn !== false)
       case 'warp':
         return this.warp(action)
       case 'battle':
@@ -349,6 +356,25 @@ export class GameSession {
     })
     this.log('travel', `You enter ${destination.name}.`)
     return true
+  }
+
+  private async restAtCamp(text?: string, setSpawn = true): Promise<boolean> {
+    if (!canCampRest()) {
+      await this.talk({ text: 'The sun is still up. Rest here after dark.' })
+      return false
+    }
+    const character = getSessionAccount()?.character
+    if (!character) return false
+    if (setSpawn) this.setRespawn()
+    const maxHp = character.stats.hp
+    const maxSp = character.stats.sp
+    const latest = updateCharacter(this.accountId, { hp: maxHp, sp: maxSp })
+    if (latest) this.onCharacterChange?.(latest)
+    await this.talk({
+      text: text ?? 'You sleep. When you wake, the ache is gone and this is where you will return.',
+    })
+    this.log('system', 'You rest. HP and SP are full.')
+    return false
   }
 
   private setRespawn(): void {
@@ -473,9 +499,21 @@ export class GameSession {
   private async tryEncounter(event: Extract<MapEvent, { type: 'encounter' }>): Promise<boolean> {
     if (this.encounterGraceId === event.id) return false
     if (!rollPercent(event.chance)) return false
-    const started = await this.startFight({ monsterId: event.monsterId, variants: true })
+    const monsterId = this.pickEncounterMonster(event)
+    if (!monsterId) {
+      this.log('system', 'The grass is quiet.')
+      return false
+    }
+    const started = await this.startFight({ monsterId, variants: true })
     if (started) this.encounterGraceId = event.id
     return started
+  }
+
+  private pickEncounterMonster(event: Extract<MapEvent, { type: 'encounter' }>): string | null {
+    if (event.focus && rollPercent(event.focus.chance)) return event.focus.monsterId
+    const fromTable = rollEncounterTable(event.tableId || this.map.encounterTableId)
+    if (fromTable) return fromTable
+    return event.monsterId ?? null
   }
 
   private async tryScriptedBattle(event: Extract<MapEvent, { type: 'battle' }>): Promise<boolean> {
@@ -538,6 +576,7 @@ export class GameSession {
 
     if (outcome === 'fled') {
       this.log('combat', `You break away from the ${variant.name}.`)
+      this.onFightRecap?.({ foe: variant.name, result: 'flee', line: 'Fled the fight.' })
       return true
     }
 
@@ -587,7 +626,7 @@ export class GameSession {
     }
 
     const xpGain = luckXp(Math.round(monster.xp * variant.xpMult), luck)
-    const goldGain = Math.round((monster.gold ?? 0) * variant.goldMult)
+    const copperGain = Math.round((monster.copper ?? 0) * variant.goldMult)
     const leveled = applyXp({ ...character, hp, sp, inventory: bag }, xpGain)
     const latest = updateCharacter(this.accountId, {
       inventory: bag,
@@ -596,7 +635,8 @@ export class GameSession {
       xp: leveled.xp,
       level: leveled.level,
       stats: leveled.stats,
-      gold: (character.gold ?? 0) + goldGain,
+      copper: purseCopper(character) + copperGain,
+      gold: undefined,
     })
     if (latest) {
       this.onInventoryChange?.(latest.inventory ?? [])
@@ -606,7 +646,7 @@ export class GameSession {
     const lines: Array<{ label: string; detail?: string }> = [
       { label: `${xpGain} experience`, detail: leveled.gained ? `Level ${leveled.level}` : undefined },
     ]
-    if (goldGain > 0) lines.push({ label: `${goldGain} gold` })
+    if (copperGain > 0) lines.push({ label: formatArc(copperGain) })
     lines.push(...taken.map((line) => ({ label: line })))
     if (left.length) lines.push({ label: `Left behind: ${joinList(left)}` })
     if (leveled.gained) {
@@ -623,6 +663,11 @@ export class GameSession {
       host,
     })
     this.log('combat', `The ${variant.name} collapses.`)
+    this.onFightRecap?.({
+      foe: variant.name,
+      result: 'victory',
+      line: lines.map((row) => [row.label, row.detail].filter(Boolean).join(' · ')).join(' · '),
+    })
   }
 
   private async dieAndRespawn(inventory: InventoryEntry[]): Promise<void> {
@@ -646,6 +691,7 @@ export class GameSession {
       this.onCharacterChange?.(latest)
     }
     this.log('combat', 'You fall, and wake at camp.')
+    this.onFightRecap?.({ foe: 'Defeat', result: 'defeat', line: 'You fell, and woke at camp.' })
   }
 
   private returnToSpawn(): void {
@@ -725,7 +771,8 @@ export class GameSession {
       getCharacter: () => getSessionAccount()?.character as Character,
       onChange: (character) => {
         const latest = updateCharacter(this.accountId, {
-          gold: character.gold,
+          copper: character.copper,
+          gold: undefined,
           inventory: character.inventory,
           shopStock: character.shopStock,
         })
@@ -777,7 +824,10 @@ export class GameSession {
   private persistQuestMutation(mutation: QuestMutation): void {
     const patch: Partial<Character> = { quests: mutation.quests }
     if (mutation.inventory) patch.inventory = mutation.inventory
-    if (mutation.gold !== undefined) patch.gold = mutation.gold
+    if (mutation.copper !== undefined) {
+      patch.copper = mutation.copper
+      patch.gold = undefined
+    }
     if (mutation.xpPatch) Object.assign(patch, mutation.xpPatch)
     const latest = updateCharacter(this.accountId, patch)
     if (latest) {
@@ -864,6 +914,14 @@ export class GameSession {
   private persistNow(): void {
     const position: CharacterPosition = { mapId: this.map.id, x: this.x, y: this.y }
     updateCharacter(this.accountId, { position })
+  }
+
+  private logArrival(): void {
+    if (sessionStorage.getItem(LANDING_STORAGE_KEY)) {
+      sessionStorage.removeItem(LANDING_STORAGE_KEY)
+      this.log('travel', 'Lindon Forrest: “The ship is behind you. Walk.”')
+    }
+    this.log('system', `You stand in ${this.map.name}.`)
   }
 
   private log(kind: LogKind, text: string): void {
@@ -954,16 +1012,6 @@ function nearestFree(preferred: number, size: number, isFree: (value: number) =>
     }
   }
   return null
-}
-
-function isTypingTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false
-  return (
-    target.isContentEditable ||
-    target instanceof HTMLInputElement ||
-    target instanceof HTMLTextAreaElement ||
-    target instanceof HTMLSelectElement
-  )
 }
 
 /**

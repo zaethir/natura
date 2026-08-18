@@ -2,8 +2,10 @@ import { escapeHtml, navigate } from '../router'
 import type { Screen } from '../screens/screenUtils'
 import { canOpenMapEditor, grantAdminSession } from '../storage/admin'
 import type { MonsterDef } from '../data/monsters/types'
+import { SPAWN_RARITY_LABELS } from '../data/monsters/types'
+import { rememberEncounterTable } from '../data/encounters/catalog'
 import { editorNavButtons } from './editorNav'
-import { deleteMonster, editorHealthCheck, loadMonsters, saveMonster } from './editorApi'
+import { deleteMonster, editorHealthCheck, loadEncounterTables, loadMonsters, saveEncounterTable, saveMonster } from './editorApi'
 import {
   blankMonster,
   bindMonsterForm,
@@ -41,6 +43,8 @@ export class MonsterEditorScreen implements Screen {
 
     try {
       this.monsters = await loadMonsters()
+      const tables = await loadEncounterTables()
+      for (const table of tables) rememberEncounterTable(table)
       this.selectedId = this.monsters[0]?.id ?? null
       this.bindUi()
       this.refreshUi()
@@ -113,6 +117,10 @@ export class MonsterEditorScreen implements Screen {
       if (!this.confirmLeave()) return
       navigate('admin-quest-editor')
     })
+    this.on(root.querySelector('#goto-encounters-btn'), 'click', () => {
+      if (!this.confirmLeave()) return
+      navigate('admin-encounter-editor')
+    })
     this.on(root.querySelector('#back-game-btn'), 'click', () => {
       if (!this.confirmLeave()) return
       navigate('game')
@@ -171,7 +179,7 @@ export class MonsterEditorScreen implements Screen {
           >
             <span class="palette-swatch palette-swatch-emoji">${escapeHtml(monster.glyph)}</span>
             <span class="palette-name">${escapeHtml(monster.name)}</span>
-            <span class="muted">${monster.hp} HP</span>
+            <span class="muted">${SPAWN_RARITY_LABELS[monster.rarity]} · ${monster.hp} HP</span>
           </button>
         `,
       )
@@ -296,6 +304,7 @@ export class MonsterEditorScreen implements Screen {
         return
       }
       const saved = await saveMonster(monster)
+      await this.syncAreas(form, saved.id)
       this.monsters = this.monsters
         .filter((existing) => existing.id !== this.selectedId)
         .concat(saved)
@@ -339,6 +348,23 @@ export class MonsterEditorScreen implements Screen {
       this.setStatus(`Deleted ${monster.id}.json`)
     } catch (error) {
       this.setStatus(this.errorText(error), 'error')
+    }
+  }
+
+  private async syncAreas(form: HTMLFormElement, monsterId: string): Promise<void> {
+    const selected = new Set(
+      [...form.querySelectorAll<HTMLInputElement>('[data-area-table]:checked')].map((input) => input.value),
+    )
+    const tables = await loadEncounterTables()
+    for (const table of tables) {
+      const has = table.rows.some((row) => row.monsterId === monsterId)
+      const should = selected.has(table.id)
+      if (has === should) continue
+      const rows = should
+        ? [...table.rows, { monsterId }]
+        : table.rows.filter((row) => row.monsterId !== monsterId)
+      if (rows.length === 0) continue
+      await saveEncounterTable({ ...table, rows })
     }
   }
 

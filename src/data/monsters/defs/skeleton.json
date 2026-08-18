@@ -2,6 +2,7 @@
   "id": "skeleton",
   "name": "Skeleton",
   "glyph": "💀",
+  "rarity": "uncommon",
   "hp": 22,
   "str": 8,
   "agi": 6,
@@ -10,7 +11,7 @@
   "speed": 5,
   "evade": 13,
   "xp": 20,
-  "gold": 6,
+  "copper": 6,
   "damage": "1d6",
   "moves": [
     { "id": "strike", "weight": 5 },

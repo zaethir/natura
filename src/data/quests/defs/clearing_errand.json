@@ -3,6 +3,7 @@
   "title": "A Clearing Errand",
   "giver": "Weathered notice",
   "summary": "Someone nailed a job to a tree: thin the slimes, pick a daisy, come back.",
+  "track": "errand",
   "autoAccept": true,
   "stages": [
     {
@@ -30,7 +31,7 @@
       "objective": { "kind": "talk", "targetId": "ev-mc-quest-board", "count": 1 },
       "reward": {
         "xp": 20,
-        "gold": 12,
+          "copper": 12,
         "items": [{ "itemId": "trail_ration", "qty": 1 }]
       }
     }

@@ -31,9 +31,9 @@ function stockRow(row: ShopStockRow, index: number): string {
         <small class="muted">Blank = infinite.</small>
       </label>
       <label class="field">
-        <span>Price override</span>
+        <span>Price override (copper)</span>
         <input data-field="price" type="number" min="1" value="${row.price ?? ''}" placeholder="catalog" />
-        <small class="muted">Blank uses the item value / rarity default.</small>
+        <small class="muted">Blank uses item value. 10c = 1s, 10s = 1g.</small>
       </label>
       <label class="toggle-field"><input data-field="canBuy" type="checkbox" ${row.canBuy === false ? '' : 'checked'} /><span>Sold to player</span></label>
       <label class="toggle-field"><input data-field="canSell" type="checkbox" ${row.canSell ? 'checked' : ''} /><span>Buys this item even if unlisted</span></label>
@@ -57,6 +57,11 @@ export function renderShopFields(shop: ShopDef, options: { lockId: boolean }): s
       <label class="field">
         <span>Merchant</span>
         <input name="merchantName" type="text" value="${escapeHtml(shop.merchantName)}" placeholder="Greta Mansell" />
+      </label>
+      <label class="field">
+        <span>Portrait glyph</span>
+        <input name="portrait" type="text" value="${escapeHtml(shop.portrait ?? '')}" placeholder="optional" />
+        <small class="muted">Shown in the shop stall. Leave blank for a sprite well. Later NPCs can share this face.</small>
       </label>
       <label class="field">
         <span>Require flag</span>
@@ -173,6 +178,7 @@ export function readShopForm(form: HTMLFormElement): ShopDef {
     allowBuy: form.querySelector<HTMLInputElement>('input[name="allowBuy"]')?.checked !== false,
     allowSell: form.querySelector<HTMLInputElement>('input[name="allowSell"]')?.checked !== false,
     requireFlag: String(data.get('requireFlag') ?? '').trim() || undefined,
+    portrait: String(data.get('portrait') ?? '').trim() || undefined,
     inventory: readRows(form),
   }
 }

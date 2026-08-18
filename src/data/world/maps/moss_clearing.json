@@ -1,6 +1,7 @@
 {
   "id": "moss_clearing",
   "name": "Moss Clearing",
+  "encounterTableId": "moss_clearing",
   "width": 16,
   "height": 12,
   "tileSize": 32,
@@ -391,8 +392,8 @@
       false,
       false,
       false,
-      false,
-      false,
+      true,
+      true,
       true,
       false,
       false,
@@ -1108,6 +1109,20 @@
       "x": 2,
       "y": 6,
       "layer": 1
+    },
+    {
+      "id": "obj-5b7a4a8e",
+      "assetId": "npc:merchant",
+      "x": 6,
+      "y": 8,
+      "layer": 2
+    },
+    {
+      "id": "obj-3a720293",
+      "assetId": "npc:fairy",
+      "x": 5,
+      "y": 8,
+      "layer": 2
     }
   ],
   "events": [
@@ -1163,10 +1178,10 @@
       "text": "Patched canvas, still dry inside. The bedroll has been aired recently, which means somebody means to come back for it.",
       "choices": [
         {
-          "label": "Make this your camp",
+          "label": "Rest here",
           "action": {
-            "kind": "respawn",
-            "text": "You bank the fire and set your pack down by the flap. This is where you will return."
+            "kind": "rest",
+            "text": "You sleep. When you wake, the ache is gone and this is where you will return."
           }
         },
         {
@@ -1375,8 +1390,7 @@
       "x": 5,
       "y": 6,
       "trigger": "enter",
-      "label": "Slime patch",
-      "monsterId": "slime",
+      "label": "Wilds",
       "chance": 30,
       "w": 1,
       "h": 1
@@ -1387,8 +1401,7 @@
       "x": 7,
       "y": 5,
       "trigger": "enter",
-      "label": "Slime patch",
-      "monsterId": "slime",
+      "label": "Wilds",
       "chance": 30,
       "w": 1,
       "h": 1
@@ -1399,8 +1412,7 @@
       "x": 3,
       "y": 1,
       "trigger": "enter",
-      "label": "Slime patch",
-      "monsterId": "slime",
+      "label": "Wilds",
       "chance": 30,
       "w": 1,
       "h": 1
@@ -1411,8 +1423,7 @@
       "x": 3,
       "y": 10,
       "trigger": "enter",
-      "label": "Slime patch",
-      "monsterId": "slime",
+      "label": "Wilds",
       "chance": 30,
       "w": 1,
       "h": 1
@@ -1423,8 +1434,7 @@
       "x": 14,
       "y": 4,
       "trigger": "enter",
-      "label": "Slime patch",
-      "monsterId": "slime",
+      "label": "Wilds",
       "chance": 30,
       "w": 1,
       "h": 1
@@ -1435,8 +1445,7 @@
       "x": 9,
       "y": 7,
       "trigger": "enter",
-      "label": "Slime patch",
-      "monsterId": "slime",
+      "label": "Wilds",
       "chance": 30,
       "w": 1,
       "h": 1

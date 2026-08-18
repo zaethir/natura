@@ -1,3 +1,9 @@
+import { forgetEncounterTable, listEncounterTables, rememberEncounterTable } from '../data/encounters/catalog'
+import {
+  normalizeEncounterTable,
+  serializeEncounterTable,
+  type EncounterTable,
+} from '../data/encounters/types'
 import { forgetItem, listItems, rememberItem } from '../data/items/catalog'
 import { normalizeItem, serializeItem } from '../data/items/schema'
 import type { ItemDef } from '../data/items/types'
@@ -267,6 +273,39 @@ export async function saveQuest(quest: QuestDef): Promise<QuestDef> {
 export async function deleteQuest(questId: string): Promise<void> {
   await editorFetch(`/quest/${questId}`, { method: 'DELETE' })
   forgetQuest(questId)
+}
+
+export async function loadEncounterTables(): Promise<EncounterTable[]> {
+  if (!isDevEnvironment()) return listEncounterTables()
+  try {
+    const result = await editorFetch<{ encounters: unknown[] }>('/encounters')
+    return result.encounters
+      .flatMap((raw) => {
+        try {
+          return [normalizeEncounterTable(raw)]
+        } catch {
+          return []
+        }
+      })
+      .sort((a, b) => a.name.localeCompare(b.name))
+  } catch {
+    return listEncounterTables()
+  }
+}
+
+export async function saveEncounterTable(table: EncounterTable): Promise<EncounterTable> {
+  const normalized = serializeEncounterTable(table)
+  await editorFetch(`/encounter/${normalized.id}`, {
+    method: 'POST',
+    body: JSON.stringify(normalized),
+  })
+  rememberEncounterTable(normalized)
+  return normalized
+}
+
+export async function deleteEncounterTable(tableId: string): Promise<void> {
+  await editorFetch(`/encounter/${tableId}`, { method: 'DELETE' })
+  forgetEncounterTable(tableId)
 }
 
 export function createObjectId(): string {

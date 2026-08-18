@@ -6,6 +6,7 @@
   "rarity": "common",
   "stack": 20,
   "consumable": true,
+  "healHp": 3,
   "material": true,
   "satchelW": 2
 }

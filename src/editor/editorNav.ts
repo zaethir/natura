@@ -1,9 +1,10 @@
-export type EditorKind = 'maps' | 'items' | 'monsters' | 'shops' | 'quests'
+export type EditorKind = 'maps' | 'items' | 'monsters' | 'encounters' | 'shops' | 'quests'
 
 const LINKS: Array<{ kind: EditorKind; id: string; label: string }> = [
   { kind: 'maps', id: 'goto-maps-btn', label: 'Maps' },
   { kind: 'items', id: 'goto-items-btn', label: 'Items' },
   { kind: 'monsters', id: 'goto-monsters-btn', label: 'Monsters' },
+  { kind: 'encounters', id: 'goto-encounters-btn', label: 'Encounters' },
   { kind: 'shops', id: 'goto-shops-btn', label: 'Shops' },
   { kind: 'quests', id: 'goto-quests-btn', label: 'Quests' },
 ]

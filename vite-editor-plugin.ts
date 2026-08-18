@@ -13,6 +13,7 @@ interface EditorPaths {
   monstersDir: string
   shopsDir: string
   questsDir: string
+  encountersDir: string
   assetsDir: string
   manifestPath: string
 }
@@ -27,6 +28,7 @@ function getPaths(root: string): EditorPaths {
     monstersDir: path.join(root, 'src', 'data', 'monsters', 'defs'),
     shopsDir: path.join(root, 'src', 'data', 'shops', 'defs'),
     questsDir: path.join(root, 'src', 'data', 'quests', 'defs'),
+    encountersDir: path.join(root, 'src', 'data', 'encounters', 'defs'),
     assetsDir: path.join(root, 'public', 'assets', 'world'),
     manifestPath: path.join(worldDir, 'manifest.json'),
   }
@@ -205,6 +207,11 @@ export function editorPlugin(): Plugin {
         return
       }
 
+      if (req.method === 'GET' && pathname === `${EDITOR_PREFIX}/encounters`) {
+        sendJson(res, 200, { encounters: readJsonDefs(paths.encountersDir) })
+        return
+      }
+
       const itemMatch = pathname.match(new RegExp(`^${EDITOR_PREFIX}/item/([a-z][a-z0-9_]*)$`))
       if (itemMatch) {
         const itemId = sanitizeItemId(itemMatch[1])
@@ -369,6 +376,47 @@ export function editorPlugin(): Plugin {
         }
       }
 
+      const encounterMatch = pathname.match(new RegExp(`^${EDITOR_PREFIX}/encounter/([a-z][a-z0-9_]*)$`))
+      if (encounterMatch) {
+        const encounterId = sanitizeItemId(encounterMatch[1])
+        if (!encounterId) {
+          sendJson(res, 400, { ok: false, error: 'Invalid encounter table id.' })
+          return
+        }
+        const encounterPath = path.join(paths.encountersDir, `${encounterId}.json`)
+
+        if (req.method === 'GET') {
+          if (!fs.existsSync(encounterPath)) {
+            sendJson(res, 404, { ok: false, error: 'Encounter table not found.' })
+            return
+          }
+          sendJson(res, 200, JSON.parse(fs.readFileSync(encounterPath, 'utf8')))
+          return
+        }
+
+        if (req.method === 'POST') {
+          const body = JSON.parse(await readBody(req)) as { id?: string }
+          if (!body || typeof body !== 'object' || Array.isArray(body)) {
+            sendJson(res, 400, { ok: false, error: 'Encounter body must be a single object.' })
+            return
+          }
+          if (body.id && body.id !== encounterId) {
+            sendJson(res, 400, { ok: false, error: 'Encounter id must match the filename.' })
+            return
+          }
+          ensureDir(paths.encountersDir)
+          writeJsonFile(encounterPath, { ...body, id: encounterId })
+          sendJson(res, 200, { ok: true })
+          return
+        }
+
+        if (req.method === 'DELETE') {
+          if (fs.existsSync(encounterPath)) fs.unlinkSync(encounterPath)
+          sendJson(res, 200, { ok: true })
+          return
+        }
+      }
+
       sendJson(res, 404, { ok: false, error: 'Unknown editor route.' })
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Editor server error'
@@ -386,6 +434,7 @@ export function editorPlugin(): Plugin {
       ensureDir(paths.monstersDir)
       ensureDir(paths.shopsDir)
       ensureDir(paths.questsDir)
+      ensureDir(paths.encountersDir)
       ensureDir(paths.assetsDir)
     },
     configureServer(server: ViteDevServer) {

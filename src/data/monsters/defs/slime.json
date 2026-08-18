@@ -2,6 +2,7 @@
   "id": "slime",
   "name": "Slime",
   "glyph": "🟢",
+  "rarity": "common",
   "hp": 16,
   "str": 4,
   "agi": 5,
@@ -10,7 +11,7 @@
   "speed": 4,
   "evade": 12,
   "xp": 12,
-  "gold": 2,
+  "copper": 2,
   "damage": "1d4",
   "spitDamage": "1d3",
   "moves": [

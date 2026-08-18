@@ -1,28 +1,44 @@
 import { CLASSES } from '../data/classes'
+import { purseArclight, purseCopper } from '../data/currency'
 import { GameSession } from '../game/GameSession'
 import { escapeHtml, navigate } from '../router'
 import { canOpenMapEditor } from '../storage/admin'
+import { actionForCode, isTypingTarget, loadBindings, PANEL_ACTIONS } from '../storage/keybindings'
 import {
   getSessionAccount,
   logout,
   updateCharacter,
   type Character,
 } from '../storage/auth'
-import { bagCapacity, describeDrop } from '../data/items/inventory'
+import { bagCapacity, describeDrop, removeQty } from '../data/items/inventory'
 import { getItem } from '../data/items/catalog'
+import { describeUse, itemRestore, restoreLine } from '../data/items/use'
+import { currentHp, currentSp } from '../data/vitals'
 import { equipFromBag, unequipToBag, type Equipment } from '../data/items/equipment'
-import type { EquipSlot } from '../data/items/types'
+import type { EquipSlot, InventoryEntry, ItemDef } from '../data/items/types'
 import { openDialogue } from '../game/dialogue'
 import { characterPanelDefinition, CharacterView } from '../ui/CharacterPanel'
 import { bagPanelDefinition, BagView } from '../ui/BagPanel'
 import { equipmentPanelDefinition, EquipmentView } from '../ui/EquipmentPanel'
 import { logPanelDefinition, MessageLog } from '../ui/MessageLog'
+import { optionsPanelDefinition, OptionsView } from '../ui/OptionsPanel'
 import { PanelManager } from '../ui/PanelManager'
 import { questLogPanelDefinition, QuestLogView } from '../ui/QuestLogPanel'
+import { naturaMark, railIcon } from '../ui/railMark'
 import type { Screen } from './screenUtils'
 
 /** Panels a new character starts with. Everything else opens from the rail. */
 const DEFAULT_OPEN = ['character', 'log']
+const RAIL_FOLD_KEY = 'rpg-natura-rail-folded'
+
+function navItem(id: string, label: string, disabled = false): string {
+  return `
+    <button type="button" class="nav-item" data-panel="${id}" ${disabled ? 'disabled' : ''} title="${label}">
+      <span class="nav-icon">${railIcon(id)}</span>
+      <span class="nav-label">${label}</span>
+    </button>
+  `
+}
 
 export class GameShellScreen implements Screen {
   private session: GameSession | null = null
@@ -32,6 +48,8 @@ export class GameShellScreen implements Screen {
   private equipment: EquipmentView | null = null
   private characterView: CharacterView | null = null
   private questLog: QuestLogView | null = null
+  private options: OptionsView | null = null
+  private handlePanelKeys: ((event: KeyboardEvent) => void) | null = null
 
   mount(container: HTMLElement): void {
     const account = getSessionAccount()
@@ -46,31 +64,41 @@ export class GameShellScreen implements Screen {
 
     container.innerHTML = `
       <div class="game-shell">
-        <aside class="game-sidebar">
-          <div class="sidebar-brand">
-            <p class="auth-kicker">RPG Natura</p>
+        <aside class="game-sidebar" id="game-sidebar">
+          <button type="button" class="sidebar-logo" id="sidebar-fold-btn" title="Fold sidebar" aria-label="Fold sidebar" aria-expanded="true">
+            ${naturaMark()}
+          </button>
+
+          <nav class="sidebar-menu" aria-label="Game panels">
+            ${navItem('options', 'Options')}
+            ${navItem('character', 'Character')}
+            ${navItem('log', 'Log')}
+            ${navItem('bag', 'Bag')}
+            ${navItem('equipment', 'Equipment')}
+            ${navItem('quests', 'Quests')}
+            ${navItem('actions', 'Actions', true)}
+            ${navItem('collection', 'Collection', true)}
+          </nav>
+
+          <div class="sidebar-identity">
             <h2>${escapeHtml(character.name)}</h2>
             <p class="sidebar-class">${gameClass.name} · Lv ${character.level}</p>
           </div>
 
-          <nav class="sidebar-nav" aria-label="Game panels">
-            <button type="button" class="nav-item" data-panel="character">Character</button>
-            <button type="button" class="nav-item" data-panel="log">Log</button>
-            <button type="button" class="nav-item" data-panel="bag">Bag</button>
-            <button type="button" class="nav-item" data-panel="equipment">Equipment</button>
-            <button type="button" class="nav-item" data-panel="quests">Quests</button>
-            <button type="button" class="nav-item" disabled>Actions</button>
-            <button type="button" class="nav-item" disabled>Collection</button>
-          </nav>
-
-          <button type="button" class="btn btn-secondary btn-block" id="logout-btn">Log Out</button>
+          <button type="button" class="nav-item sidebar-logout" id="logout-btn" title="Log out">
+            <span class="nav-icon">${railIcon('logout')}</span>
+            <span class="nav-label">Log Out</span>
+          </button>
           ${
             showAdminLink
-              ? `<button type="button" class="btn btn-secondary btn-block" id="map-editor-btn">Map Editor (Dev)</button>
-                 <button type="button" class="btn btn-secondary btn-block" id="item-editor-btn">Item Editor (Dev)</button>
-                 <button type="button" class="btn btn-secondary btn-block" id="monster-editor-btn">Monster Editor (Dev)</button>
-                 <button type="button" class="btn btn-secondary btn-block" id="shop-editor-btn">Shop Editor (Dev)</button>
-                 <button type="button" class="btn btn-secondary btn-block" id="quest-editor-btn">Quest Editor (Dev)</button>`
+              ? `<div class="sidebar-dev">
+                   <button type="button" class="btn btn-secondary btn-block" id="map-editor-btn">Map Editor (Dev)</button>
+                   <button type="button" class="btn btn-secondary btn-block" id="item-editor-btn">Item Editor (Dev)</button>
+                   <button type="button" class="btn btn-secondary btn-block" id="monster-editor-btn">Monster Editor (Dev)</button>
+                   <button type="button" class="btn btn-secondary btn-block" id="shop-editor-btn">Shop Editor (Dev)</button>
+                   <button type="button" class="btn btn-secondary btn-block" id="quest-editor-btn">Quest Editor (Dev)</button>
+                   <button type="button" class="btn btn-secondary btn-block" id="encounter-editor-btn">Encounter Editor (Dev)</button>
+                 </div>`
               : ''
           }
         </aside>
@@ -83,7 +111,7 @@ export class GameShellScreen implements Screen {
             <footer class="viewport-status">
               <span class="status-location" id="status-location"></span>
               <span class="status-facing" id="status-facing"></span>
-              <span class="status-hint">Arrow keys or WASD</span>
+              <span class="status-hint">WASD or arrows · E interact · Q quests · O options</span>
             </footer>
           </section>
 
@@ -112,12 +140,20 @@ export class GameShellScreen implements Screen {
     container.querySelector('#quest-editor-btn')?.addEventListener('click', () => {
       navigate('admin-quest-editor')
     })
+    container.querySelector('#encounter-editor-btn')?.addEventListener('click', () => {
+      navigate('admin-encounter-editor')
+    })
 
     this.startPanels(container, account.id, character)
     this.startSession(container, account.id, character)
+    this.bindRailFold(container)
   }
 
   unmount(): void {
+    if (this.handlePanelKeys) {
+      window.removeEventListener('keydown', this.handlePanelKeys)
+      this.handlePanelKeys = null
+    }
     this.session?.destroy()
     this.session = null
     this.panels?.destroy()
@@ -126,6 +162,8 @@ export class GameShellScreen implements Screen {
     this.bag = null
     this.equipment?.destroy()
     this.equipment = null
+    this.options?.destroy()
+    this.options = null
     this.characterView = null
     this.questLog = null
     this.log = null
@@ -164,6 +202,7 @@ export class GameShellScreen implements Screen {
       const latest = updateCharacter(accountId, { inventory, equipment })
       if (!latest) return
       bag.setState(latest.inventory ?? [], bagCapacity(latest.bagCapacity))
+      bag.setPurse(purseCopper(latest), purseArclight(latest))
       gear.setState(latest.equipment ?? {})
       characterView.setCharacter(latest)
     }
@@ -173,6 +212,7 @@ export class GameShellScreen implements Screen {
         updateCharacter(accountId, { inventory })
       },
       onLog: (kind, text) => log.push(kind, text),
+      onUse: (uid, item) => this.useFromBag(accountId, uid, item),
       onEquip: (uid) => {
         const latest = getSessionAccount()?.character
         if (!latest) return
@@ -198,6 +238,7 @@ export class GameShellScreen implements Screen {
     })
     this.bag = bag
     bag.setState(character.inventory ?? [], bagCapacity(character.bagCapacity))
+    bag.setPurse(purseCopper(character), purseArclight(character))
 
     const gear = new EquipmentView({
       onUnequip: (slot: EquipSlot) => {
@@ -227,6 +268,9 @@ export class GameShellScreen implements Screen {
     const questLog = new QuestLogView(character)
     this.questLog = questLog
     manager.register(questLogPanelDefinition(questLog))
+    const options = new OptionsView()
+    this.options = options
+    manager.register(optionsPanelDefinition(options))
     manager.applyLayout(character.panels)
 
     for (const button of railButtons) {
@@ -246,6 +290,7 @@ export class GameShellScreen implements Screen {
     }
 
     syncRail(manager)
+    this.bindPanelKeys(manager)
   }
 
   private startSession(container: HTMLElement, accountId: string, character: Character): void {
@@ -264,14 +309,17 @@ export class GameShellScreen implements Screen {
           if (facingEl) facingEl.textContent = status.facing
         },
         onLog: (kind, text) => this.log?.push(kind, text),
+        onFightRecap: (recap) => this.log?.setFightRecap(recap),
         onInventoryChange: (inventory) => {
           const latest = getSessionAccount()?.character
           this.bag?.setState(inventory, bagCapacity(latest?.bagCapacity))
+          if (latest) this.bag?.setPurse(purseCopper(latest), purseArclight(latest))
         },
         onCharacterChange: (updated) => {
           this.characterView?.setCharacter(updated)
           this.questLog?.setCharacter(updated)
           this.bag?.setState(updated.inventory ?? [], bagCapacity(updated.bagCapacity))
+          this.bag?.setPurse(purseCopper(updated), purseArclight(updated))
           this.equipment?.setState(updated.equipment ?? {})
           const classEl = container.querySelector('.sidebar-class')
           const gameClass = CLASSES[updated.classId]
@@ -331,5 +379,67 @@ export class GameShellScreen implements Screen {
     if (!updated) return
     this.bag?.setState(updated.inventory ?? [], bagCapacity(updated.bagCapacity))
     this.log?.push('system', `You drop ${describeDrop(still.itemId, still.qty)}. It is gone.`)
+  }
+
+  private useFromBag(accountId: string, uid: string, item: ItemDef): InventoryEntry[] | null {
+    if (document.querySelector('.combat-overlay')) {
+      this.log?.push('system', 'Use items from the fight commands during a battle.')
+      return null
+    }
+
+    const latest = getSessionAccount()?.character
+    if (!latest) return null
+    if (!(latest.inventory ?? []).some((pile) => pile.uid === uid)) return null
+
+    const restore = itemRestore(item)
+    const maxHp = Math.max(1, latest.stats.hp)
+    const maxSp = Math.max(0, latest.stats.sp)
+    const beforeHp = currentHp(latest)
+    const beforeSp = currentSp(latest)
+    const hp = restore ? Math.min(maxHp, beforeHp + restore.hp) : beforeHp
+    const sp = restore ? Math.min(maxSp, beforeSp + restore.sp) : beforeSp
+    const inventory = removeQty(latest.inventory ?? [], uid, 1)
+    const updated = updateCharacter(accountId, restore ? { inventory, hp, sp } : { inventory })
+    if (!updated) return null
+
+    this.characterView?.setCharacter(updated)
+    this.questLog?.setCharacter(updated)
+    this.bag?.setPurse(purseCopper(updated), purseArclight(updated))
+
+    const gained = restoreLine(hp - beforeHp, sp - beforeSp)
+    this.log?.push('system', [describeUse(item), gained].filter(Boolean).join(' '))
+    return updated.inventory ?? []
+  }
+
+  private bindPanelKeys(manager: PanelManager): void {
+    if (this.handlePanelKeys) window.removeEventListener('keydown', this.handlePanelKeys)
+    this.handlePanelKeys = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.altKey || event.metaKey) return
+      if (isTypingTarget(event.target)) return
+      if (document.querySelector('[data-keybind-capture]')) return
+      if (document.querySelector('.dialogue-overlay, .combat-overlay, .shop-overlay, .modal-overlay')) return
+      const action = actionForCode(loadBindings(), event.code, [...PANEL_ACTIONS])
+      if (!action) return
+      event.preventDefault()
+      manager.toggle(action)
+    }
+    window.addEventListener('keydown', this.handlePanelKeys)
+  }
+
+  private bindRailFold(container: HTMLElement): void {
+    const shell = container.querySelector('.game-shell')
+    const button = container.querySelector<HTMLButtonElement>('#sidebar-fold-btn')
+    if (!shell || !button) return
+
+    const apply = (folded: boolean) => {
+      shell.classList.toggle('is-rail-folded', folded)
+      button.setAttribute('aria-expanded', folded ? 'false' : 'true')
+      button.title = folded ? 'Expand sidebar' : 'Fold sidebar'
+      button.setAttribute('aria-label', button.title)
+      localStorage.setItem(RAIL_FOLD_KEY, folded ? '1' : '0')
+    }
+
+    apply(localStorage.getItem(RAIL_FOLD_KEY) === '1')
+    button.addEventListener('click', () => apply(!shell.classList.contains('is-rail-folded')))
   }
 }

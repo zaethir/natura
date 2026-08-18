@@ -1,6 +1,7 @@
 {
   "id": "deep_woods",
   "name": "Deep Woods",
+  "encounterTableId": "deep_woods",
   "width": 16,
   "height": 12,
   "tileSize": 32,
@@ -1658,6 +1659,17 @@
       "toX": 5,
       "toY": 5,
       "facing": "north"
+    },
+    {
+      "id": "ev-dw-wilds",
+      "type": "encounter",
+      "x": 2,
+      "y": 2,
+      "trigger": "enter",
+      "label": "Wilds",
+      "chance": 30,
+      "w": 8,
+      "h": 6
     }
   ]
 }

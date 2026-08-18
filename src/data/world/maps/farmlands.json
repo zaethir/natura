@@ -1,6 +1,7 @@
 {
   "id": "farmlands",
   "name": "Farmlands",
+  "encounterTableId": "farmlands",
   "width": 16,
   "height": 12,
   "tileSize": 32,
@@ -1108,5 +1109,17 @@
       "layer": 1
     }
   ],
-  "events": []
+  "events": [
+    {
+      "id": "ev-fl-wilds",
+      "type": "encounter",
+      "x": 3,
+      "y": 3,
+      "trigger": "enter",
+      "label": "Wilds",
+      "chance": 25,
+      "w": 8,
+      "h": 6
+    }
+  ]
 }

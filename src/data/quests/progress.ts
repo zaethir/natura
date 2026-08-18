@@ -1,3 +1,4 @@
+import { formatArc, purseCopper } from '../currency'
 import { getItem } from '../items/catalog'
 import { addToInventory, bagCapacity, countItem, removeItemQty } from '../items/inventory'
 import type { InventoryEntry } from '../items/types'
@@ -15,7 +16,7 @@ import {
 export interface QuestMutation {
   quests: Record<string, QuestProgress>
   inventory?: InventoryEntry[]
-  gold?: number
+  copper?: number
   xpPatch?: Pick<Character, 'xp' | 'level' | 'stats' | 'hp' | 'sp'>
   messages: string[]
 }
@@ -37,15 +38,15 @@ function applyReward(
   character: Character,
   reward: QuestReward | undefined,
   inventory: InventoryEntry[] | undefined,
-): Pick<QuestMutation, 'inventory' | 'gold' | 'xpPatch' | 'messages'> {
+): Pick<QuestMutation, 'inventory' | 'copper' | 'xpPatch' | 'messages'> {
   if (!reward) return { messages: [] }
   const messages: string[] = []
   let bag = inventory ?? character.inventory ?? []
-  let gold = character.gold ?? 0
+  let copper: number | undefined
 
-  if (reward.gold) {
-    gold += reward.gold
-    messages.push(`Quest reward: ${reward.gold} gold.`)
+  if (reward.copper) {
+    copper = purseCopper(character) + reward.copper
+    messages.push(`Quest reward: ${formatArc(reward.copper)}.`)
   }
 
   if (reward.items) {
@@ -78,7 +79,7 @@ function applyReward(
 
   return {
     inventory: reward.items ? bag : undefined,
-    gold: reward.gold ? gold : undefined,
+    copper,
     xpPatch,
     messages,
   }
@@ -155,7 +156,7 @@ function mergeMutation(base: QuestMutation, extra: QuestMutation): QuestMutation
   return {
     quests: extra.quests,
     inventory: extra.inventory ?? base.inventory,
-    gold: extra.gold ?? base.gold,
+    copper: extra.copper ?? base.copper,
     xpPatch: extra.xpPatch ?? base.xpPatch,
     messages: [...base.messages, ...extra.messages],
   }

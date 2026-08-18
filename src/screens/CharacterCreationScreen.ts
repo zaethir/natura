@@ -1,4 +1,5 @@
 import { CLASS_LIST, CLASSES, type ClassId } from '../data/classes'
+import { FLAG_PROLOGUE_PENDING } from '../data/lore/prologue'
 import {
   CORE_STATS,
   RESOURCE_STATS,
@@ -169,7 +170,7 @@ export class CharacterCreationScreen implements Screen {
         level: 1,
         stats: { ...gameClass.baseStats },
         inventory: [],
-        flags: {},
+        flags: { [FLAG_PROLOGUE_PENDING]: true },
       })
 
       if (!result.ok) {
@@ -177,7 +178,7 @@ export class CharacterCreationScreen implements Screen {
         return
       }
 
-      navigate('game')
+      navigate('prologue')
     })
   }
 

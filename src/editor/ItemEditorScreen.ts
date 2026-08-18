@@ -113,6 +113,10 @@ export class ItemEditorScreen implements Screen {
       if (!this.confirmLeave()) return
       navigate('admin-quest-editor')
     })
+    this.on(root.querySelector('#goto-encounters-btn'), 'click', () => {
+      if (!this.confirmLeave()) return
+      navigate('admin-encounter-editor')
+    })
     this.on(root.querySelector('#back-game-btn'), 'click', () => {
       if (!this.confirmLeave()) return
       navigate('game')

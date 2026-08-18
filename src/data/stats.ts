@@ -36,7 +36,7 @@ export const STAT_DESCRIPTIONS: Record<StatId, string> = {
   toughness: 'Physical defense and vitality',
   will: 'Magical defense and focus',
   speed: 'Turn order in combat',
-  luk: 'Drop rates, EXP, gold, and rare enemy chance',
+  luk: 'Drop rates, EXP, Arc, and rare enemy chance',
   hp: 'Health points',
   sp: 'Skill points for abilities',
 }
@@ -47,8 +47,7 @@ export const STAT_DESCRIPTIONS: Record<StatId, string> = {
  * stays informative from level 1 instead of sitting near-empty for hours.
  *
  * Base stats top out at 12, so level 1 caps at 15 and a Bandit's Strength
- * reads as most of the way full. Provisional until step 7 defines the real
- * levelling curve — change it here and every meter follows.
+ * reads as most of the way full. Change it here and every meter follows.
  */
 export function statSoftCap(level: number): number {
   return 15 + Math.max(0, level - 1) * 2

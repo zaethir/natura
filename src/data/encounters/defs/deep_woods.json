@@ -1,0 +1,10 @@
+{
+  "id": "deep_woods",
+  "name": "Deep Woods",
+  "summary": "Wolves own the canopy here, so they roll as common for this table. Boars and slimes keep their own rarity.",
+  "rows": [
+    { "monsterId": "wolf", "rarity": "common" },
+    { "monsterId": "boar" },
+    { "monsterId": "slime" }
+  ]
+}

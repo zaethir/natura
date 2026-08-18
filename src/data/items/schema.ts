@@ -96,6 +96,8 @@ export function normalizeItem(raw: unknown): ItemDef {
   const satchelW = Math.floor(Number(data.satchelW) || 0)
   const satchelH = Math.floor(Number(data.satchelH) || 0)
   const value = Math.floor(Number(data.value) || 0)
+  const healHp = Math.floor(Number(data.healHp) || 0)
+  const healSp = Math.floor(Number(data.healSp) || 0)
 
   return {
     id,
@@ -113,6 +115,8 @@ export function normalizeItem(raw: unknown): ItemDef {
     satchelW: satchelW > 1 ? satchelW : undefined,
     satchelH: satchelH > 1 ? satchelH : undefined,
     value: value > 0 ? value : undefined,
+    healHp: healHp > 0 ? healHp : undefined,
+    healSp: healSp > 0 ? healSp : undefined,
   }
 }
 
@@ -136,5 +140,7 @@ export function serializeItem(item: ItemDef): ItemDef {
   if (normalized.satchelW) out.satchelW = normalized.satchelW
   if (normalized.satchelH) out.satchelH = normalized.satchelH
   if (normalized.value) out.value = normalized.value
+  if (normalized.healHp) out.healHp = normalized.healHp
+  if (normalized.healSp) out.healSp = normalized.healSp
   return out
 }

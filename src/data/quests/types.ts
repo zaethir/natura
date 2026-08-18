@@ -12,7 +12,8 @@ export const OBJECTIVE_LABELS: Record<QuestObjectiveKind, string> = {
 
 export interface QuestReward {
   xp?: number
-  gold?: number
+  /** Arc reward in copper. JSON may still use `gold` as the old key. */
+  copper?: number
   items?: Array<{ itemId: string; qty: number }>
 }
 
@@ -31,11 +32,22 @@ export interface QuestStage {
   reward?: QuestReward
 }
 
+export type QuestTrack = 'main' | 'side' | 'errand'
+
+export const QUEST_TRACKS: QuestTrack[] = ['main', 'side', 'errand']
+
+export const QUEST_TRACK_LABELS: Record<QuestTrack, string> = {
+  main: 'Main',
+  side: 'Side',
+  errand: 'Errand',
+}
+
 export interface QuestDef {
   id: string
   title: string
   giver: string
   summary: string
+  track: QuestTrack
   /** If true, starting the quest also completes the first talk stage when the giver is used. */
   autoAccept?: boolean
   stages: QuestStage[]
@@ -67,6 +79,12 @@ export function slugifyStageId(name: string): string {
   return slugify(name, 'stage')
 }
 
+function asTrack(raw: unknown): QuestTrack {
+  const value = String(raw ?? '')
+  if (value === 'main' || value === 'side' || value === 'errand') return value
+  return 'errand'
+}
+
 function asKind(raw: unknown): QuestObjectiveKind {
   const value = String(raw ?? '')
   if (value === 'talk' || value === 'defeat' || value === 'gather' || value === 'deliver' || value === 'flag') {
@@ -79,7 +97,7 @@ function normalizeReward(raw: unknown): QuestReward | undefined {
   if (!raw || typeof raw !== 'object') return undefined
   const data = raw as Record<string, unknown>
   const xp = Math.max(0, Math.floor(Number(data.xp) || 0))
-  const gold = Math.max(0, Math.floor(Number(data.gold) || 0))
+  const copper = Math.max(0, Math.floor(Number(data.copper ?? data.gold) || 0))
   const itemsRaw = Array.isArray(data.items) ? data.items : []
   const items = itemsRaw.flatMap((entry) => {
     if (!entry || typeof entry !== 'object') return []
@@ -88,10 +106,10 @@ function normalizeReward(raw: unknown): QuestReward | undefined {
     const qty = Math.max(1, Math.floor(Number(row.qty) || 1))
     return itemId ? [{ itemId, qty }] : []
   })
-  if (!xp && !gold && items.length === 0) return undefined
+  if (!xp && !copper && items.length === 0) return undefined
   return {
     xp: xp || undefined,
-    gold: gold || undefined,
+    copper: copper || undefined,
     items: items.length ? items : undefined,
   }
 }
@@ -125,6 +143,7 @@ export function blankQuest(): QuestDef {
     title: '',
     giver: '',
     summary: '',
+    track: 'errand',
     autoAccept: true,
     stages: [
       {
@@ -167,6 +186,7 @@ export function normalizeQuest(raw: unknown): QuestDef {
     title: String(data.title ?? id).trim() || id,
     giver: String(data.giver ?? '').trim(),
     summary: String(data.summary ?? '').trim(),
+    track: asTrack(data.track),
     autoAccept: data.autoAccept !== false,
     stages,
   }
@@ -179,6 +199,7 @@ export function serializeQuest(quest: QuestDef): QuestDef {
     title: normalized.title,
     giver: normalized.giver,
     summary: normalized.summary,
+    track: normalized.track,
     autoAccept: normalized.autoAccept,
     stages: normalized.stages.map((stage) => {
       const row: QuestStage = {

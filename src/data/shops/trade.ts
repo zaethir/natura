@@ -1,3 +1,4 @@
+import { addCopper, formatArc, spendCopper } from '../currency'
 import { getItem } from '../items/catalog'
 import { addToInventory, bagCapacity, removeQty } from '../items/inventory'
 import type { Character } from '../../storage/auth'
@@ -45,19 +46,44 @@ export function buyFromShop(
   const stock = remainingStock(character, shop, row)
   if (stock === 0) return { error: 'Sold out.' }
   const price = buyPrice(shop, row)
-  if ((character.gold ?? 0) < price) return { error: 'Not enough gold.' }
-  const result = addToInventory(character.inventory ?? [], itemId, 1, bagCapacity(character.bagCapacity))
+  const paid = spendCopper(character, price)
+  if (!paid.ok) return { error: `Not enough coin. Need ${formatArc(price)}.` }
+  const result = addToInventory(paid.character.inventory ?? [], itemId, 1, bagCapacity(character.bagCapacity))
   if (!result.added) return { error: 'Your bag is full.' }
   return {
     name: item.name,
     price,
     character: {
-      ...character,
-      gold: (character.gold ?? 0) - price,
+      ...paid.character,
       inventory: result.inventory,
       shopStock: stock === null ? character.shopStock : writeStock(character, shop.id, itemId, stock - 1),
     },
   }
+}
+
+export function buyQtyFromShop(
+  character: Character,
+  shop: ShopDef,
+  itemId: string,
+  qty: number,
+): { error: string } | { character: Character; name: string; price: number; qty: number } {
+  const count = Math.max(1, Math.floor(qty))
+  let next = character
+  let total = 0
+  let bought = 0
+  let name = ''
+  for (let i = 0; i < count; i++) {
+    const result = buyFromShop(next, shop, itemId)
+    if ('error' in result) {
+      if (!bought) return result
+      return { character: next, name, price: total, qty: bought }
+    }
+    next = result.character
+    total += result.price
+    name = result.name
+    bought += 1
+  }
+  return { character: next, name, price: total, qty: bought }
 }
 
 export function sellToShop(
@@ -75,8 +101,7 @@ export function sellToShop(
     name: item.name,
     price,
     character: {
-      ...character,
-      gold: (character.gold ?? 0) + price,
+      ...addCopper(character, price),
       inventory: removeQty(character.inventory ?? [], uid, 1),
     },
   }
