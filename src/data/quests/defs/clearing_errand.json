@@ -1,0 +1,38 @@
+{
+  "id": "clearing_errand",
+  "title": "A Clearing Errand",
+  "giver": "Weathered notice",
+  "summary": "Someone nailed a job to a tree: thin the slimes, pick a daisy, come back.",
+  "autoAccept": true,
+  "stages": [
+    {
+      "id": "accepted",
+      "label": "Read the notice",
+      "logText": "A notice asks you to thin the slimes and bring back a daisy.",
+      "objective": { "kind": "talk", "targetId": "ev-mc-quest-board", "count": 1 }
+    },
+    {
+      "id": "kill_slime",
+      "label": "Defeat a slime",
+      "logText": "Fight a slime in the clearing.",
+      "objective": { "kind": "defeat", "targetId": "slime", "count": 1 }
+    },
+    {
+      "id": "pick_daisy",
+      "label": "Pick a daisy",
+      "logText": "Gather a daisy from the flower patches.",
+      "objective": { "kind": "gather", "targetId": "daisy", "count": 1 }
+    },
+    {
+      "id": "turn_in",
+      "label": "Return to the notice",
+      "logText": "Go back to the tree and report in.",
+      "objective": { "kind": "talk", "targetId": "ev-mc-quest-board", "count": 1 },
+      "reward": {
+        "xp": 20,
+        "gold": 12,
+        "items": [{ "itemId": "trail_ration", "qty": 1 }]
+      }
+    }
+  ]
+}

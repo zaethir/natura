@@ -18,6 +18,7 @@ import { bagPanelDefinition, BagView } from '../ui/BagPanel'
 import { equipmentPanelDefinition, EquipmentView } from '../ui/EquipmentPanel'
 import { logPanelDefinition, MessageLog } from '../ui/MessageLog'
 import { PanelManager } from '../ui/PanelManager'
+import { questLogPanelDefinition, QuestLogView } from '../ui/QuestLogPanel'
 import type { Screen } from './screenUtils'
 
 /** Panels a new character starts with. Everything else opens from the rail. */
@@ -30,6 +31,7 @@ export class GameShellScreen implements Screen {
   private bag: BagView | null = null
   private equipment: EquipmentView | null = null
   private characterView: CharacterView | null = null
+  private questLog: QuestLogView | null = null
 
   mount(container: HTMLElement): void {
     const account = getSessionAccount()
@@ -56,6 +58,7 @@ export class GameShellScreen implements Screen {
             <button type="button" class="nav-item" data-panel="log">Log</button>
             <button type="button" class="nav-item" data-panel="bag">Bag</button>
             <button type="button" class="nav-item" data-panel="equipment">Equipment</button>
+            <button type="button" class="nav-item" data-panel="quests">Quests</button>
             <button type="button" class="nav-item" disabled>Actions</button>
             <button type="button" class="nav-item" disabled>Collection</button>
           </nav>
@@ -65,7 +68,9 @@ export class GameShellScreen implements Screen {
             showAdminLink
               ? `<button type="button" class="btn btn-secondary btn-block" id="map-editor-btn">Map Editor (Dev)</button>
                  <button type="button" class="btn btn-secondary btn-block" id="item-editor-btn">Item Editor (Dev)</button>
-                 <button type="button" class="btn btn-secondary btn-block" id="monster-editor-btn">Monster Editor (Dev)</button>`
+                 <button type="button" class="btn btn-secondary btn-block" id="monster-editor-btn">Monster Editor (Dev)</button>
+                 <button type="button" class="btn btn-secondary btn-block" id="shop-editor-btn">Shop Editor (Dev)</button>
+                 <button type="button" class="btn btn-secondary btn-block" id="quest-editor-btn">Quest Editor (Dev)</button>`
               : ''
           }
         </aside>
@@ -101,6 +106,12 @@ export class GameShellScreen implements Screen {
     container.querySelector('#monster-editor-btn')?.addEventListener('click', () => {
       navigate('admin-monster-editor')
     })
+    container.querySelector('#shop-editor-btn')?.addEventListener('click', () => {
+      navigate('admin-shop-editor')
+    })
+    container.querySelector('#quest-editor-btn')?.addEventListener('click', () => {
+      navigate('admin-quest-editor')
+    })
 
     this.startPanels(container, account.id, character)
     this.startSession(container, account.id, character)
@@ -116,6 +127,7 @@ export class GameShellScreen implements Screen {
     this.equipment?.destroy()
     this.equipment = null
     this.characterView = null
+    this.questLog = null
     this.log = null
   }
 
@@ -212,6 +224,9 @@ export class GameShellScreen implements Screen {
     manager.register(logPanelDefinition(log))
     manager.register(bagPanelDefinition(bag))
     manager.register(equipmentPanelDefinition(gear))
+    const questLog = new QuestLogView(character)
+    this.questLog = questLog
+    manager.register(questLogPanelDefinition(questLog))
     manager.applyLayout(character.panels)
 
     for (const button of railButtons) {
@@ -255,6 +270,7 @@ export class GameShellScreen implements Screen {
         },
         onCharacterChange: (updated) => {
           this.characterView?.setCharacter(updated)
+          this.questLog?.setCharacter(updated)
           this.bag?.setState(updated.inventory ?? [], bagCapacity(updated.bagCapacity))
           this.equipment?.setState(updated.equipment ?? {})
           const classEl = container.querySelector('.sidebar-class')

@@ -64,6 +64,11 @@ export function renderItemFields(item: ItemDef, options: { lockId: boolean }): s
         <span>Satchel height</span>
         <input name="satchelH" type="number" min="1" max="8" value="${item.satchelH ?? 1}" />
       </label>
+      <label class="field">
+        <span>Gold value</span>
+        <input name="value" type="number" min="0" value="${item.value ?? ''}" placeholder="rarity default" />
+        <small class="muted">Shops use this as the listed price. Blank falls back to rarity.</small>
+      </label>
       <fieldset class="item-flags item-form-wide">
         <legend>Flags</legend>
         <label class="toggle-field"><input type="checkbox" name="consumable" ${item.consumable ? 'checked' : ''} /><span>Consumable</span></label>
@@ -151,5 +156,6 @@ export function readItemForm(form: HTMLFormElement): ItemDef {
     key: form.querySelector<HTMLInputElement>('input[name="key"]')?.checked || undefined,
     satchelW: satchelW > 1 ? satchelW : undefined,
     satchelH: satchelH > 1 ? satchelH : undefined,
+    value: Math.max(0, Math.floor(Number(data.get('value')) || 0)) || undefined,
   }
 }

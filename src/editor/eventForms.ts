@@ -9,6 +9,8 @@ import type {
 import type { LootEntry } from '../data/items/types'
 import { isDiceExpr } from '../data/dice'
 import { listMonsters } from '../data/monsters/catalog'
+import { listQuests } from '../data/quests/catalog'
+import { listShops } from '../data/shops/catalog'
 import { openLootModal } from './lootModal'
 import { openFormModal, type ModalField } from './modal'
 
@@ -24,6 +26,8 @@ export const EVENT_TYPE_LABELS: Record<EventType, string> = {
   gather: 'Gather — harvest a node',
   encounter: 'Encounter — random combat zone',
   battle: 'Battle — a specific monster, once or scripted',
+  shop: 'Shop — open a merchant stall',
+  quest: 'Quest — start or advance a quest',
 }
 
 /** Short tag drawn on the map canvas and used in the event list. */
@@ -39,6 +43,8 @@ export const EVENT_TYPE_TAGS: Record<EventType, string> = {
   gather: 'NODE',
   encounter: 'ZONE',
   battle: 'BOSS',
+  shop: 'SHOP',
+  quest: 'QUEST',
 }
 
 const TRIGGER_OPTIONS: { value: EventTrigger; label: string }[] = [
@@ -56,7 +62,7 @@ const FACING_OPTIONS = [
 ]
 
 const CHOICE_HINT =
-  'One per line: Label | action. Actions: close, respawn, message: text, warp: mapId, x, y, battle: monsterId, flag'
+  'One per line: Label | action. Actions: close, respawn, message: text, warp: mapId, x, y, battle: monsterId, flag, shop: shopId, quest: questId'
 
 function flagFields(existing: MapEvent | null): ModalField[] {
   return [
@@ -72,14 +78,30 @@ function flagFields(existing: MapEvent | null): ModalField[] {
       value: existing?.hideWhenFlag ?? '',
       hint: 'Optional. Event disappears once this world flag is set.',
     },
+    {
+      name: 'requireQuestStage',
+      label: 'Require quest stage',
+      value: existing?.requireQuestStage ?? '',
+      hint: 'Optional. questId (started), questId:stageId (reached), or questId:done.',
+    },
+    {
+      name: 'hideWhenQuestStage',
+      label: 'Hide when quest stage',
+      value: existing?.hideWhenQuestStage ?? '',
+      hint: 'Optional. Event disappears once this quest/stage is reached.',
+    },
   ]
 }
 
 function applyFlags<T extends MapEvent>(event: T, form: Record<string, string>): T {
   const requireFlag = form.requireFlag?.trim() || undefined
   const hideWhenFlag = form.hideWhenFlag?.trim() || undefined
+  const requireQuestStage = form.requireQuestStage?.trim() || undefined
+  const hideWhenQuestStage = form.hideWhenQuestStage?.trim() || undefined
   if (requireFlag) event.requireFlag = requireFlag
   if (hideWhenFlag) event.hideWhenFlag = hideWhenFlag
+  if (requireQuestStage) event.requireQuestStage = requireQuestStage
+  if (hideWhenQuestStage) event.hideWhenQuestStage = hideWhenQuestStage
   return event
 }
 
@@ -117,6 +139,10 @@ function serializeChoices(choices: EventChoice[]): string {
           return `${choice.label} | warp: ${action.mapId}, ${action.toX ?? 0}, ${action.toY ?? 0}`
         case 'battle':
           return `${choice.label} | battle: ${action.monsterId}${action.setFlag ? `, ${action.setFlag}` : ''}`
+        case 'shop':
+          return `${choice.label} | shop: ${action.shopId}`
+        case 'quest':
+          return `${choice.label} | quest: ${action.questId}`
       }
     })
     .join('\n')
@@ -137,6 +163,8 @@ function parseChoiceAction(raw: string): ChoiceAction {
     const [monsterId, flag] = argument.split(',').map((part) => part.trim())
     return { kind: 'battle', monsterId: monsterId || 'slime', setFlag: flag || undefined }
   }
+  if (keyword === 'shop') return { kind: 'shop', shopId: argument || 'moss_pack' }
+  if (keyword === 'quest') return { kind: 'quest', questId: argument || 'clearing_errand' }
   return { kind: 'close' }
 }
 
@@ -415,6 +443,54 @@ function fieldsFor(type: EventType, existing: MapEvent | null, mapIds: string[])
         },
       ]
     }
+
+    case 'shop': {
+      const previous = existing?.type === 'shop' ? existing : null
+      const shops = listShops()
+      return [
+        triggerField(trigger ?? 'interact'),
+        labelField(label || 'Shop'),
+        {
+          name: 'shopId',
+          label: 'Shop',
+          type: 'select',
+          value: previous?.shopId ?? shops[0]?.id ?? '',
+          options: shops.map((shop) => ({ value: shop.id, label: `${shop.name} — ${shop.merchantName}` })),
+        },
+        {
+          name: 'text',
+          label: 'Lead-in text',
+          type: 'textarea',
+          rows: 3,
+          value: previous?.text ?? '',
+          hint: 'Optional. Shown before the stall opens.',
+        },
+      ]
+    }
+
+    case 'quest': {
+      const previous = existing?.type === 'quest' ? existing : null
+      const quests = listQuests()
+      return [
+        triggerField(trigger ?? 'interact'),
+        labelField(label || 'Quest'),
+        {
+          name: 'questId',
+          label: 'Quest',
+          type: 'select',
+          value: previous?.questId ?? quests[0]?.id ?? '',
+          options: quests.map((quest) => ({ value: quest.id, label: quest.title })),
+        },
+        {
+          name: 'text',
+          label: 'Lead-in text',
+          type: 'textarea',
+          rows: 3,
+          value: previous?.text ?? '',
+          hint: 'Talk lines before the journal updates. The event id is the talk target.',
+        },
+      ]
+    }
   }
 }
 
@@ -424,7 +500,7 @@ function build(
   x: number,
   y: number,
   form: Record<string, string>,
-  existing: MapEvent | null,
+  _existing: MapEvent | null,
 ): MapEvent {
   const trigger = (form.trigger as EventTrigger) || 'interact'
   const label = form.label?.trim() || undefined
@@ -519,6 +595,28 @@ function build(
         text: form.text?.trim() || undefined,
         setFlag: form.setFlag?.trim() || undefined,
       }
+    case 'shop':
+      return {
+        id,
+        type,
+        x,
+        y,
+        trigger,
+        label,
+        shopId: form.shopId || 'moss_pack',
+        text: form.text?.trim() || undefined,
+      }
+    case 'quest':
+      return {
+        id,
+        type,
+        x,
+        y,
+        trigger,
+        label,
+        questId: form.questId || 'clearing_errand',
+        text: form.text?.trim() || undefined,
+      }
   }
 }
 
@@ -591,6 +689,10 @@ export function describeEvent(event: MapEvent): string {
       return `${event.monsterId} ${event.chance}% ${event.w ?? 1}×${event.h ?? 1}`
     case 'battle':
       return `${event.monsterId}${event.setFlag ? ` → ${event.setFlag}` : ''}`
+    case 'shop':
+      return event.shopId
+    case 'quest':
+      return event.questId
     default:
       return event.text.split('\n')[0].slice(0, 40)
   }

@@ -10,6 +10,7 @@ import { RARITY_LABELS, type ItemDef } from '../data/items/types'
 import { escapeHtml, navigate } from '../router'
 import type { Screen } from '../screens/screenUtils'
 import { canOpenMapEditor, grantAdminSession } from '../storage/admin'
+import { editorNavButtons } from './editorNav'
 import { deleteItem, editorHealthCheck, loadItems, saveItem } from './editorApi'
 import { bindItemForm, readItemForm, renderItemFields } from './itemForm'
 import { openConfirmModal, openFormModal } from './modal'
@@ -61,9 +62,7 @@ export class ItemEditorScreen implements Screen {
       <div class="map-editor item-editor">
         <header class="editor-toolbar">
           <div class="toolbar-group">
-            <button type="button" class="btn btn-secondary btn-small" id="goto-maps-btn">Maps</button>
-            <button type="button" class="btn btn-secondary btn-small is-active" disabled>Items</button>
-            <button type="button" class="btn btn-secondary btn-small" id="goto-monsters-btn">Monsters</button>
+            ${editorNavButtons('items')}
           </div>
           <div class="toolbar-group">
             <button type="button" class="btn btn-secondary btn-small" id="new-item-btn">New</button>
@@ -105,6 +104,14 @@ export class ItemEditorScreen implements Screen {
     this.on(root.querySelector('#goto-monsters-btn'), 'click', () => {
       if (!this.confirmLeave()) return
       navigate('admin-monster-editor')
+    })
+    this.on(root.querySelector('#goto-shops-btn'), 'click', () => {
+      if (!this.confirmLeave()) return
+      navigate('admin-shop-editor')
+    })
+    this.on(root.querySelector('#goto-quests-btn'), 'click', () => {
+      if (!this.confirmLeave()) return
+      navigate('admin-quest-editor')
     })
     this.on(root.querySelector('#back-game-btn'), 'click', () => {
       if (!this.confirmLeave()) return

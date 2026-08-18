@@ -11,6 +11,8 @@ interface EditorPaths {
   mapsDir: string
   itemsDir: string
   monstersDir: string
+  shopsDir: string
+  questsDir: string
   assetsDir: string
   manifestPath: string
 }
@@ -23,6 +25,8 @@ function getPaths(root: string): EditorPaths {
     mapsDir: path.join(worldDir, 'maps'),
     itemsDir: path.join(root, 'src', 'data', 'items', 'defs'),
     monstersDir: path.join(root, 'src', 'data', 'monsters', 'defs'),
+    shopsDir: path.join(root, 'src', 'data', 'shops', 'defs'),
+    questsDir: path.join(root, 'src', 'data', 'quests', 'defs'),
     assetsDir: path.join(root, 'public', 'assets', 'world'),
     manifestPath: path.join(worldDir, 'manifest.json'),
   }
@@ -191,6 +195,16 @@ export function editorPlugin(): Plugin {
         return
       }
 
+      if (req.method === 'GET' && pathname === `${EDITOR_PREFIX}/shops`) {
+        sendJson(res, 200, { shops: readJsonDefs(paths.shopsDir) })
+        return
+      }
+
+      if (req.method === 'GET' && pathname === `${EDITOR_PREFIX}/quests`) {
+        sendJson(res, 200, { quests: readJsonDefs(paths.questsDir) })
+        return
+      }
+
       const itemMatch = pathname.match(new RegExp(`^${EDITOR_PREFIX}/item/([a-z][a-z0-9_]*)$`))
       if (itemMatch) {
         const itemId = sanitizeItemId(itemMatch[1])
@@ -273,6 +287,88 @@ export function editorPlugin(): Plugin {
         }
       }
 
+      const shopMatch = pathname.match(new RegExp(`^${EDITOR_PREFIX}/shop/([a-z][a-z0-9_]*)$`))
+      if (shopMatch) {
+        const shopId = sanitizeItemId(shopMatch[1])
+        if (!shopId) {
+          sendJson(res, 400, { ok: false, error: 'Invalid shop id.' })
+          return
+        }
+        const shopPath = path.join(paths.shopsDir, `${shopId}.json`)
+
+        if (req.method === 'GET') {
+          if (!fs.existsSync(shopPath)) {
+            sendJson(res, 404, { ok: false, error: 'Shop not found.' })
+            return
+          }
+          sendJson(res, 200, JSON.parse(fs.readFileSync(shopPath, 'utf8')))
+          return
+        }
+
+        if (req.method === 'POST') {
+          const body = JSON.parse(await readBody(req)) as { id?: string }
+          if (!body || typeof body !== 'object' || Array.isArray(body)) {
+            sendJson(res, 400, { ok: false, error: 'Shop body must be a single object.' })
+            return
+          }
+          if (body.id && body.id !== shopId) {
+            sendJson(res, 400, { ok: false, error: 'Shop id must match the filename.' })
+            return
+          }
+          ensureDir(paths.shopsDir)
+          writeJsonFile(shopPath, { ...body, id: shopId })
+          sendJson(res, 200, { ok: true })
+          return
+        }
+
+        if (req.method === 'DELETE') {
+          if (fs.existsSync(shopPath)) fs.unlinkSync(shopPath)
+          sendJson(res, 200, { ok: true })
+          return
+        }
+      }
+
+      const questMatch = pathname.match(new RegExp(`^${EDITOR_PREFIX}/quest/([a-z][a-z0-9_]*)$`))
+      if (questMatch) {
+        const questId = sanitizeItemId(questMatch[1])
+        if (!questId) {
+          sendJson(res, 400, { ok: false, error: 'Invalid quest id.' })
+          return
+        }
+        const questPath = path.join(paths.questsDir, `${questId}.json`)
+
+        if (req.method === 'GET') {
+          if (!fs.existsSync(questPath)) {
+            sendJson(res, 404, { ok: false, error: 'Quest not found.' })
+            return
+          }
+          sendJson(res, 200, JSON.parse(fs.readFileSync(questPath, 'utf8')))
+          return
+        }
+
+        if (req.method === 'POST') {
+          const body = JSON.parse(await readBody(req)) as { id?: string }
+          if (!body || typeof body !== 'object' || Array.isArray(body)) {
+            sendJson(res, 400, { ok: false, error: 'Quest body must be a single object.' })
+            return
+          }
+          if (body.id && body.id !== questId) {
+            sendJson(res, 400, { ok: false, error: 'Quest id must match the filename.' })
+            return
+          }
+          ensureDir(paths.questsDir)
+          writeJsonFile(questPath, { ...body, id: questId })
+          sendJson(res, 200, { ok: true })
+          return
+        }
+
+        if (req.method === 'DELETE') {
+          if (fs.existsSync(questPath)) fs.unlinkSync(questPath)
+          sendJson(res, 200, { ok: true })
+          return
+        }
+      }
+
       sendJson(res, 404, { ok: false, error: 'Unknown editor route.' })
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Editor server error'
@@ -288,6 +384,8 @@ export function editorPlugin(): Plugin {
       ensureDir(paths.mapsDir)
       ensureDir(paths.itemsDir)
       ensureDir(paths.monstersDir)
+      ensureDir(paths.shopsDir)
+      ensureDir(paths.questsDir)
       ensureDir(paths.assetsDir)
     },
     configureServer(server: ViteDevServer) {

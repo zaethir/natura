@@ -1,0 +1,38 @@
+{
+  "id": "rats_in_cellar",
+  "title": "Rats in the Cellar",
+  "giver": "Seymour Heerlez",
+  "summary": "Clear Seymour's farmhouse cellar of giant rats and recover the family locket.",
+  "autoAccept": true,
+  "stages": [
+    {
+      "id": "accepted",
+      "label": "Take the cellar key",
+      "logText": "Seymour asked you to clear the cellar. Find the trapdoor in the farmhouse.",
+      "objective": { "kind": "talk", "targetId": "seymour_window", "count": 1 }
+    },
+    {
+      "id": "kill_rats",
+      "label": "Purge the brood",
+      "logText": "Defeat the Brood Rat in the cellar.",
+      "objective": { "kind": "defeat", "targetId": "brood_rat", "count": 1 }
+    },
+    {
+      "id": "retrieve_heirloom",
+      "label": "Recover the locket",
+      "logText": "Take the silver locket from the crate at the back of the cellar.",
+      "objective": { "kind": "gather", "targetId": "seymour_locket", "count": 1 }
+    },
+    {
+      "id": "turn_in",
+      "label": "Return to Seymour",
+      "logText": "Bring the locket back to Seymour at the upstairs window.",
+      "objective": { "kind": "talk", "targetId": "seymour_window", "count": 1 },
+      "reward": {
+        "xp": 50,
+        "gold": 30,
+        "items": [{ "itemId": "trail_ration", "qty": 3 }]
+      }
+    }
+  ]
+}

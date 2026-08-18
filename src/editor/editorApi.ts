@@ -3,6 +3,10 @@ import { normalizeItem, serializeItem } from '../data/items/schema'
 import type { ItemDef } from '../data/items/types'
 import { forgetMonster, listMonsters, rememberMonster } from '../data/monsters/catalog'
 import { normalizeMonster, serializeMonster, type MonsterDef } from '../data/monsters/types'
+import { forgetQuest, listQuests, rememberQuest } from '../data/quests/catalog'
+import { normalizeQuest, serializeQuest, type QuestDef } from '../data/quests/types'
+import { forgetShop, listShops, rememberShop } from '../data/shops/catalog'
+import { normalizeShop, serializeShop, type ShopDef } from '../data/shops/types'
 import { normalizeMap, type MapScreen, type WorldAsset, type WorldManifest } from '../data/world/types'
 import { getAdminAuthHeaders, isDevEnvironment } from '../storage/admin'
 
@@ -197,6 +201,72 @@ export async function saveMonster(monster: MonsterDef): Promise<MonsterDef> {
 export async function deleteMonster(monsterId: string): Promise<void> {
   await editorFetch(`/monster/${monsterId}`, { method: 'DELETE' })
   forgetMonster(monsterId)
+}
+
+export async function loadShops(): Promise<ShopDef[]> {
+  if (!isDevEnvironment()) return listShops()
+  try {
+    const result = await editorFetch<{ shops: unknown[] }>('/shops')
+    return result.shops
+      .flatMap((raw) => {
+        try {
+          return [normalizeShop(raw)]
+        } catch {
+          return []
+        }
+      })
+      .sort((a, b) => a.name.localeCompare(b.name))
+  } catch {
+    return listShops()
+  }
+}
+
+export async function saveShop(shop: ShopDef): Promise<ShopDef> {
+  const normalized = serializeShop(shop)
+  await editorFetch(`/shop/${normalized.id}`, {
+    method: 'POST',
+    body: JSON.stringify(normalized),
+  })
+  rememberShop(normalized)
+  return normalized
+}
+
+export async function deleteShop(shopId: string): Promise<void> {
+  await editorFetch(`/shop/${shopId}`, { method: 'DELETE' })
+  forgetShop(shopId)
+}
+
+export async function loadQuests(): Promise<QuestDef[]> {
+  if (!isDevEnvironment()) return listQuests()
+  try {
+    const result = await editorFetch<{ quests: unknown[] }>('/quests')
+    return result.quests
+      .flatMap((raw) => {
+        try {
+          return [normalizeQuest(raw)]
+        } catch {
+          return []
+        }
+      })
+      .sort((a, b) => a.title.localeCompare(b.title))
+  } catch {
+    return listQuests()
+  }
+}
+
+export async function saveQuest(quest: QuestDef): Promise<QuestDef> {
+  const normalized = serializeQuest(quest)
+  await editorFetch(`/quest/${normalized.id}`, {
+    method: 'POST',
+    body: JSON.stringify(normalized),
+  })
+  rememberQuest(normalized)
+  return normalized
+}
+
+export async function deleteQuest(questId: string): Promise<void> {
+  await editorFetch(`/quest/${questId}`, { method: 'DELETE' })
+  forgetQuest(questId)
 }
 
 export function createObjectId(): string {

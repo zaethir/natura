@@ -1,0 +1,17 @@
+{
+  "id": "moss_pack",
+  "name": "The Moss Pack",
+  "merchantName": "A travelling peddler",
+  "greeting": "Clearing prices. I will not haggle with a tree.",
+  "farewell": "Watch the slimes. They stick to the boots.",
+  "buyMultiplier": 1,
+  "sellMultiplier": 0.5,
+  "allowBuy": true,
+  "allowSell": true,
+  "inventory": [
+    { "itemId": "trail_ration" },
+    { "itemId": "field_bandage", "stock": 4 },
+    { "itemId": "stick" },
+    { "itemId": "bent_lockpick", "stock": 2 }
+  ]
+}

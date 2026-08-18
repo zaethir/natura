@@ -8,6 +8,8 @@ export type RouteId =
   | 'admin-map-editor'
   | 'admin-item-editor'
   | 'admin-monster-editor'
+  | 'admin-shop-editor'
+  | 'admin-quest-editor'
 
 type RouteHandler = (params: URLSearchParams) => void
 

@@ -1,0 +1,10 @@
+{
+  "id": "seymour_locket",
+  "name": "Silver Locket",
+  "description": "Heerlez family silver, still warm from a rat's nest.",
+  "glyph": "📿",
+  "rarity": "uncommon",
+  "stack": 1,
+  "quest": true,
+  "value": 0
+}

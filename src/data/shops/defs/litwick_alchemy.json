@@ -1,0 +1,16 @@
+{
+  "id": "litwick_alchemy",
+  "name": "Litwick's Still",
+  "merchantName": "Julius Litwick",
+  "greeting": "Do not sniff the green one. The rest are probably medicine.",
+  "buyMultiplier": 1.1,
+  "sellMultiplier": 0.45,
+  "allowBuy": true,
+  "allowSell": true,
+  "inventory": [
+    { "itemId": "field_bandage" },
+    { "itemId": "trail_ration" },
+    { "itemId": "cap_mushroom" },
+    { "itemId": "moss_tuft" }
+  ]
+}

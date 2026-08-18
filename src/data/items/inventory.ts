@@ -151,6 +151,25 @@ export function countItem(inventory: InventoryEntry[], itemId: string): number {
   return inventory.reduce((sum, entry) => (entry.itemId === itemId ? sum + entry.qty : sum), 0)
 }
 
+export function removeItemQty(inventory: InventoryEntry[], itemId: string, qty: number): InventoryEntry[] {
+  let remaining = Math.max(0, Math.floor(qty))
+  if (remaining <= 0) return inventory
+  const next: InventoryEntry[] = []
+  for (const entry of inventory) {
+    if (remaining <= 0 || entry.itemId !== itemId) {
+      next.push(entry)
+      continue
+    }
+    if (entry.qty <= remaining) {
+      remaining -= entry.qty
+      continue
+    }
+    next.push({ ...entry, qty: entry.qty - remaining })
+    remaining = 0
+  }
+  return next
+}
+
 /**
  * Independent d20 per row. A face inside faceMin–faceMax awards the row,
  * then qty is rolled as dice.

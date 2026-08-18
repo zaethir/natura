@@ -76,6 +76,8 @@ export type EventType =
   | 'gather'
   | 'encounter'
   | 'battle'
+  | 'shop'
+  | 'quest'
 
 interface MapEventBase {
   id: string
@@ -88,6 +90,10 @@ interface MapEventBase {
   requireFlag?: string
   /** Event is inert once this world flag is set. */
   hideWhenFlag?: string
+  /** Event is inert until this quest/stage is reached. `questId` or `questId:stageId` or `questId:done`. */
+  requireQuestStage?: string
+  /** Event is inert once this quest/stage is reached. */
+  hideWhenQuestStage?: string
 }
 
 /** Where a warp puts the player. Shared by warp events and warp choices. */
@@ -137,6 +143,8 @@ export type ChoiceAction =
   | { kind: 'respawn'; text?: string }
   | ({ kind: 'warp' } & WarpTarget)
   | { kind: 'battle'; monsterId: string; setFlag?: string }
+  | { kind: 'shop'; shopId: string }
+  | { kind: 'quest'; questId: string }
 
 export interface EventChoice {
   label: string
@@ -193,6 +201,18 @@ export interface BattleEvent extends MapEventBase {
   setFlag?: string
 }
 
+export interface ShopEvent extends MapEventBase {
+  type: 'shop'
+  shopId: string
+  text?: string
+}
+
+export interface QuestEvent extends MapEventBase {
+  type: 'quest'
+  questId: string
+  text?: string
+}
+
 export type MapEvent =
   | WarpEvent
   | ArrivalEvent
@@ -205,6 +225,8 @@ export type MapEvent =
   | GatherEvent
   | EncounterEvent
   | BattleEvent
+  | ShopEvent
+  | QuestEvent
 
 export interface MapObject {
   id: string

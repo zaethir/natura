@@ -3,6 +3,7 @@ import { CLASSES, type ClassId } from '../data/classes'
 import type { InventoryEntry } from '../data/items/types'
 import type { Equipment } from '../data/items/equipment'
 import type { SkillId } from '../data/skills'
+import type { QuestProgress } from '../data/quests/types'
 import type { Stats } from '../data/stats'
 import type { PanelLayout } from '../ui/PanelManager'
 
@@ -57,6 +58,10 @@ export interface Character {
   gold?: number
   /** Named world flags: opened crates, dead bosses, and the like. */
   flags?: Record<string, boolean>
+  /** Quest journal, keyed by quest id. */
+  quests?: Record<string, QuestProgress>
+  /** Remaining limited shop stock, keyed by shop id then item id. */
+  shopStock?: Record<string, Record<string, number>>
 }
 
 export interface Account {

@@ -24,6 +24,7 @@ import {
   saveManifest,
   saveMap,
 } from './editorApi'
+import { editorNavButtons } from './editorNav'
 import {
   describeEvent,
   EVENT_TYPE_TAGS,
@@ -168,8 +169,7 @@ export class MapEditorScreen implements Screen {
             <button type="button" class="btn btn-secondary btn-small" id="duplicate-map-btn">Duplicate</button>
             <button type="button" class="btn btn-secondary btn-small" id="delete-map-btn">Delete</button>
             <button type="button" class="btn btn-primary" id="save-map-btn">Save</button>
-            <button type="button" class="btn btn-secondary btn-small" id="goto-items-btn">Items</button>
-            <button type="button" class="btn btn-secondary btn-small" id="goto-monsters-btn">Monsters</button>
+            ${editorNavButtons('maps')}
             <button type="button" class="btn btn-secondary btn-small" id="back-game-btn">Exit</button>
           </div>
         </header>
@@ -353,6 +353,8 @@ export class MapEditorScreen implements Screen {
     this.on(root.querySelector('#resize-map-btn'), 'click', () => void this.handleResizeMap())
     this.on(root.querySelector('#goto-items-btn'), 'click', () => void this.handleGotoItems())
     this.on(root.querySelector('#goto-monsters-btn'), 'click', () => void this.handleGotoMonsters())
+    this.on(root.querySelector('#goto-shops-btn'), 'click', () => void this.handleGotoShops())
+    this.on(root.querySelector('#goto-quests-btn'), 'click', () => void this.handleGotoQuests())
     this.on(root.querySelector('#back-game-btn'), 'click', () => void this.handleExit())
 
     this.on(root.querySelector('#map-name'), 'input', (event: Event) => {
@@ -1260,6 +1262,18 @@ export class MapEditorScreen implements Screen {
     if (!(await this.confirmDiscard())) return
     this.clearDirty()
     navigate('admin-monster-editor')
+  }
+
+  private async handleGotoShops(): Promise<void> {
+    if (!(await this.confirmDiscard())) return
+    this.clearDirty()
+    navigate('admin-shop-editor')
+  }
+
+  private async handleGotoQuests(): Promise<void> {
+    if (!(await this.confirmDiscard())) return
+    this.clearDirty()
+    navigate('admin-quest-editor')
   }
 
   private async handleExit(): Promise<void> {

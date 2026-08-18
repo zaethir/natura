@@ -95,6 +95,7 @@ export function normalizeItem(raw: unknown): ItemDef {
 
   const satchelW = Math.floor(Number(data.satchelW) || 0)
   const satchelH = Math.floor(Number(data.satchelH) || 0)
+  const value = Math.floor(Number(data.value) || 0)
 
   return {
     id,
@@ -111,6 +112,7 @@ export function normalizeItem(raw: unknown): ItemDef {
     key: data.key === true ? true : undefined,
     satchelW: satchelW > 1 ? satchelW : undefined,
     satchelH: satchelH > 1 ? satchelH : undefined,
+    value: value > 0 ? value : undefined,
   }
 }
 
@@ -133,5 +135,6 @@ export function serializeItem(item: ItemDef): ItemDef {
   if (normalized.key) out.key = true
   if (normalized.satchelW) out.satchelW = normalized.satchelW
   if (normalized.satchelH) out.satchelH = normalized.satchelH
+  if (normalized.value) out.value = normalized.value
   return out
 }

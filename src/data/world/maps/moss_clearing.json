@@ -1533,6 +1533,26 @@
           "qty": "1"
         }
       ]
+    },
+    {
+      "id": "ev-mc-quest-board",
+      "type": "quest",
+      "x": 5,
+      "y": 8,
+      "trigger": "interact",
+      "label": "Read the notice",
+      "questId": "clearing_errand",
+      "text": "A scrap of bark is nailed to the tree. 'Slimes. Daisy. Coin if you come back.'"
+    },
+    {
+      "id": "ev-mc-peddler",
+      "type": "shop",
+      "x": 6,
+      "y": 8,
+      "trigger": "interact",
+      "label": "Trade with the peddler",
+      "shopId": "moss_pack",
+      "text": "A pack-laden traveller has stopped in the shade."
     }
   ]
 }

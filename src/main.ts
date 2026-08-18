@@ -4,11 +4,14 @@ import './styles/game.css'
 import './styles/panel.css'
 import './styles/combat.css'
 import './styles/dialogue.css'
+import './styles/shop.css'
 import './styles/editor.css'
 
 import { ItemEditorScreen } from './editor/ItemEditorScreen'
 import { MapEditorScreen } from './editor/MapEditorScreen'
 import { MonsterEditorScreen } from './editor/MonsterEditorScreen'
+import { QuestEditorScreen } from './editor/QuestEditorScreen'
+import { ShopEditorScreen } from './editor/ShopEditorScreen'
 import { navigate, onRoute, startRouter } from './router'
 import { AdminGateScreen } from './screens/AdminGateScreen'
 import { CharacterCreationScreen } from './screens/CharacterCreationScreen'
@@ -53,6 +56,10 @@ onRoute('admin-map-editor', () => show(new MapEditorScreen()))
 onRoute('admin-item-editor', () => show(new ItemEditorScreen()))
 
 onRoute('admin-monster-editor', () => show(new MonsterEditorScreen()))
+
+onRoute('admin-shop-editor', () => show(new ShopEditorScreen()))
+
+onRoute('admin-quest-editor', () => show(new QuestEditorScreen()))
 
 await ensureAdminAccount()
 

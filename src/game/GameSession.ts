@@ -20,6 +20,15 @@ import { addToInventory, bagCapacity, describeDrop, rollLootTable } from '../dat
 import type { InventoryEntry } from '../data/items/types'
 import { getMonster } from '../data/monsters/catalog'
 import { applyVariant, rollVariant, VARIANT_LABELS, type VariantResult } from '../data/monsters/variants'
+import {
+  handleQuestFlags,
+  handleQuestInventory,
+  handleQuestKill,
+  handleQuestTalk,
+  questStageReached,
+  type QuestMutation,
+} from '../data/quests/progress'
+import { getShop } from '../data/shops/catalog'
 import { performSkillCheck, SKILL_LABELS } from '../data/skills'
 import { applyXp, describeLevelGrowth, luckXp } from '../data/vitals'
 import { openBattle, openSpoils } from './combat/battle'
@@ -30,6 +39,7 @@ import { openDialogue, type DialogueOptions } from './dialogue'
 import type { LogKind, LogWriter } from './log'
 import { getDefaultMapId, getGameMap } from './mapRegistry'
 import { FACING_VECTORS, WorldView, type Facing } from './WorldView'
+import { openShop } from '../ui/ShopModal'
 
 const KEY_FACINGS: Record<string, Facing> = {
   ArrowUp: 'north',
@@ -233,6 +243,12 @@ export class GameSession {
       case 'battle':
         return this.tryScriptedBattle(event)
 
+      case 'shop':
+        return this.openMerchant(event)
+
+      case 'quest':
+        return this.runQuest(event)
+
       case 'choice': {
         const picked = await this.talk({
           title: event.title ?? event.label,
@@ -265,6 +281,24 @@ export class GameSession {
           monsterId: action.monsterId,
           variants: false,
           setFlag: action.setFlag,
+        })
+      case 'shop':
+        return this.openMerchant({
+          id: 'choice-shop',
+          type: 'shop',
+          x: this.x,
+          y: this.y,
+          trigger: 'interact',
+          shopId: action.shopId,
+        })
+      case 'quest':
+        return this.runQuest({
+          id: 'choice-quest',
+          type: 'quest',
+          x: this.x,
+          y: this.y,
+          trigger: 'interact',
+          questId: action.questId,
         })
     }
   }
@@ -359,6 +393,7 @@ export class GameSession {
       })
       this.onInventoryChange?.(inventory)
       this.log('loot', `You find ${joinList(taken)}.`)
+      this.applyQuestHooks({ inventory: true, flags: once })
     }
 
     if (left.length) {
@@ -415,6 +450,7 @@ export class GameSession {
 
     updateCharacter(this.accountId, { inventory, nodeReady })
     this.onInventoryChange?.(inventory)
+    this.applyQuestHooks({ inventory: true })
 
     if (taken.length) {
       const names = joinList(taken)
@@ -508,6 +544,7 @@ export class GameSession {
     if (options.setFlag) this.setFlag(getSessionAccount()?.character ?? character, options.setFlag)
 
     await this.awardSpoils(variant, vitals.hp, vitals.sp, inventory, host)
+    this.applyQuestHooks({ monsterId: variant.monster.id, inventory: true, flags: true })
     return true
   }
 
@@ -634,7 +671,12 @@ export class GameSession {
   }
 
   private eventsAt(x: number, y: number, trigger: EventTrigger): MapEvent[] {
-    return findEventsAt(this.map, x, y, trigger, this.flags())
+    const quests = getSessionAccount()?.character?.quests
+    return findEventsAt(this.map, x, y, trigger, this.flags()).filter((event) => {
+      if (event.hideWhenQuestStage && questStageReached(quests, event.hideWhenQuestStage)) return false
+      if (event.requireQuestStage && !questStageReached(quests, event.requireQuestStage)) return false
+      return true
+    })
   }
 
   private clearEncounterGraceIfLeft(): void {
@@ -658,6 +700,91 @@ export class GameSession {
       flags: { ...character.flags, [flag]: true },
     })
     if (latest) this.onCharacterChange?.(latest)
+    this.applyQuestHooks({ flags: true })
+  }
+
+  private async openMerchant(event: Extract<MapEvent, { type: 'shop' }>): Promise<boolean> {
+    const shop = getShop(event.shopId)
+    if (!shop) {
+      this.log('system', 'The stall is empty.')
+      return false
+    }
+    if (shop.requireFlag && !this.flags()[shop.requireFlag]) {
+      await this.talk({
+        title: event.label ?? shop.name,
+        text: shop.closedText ?? 'The stall is shuttered.',
+      })
+      return false
+    }
+    if (event.text) {
+      await this.talk({ title: event.label ?? shop.name, text: event.text })
+    }
+    await openShop({
+      shop,
+      host: this.overlayHost(),
+      getCharacter: () => getSessionAccount()?.character as Character,
+      onChange: (character) => {
+        const latest = updateCharacter(this.accountId, {
+          gold: character.gold,
+          inventory: character.inventory,
+          shopStock: character.shopStock,
+        })
+        if (latest) {
+          this.onInventoryChange?.(latest.inventory ?? [])
+          this.onCharacterChange?.(latest)
+        }
+        this.applyQuestHooks({ inventory: true })
+      },
+      onLog: (text) => this.log('system', text),
+    })
+    return false
+  }
+
+  private async runQuest(event: Extract<MapEvent, { type: 'quest' }>): Promise<boolean> {
+    const character = getSessionAccount()?.character
+    if (!character) return false
+    if (event.text) {
+      await this.talk({ title: event.label, text: event.text })
+    }
+    const mutation = handleQuestTalk(character, event.id, event.questId)
+    if (!mutation) {
+      this.log('system', 'Nothing new to report.')
+      return false
+    }
+    this.persistQuestMutation(mutation)
+    return false
+  }
+
+  private applyQuestHooks(options: { monsterId?: string; inventory?: boolean; flags?: boolean }): void {
+    let character = getSessionAccount()?.character
+    if (!character) return
+    if (options.monsterId) {
+      const mutation = handleQuestKill(character, options.monsterId)
+      if (mutation) this.persistQuestMutation(mutation)
+      character = getSessionAccount()?.character ?? character
+    }
+    if (options.inventory && character) {
+      const mutation = handleQuestInventory(character)
+      if (mutation) this.persistQuestMutation(mutation)
+      character = getSessionAccount()?.character ?? character
+    }
+    if (options.flags && character) {
+      const mutation = handleQuestFlags(character)
+      if (mutation) this.persistQuestMutation(mutation)
+    }
+  }
+
+  private persistQuestMutation(mutation: QuestMutation): void {
+    const patch: Partial<Character> = { quests: mutation.quests }
+    if (mutation.inventory) patch.inventory = mutation.inventory
+    if (mutation.gold !== undefined) patch.gold = mutation.gold
+    if (mutation.xpPatch) Object.assign(patch, mutation.xpPatch)
+    const latest = updateCharacter(this.accountId, patch)
+    if (latest) {
+      this.onInventoryChange?.(latest.inventory ?? [])
+      this.onCharacterChange?.(latest)
+    }
+    for (const message of mutation.messages) this.log('system', message)
   }
 
   /** Walking off an open edge moves to the neighbouring map at the matching offset. */
@@ -775,6 +902,10 @@ function eventPrompt(event: MapEvent): string {
       return 'Something moves'
     case 'battle':
       return 'Fight'
+    case 'shop':
+      return 'Shop'
+    case 'quest':
+      return 'Talk'
     case 'choice':
       return 'Look'
     default:

@@ -2,6 +2,7 @@ import { escapeHtml, navigate } from '../router'
 import type { Screen } from '../screens/screenUtils'
 import { canOpenMapEditor, grantAdminSession } from '../storage/admin'
 import type { MonsterDef } from '../data/monsters/types'
+import { editorNavButtons } from './editorNav'
 import { deleteMonster, editorHealthCheck, loadMonsters, saveMonster } from './editorApi'
 import {
   blankMonster,
@@ -61,9 +62,7 @@ export class MonsterEditorScreen implements Screen {
       <div class="map-editor item-editor">
         <header class="editor-toolbar">
           <div class="toolbar-group">
-            <button type="button" class="btn btn-secondary btn-small" id="goto-maps-btn">Maps</button>
-            <button type="button" class="btn btn-secondary btn-small" id="goto-items-btn">Items</button>
-            <button type="button" class="btn btn-secondary btn-small is-active" disabled>Monsters</button>
+            ${editorNavButtons('monsters')}
           </div>
           <div class="toolbar-group">
             <button type="button" class="btn btn-secondary btn-small" id="new-monster-btn">New</button>
@@ -105,6 +104,14 @@ export class MonsterEditorScreen implements Screen {
     this.on(root.querySelector('#goto-items-btn'), 'click', () => {
       if (!this.confirmLeave()) return
       navigate('admin-item-editor')
+    })
+    this.on(root.querySelector('#goto-shops-btn'), 'click', () => {
+      if (!this.confirmLeave()) return
+      navigate('admin-shop-editor')
+    })
+    this.on(root.querySelector('#goto-quests-btn'), 'click', () => {
+      if (!this.confirmLeave()) return
+      navigate('admin-quest-editor')
     })
     this.on(root.querySelector('#back-game-btn'), 'click', () => {
       if (!this.confirmLeave()) return

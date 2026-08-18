@@ -1,0 +1,18 @@
+{
+  "id": "tongs_and_hammer",
+  "name": "Tongs and Hammer",
+  "merchantName": "Greta Mansell",
+  "greeting": "Looking for iron that will not snap on the first swing? You are in the right place.",
+  "farewell": "Bring it back if it bends. I will pretend I am surprised.",
+  "buyMultiplier": 1,
+  "sellMultiplier": 0.5,
+  "allowBuy": true,
+  "allowSell": true,
+  "inventory": [
+    { "itemId": "mossbark_cudgel" },
+    { "itemId": "stick" },
+    { "itemId": "split_plank" },
+    { "itemId": "bound_boots" },
+    { "itemId": "bent_lockpick", "stock": 6 }
+  ]
+}

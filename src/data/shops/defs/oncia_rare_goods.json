@@ -1,0 +1,15 @@
+{
+  "id": "oncia_rare_goods",
+  "name": "Oncia Rare Goods",
+  "merchantName": "Ducat Oncia",
+  "greeting": "Taste is expensive. So am I.",
+  "buyMultiplier": 1.6,
+  "sellMultiplier": 0.4,
+  "allowBuy": true,
+  "allowSell": true,
+  "inventory": [
+    { "itemId": "tusk_charm", "stock": 1 },
+    { "itemId": "cave_pearl", "stock": 1 },
+    { "itemId": "copper_key", "stock": 2 }
+  ]
+}
