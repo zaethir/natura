@@ -26,6 +26,39 @@
   image-rendering: crisp-edges;
 }
 
+.prologue-close {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  padding: 1rem;
+  pointer-events: none;
+}
+
+.prologue-epilogue {
+  margin: 0;
+  max-width: 18ch;
+  text-align: center;
+  font-size: clamp(1.6rem, 4.2vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  color: var(--accent-gold);
+  opacity: 0;
+}
+
+.prologue-figure {
+  width: min(7.5rem, 22vw);
+  height: auto;
+  opacity: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
 .prologue-bar {
   position: absolute;
   left: 0;
@@ -45,31 +78,32 @@
 }
 
 .prologue-crawl {
-  width: min(38rem, 86vw);
+  position: relative;
+  width: min(40rem, 86vw);
+  height: 100%;
   margin: 0 auto;
-  will-change: transform;
 }
 
 .prologue-stanza {
-  min-height: 22vh;
-  padding: 1.2rem 0 2.4rem;
-  text-align: center;
-}
-
-.prologue-roman {
-  margin: 0 0 0.55rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--accent-gold-dim);
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
 }
 
 .prologue-body {
-  margin: 0;
+  margin: 0 0 1.1rem;
+  text-align: center;
   font-size: clamp(0.95rem, 1.7vw, 1.15rem);
   line-height: 1.55;
   font-weight: 500;
   color: var(--accent-gold);
+}
+
+.prologue-body:last-child {
+  margin-bottom: 0;
 }
 
 .prologue-hint,
@@ -109,6 +143,7 @@
 .prologue-black {
   position: absolute;
   inset: 0;
+  z-index: 5;
   background: #000;
   opacity: 0;
   pointer-events: none;

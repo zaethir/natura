@@ -85,14 +85,16 @@ export class QuestLogView {
       ${
         this.codexOpen
           ? `<div class="panel-list">${PROLOGUE_PLATES.map(
-              (plate) => `
+              (plate) =>
+                plate.paragraphs
+                  .map(
+                    (para) => `
                 <div class="panel-row" style="cursor:default">
-                  <span>
-                    <strong>${escapeHtml(plate.roman)} · ${escapeHtml(plate.title)}</strong>
-                    <span class="panel-note">${escapeHtml(plate.body)}</span>
-                  </span>
+                  <span class="panel-note">${escapeHtml(para)}</span>
                 </div>
               `,
+                  )
+                  .join(''),
             ).join('')}</div>`
           : ''
       }
