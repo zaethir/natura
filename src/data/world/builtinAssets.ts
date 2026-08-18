@@ -140,6 +140,8 @@ export const MONSTER_SPRITES: WorldAsset[] = [
   emoji('snake', 'Snake', '🐍', 'monster'),
   emoji('wolf', 'Wolf', '🐺', 'monster'),
   emoji('boar', 'Boar', '🐗', 'monster'),
+  emoji('boar_king', 'Boar King', '🐗', 'monster'),
+  emoji('grotto_spider', 'Grotto Spider', '🕷️', 'monster'),
   emoji('bear', 'Bear', '🐻', 'monster'),
   emoji('deer', 'Stag', '🦌', 'monster'),
   emoji('beetle', 'Beetle', '🪲', 'monster'),

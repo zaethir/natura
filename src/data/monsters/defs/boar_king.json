@@ -1,0 +1,22 @@
+{
+  "id": "boar_king",
+  "name": "Boar King",
+  "glyph": "🐗",
+  "hp": 32,
+  "str": 9,
+  "agi": 5,
+  "toughness": 8,
+  "will": 4,
+  "speed": 4,
+  "evade": 12,
+  "xp": 45,
+  "gold": 24,
+  "damage": "1d6",
+  "moves": [
+    { "id": "strike", "weight": 5 },
+    { "id": "idle", "weight": 1 }
+  ],
+  "drops": [
+    { "itemId": "boar_bristle", "faceMin": 1, "faceMax": 20, "qty": "1" }
+  ]
+}

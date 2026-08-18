@@ -267,7 +267,7 @@
       false,
       false,
       false,
-      false,
+      true,
       false,
       true,
       false,
@@ -1020,6 +1020,26 @@
       "layer": 2
     },
     {
+      "id": "obj-boar-king",
+      "assetId": "monster:boar_king",
+      "x": 7,
+      "y": 1,
+      "layer": 2,
+      "meta": {
+        "hideWhen": "boar_king:dead"
+      }
+    },
+    {
+      "id": "obj-boar-king-tusk",
+      "assetId": "prop:bone",
+      "x": 7,
+      "y": 1,
+      "layer": 1,
+      "meta": {
+        "showWhen": "boar_king:dead"
+      }
+    },
+    {
       "id": "obj-09bfdc03",
       "assetId": "prop:pine",
       "x": 15,
@@ -1430,6 +1450,37 @@
       "label": "Fight",
       "monsterId": "boar",
       "text": "The mother boar looks furious, you're too close to her young!"
+    },
+    {
+      "id": "ev-mc-boar-king",
+      "type": "battle",
+      "x": 7,
+      "y": 1,
+      "trigger": "interact",
+      "label": "Challenge the Boar King",
+      "monsterId": "boar_king",
+      "setFlag": "boar_king:dead",
+      "hideWhenFlag": "boar_king:dead",
+      "text": "The boar in the meadow is twice the size of the sow in the trees. A yellow tusk has worn a groove in the dirt. It watches you and does not move."
+    },
+    {
+      "id": "ev-mc-boar-king-cache",
+      "type": "loot",
+      "x": 7,
+      "y": 1,
+      "trigger": "interact",
+      "label": "Take the tusk",
+      "requireFlag": "boar_king:dead",
+      "once": true,
+      "emptyText": "The rest is bristle and mud.",
+      "entries": [
+        {
+          "itemId": "tusk_charm",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
     },
     {
       "id": "obj-34cddc7d",

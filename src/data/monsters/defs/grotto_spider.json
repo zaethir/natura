@@ -1,0 +1,24 @@
+{
+  "id": "grotto_spider",
+  "name": "Grotto Spider",
+  "glyph": "🕷️",
+  "hp": 40,
+  "str": 9,
+  "agi": 8,
+  "toughness": 6,
+  "will": 5,
+  "speed": 7,
+  "evade": 15,
+  "xp": 60,
+  "gold": 32,
+  "damage": "1d6",
+  "spitDamage": "1d4",
+  "moves": [
+    { "id": "strike", "weight": 4 },
+    { "id": "spit", "weight": 2 },
+    { "id": "idle", "weight": 1 }
+  ],
+  "drops": [
+    { "itemId": "spider_silk", "faceMin": 1, "faceMax": 20, "qty": "1" }
+  ]
+}

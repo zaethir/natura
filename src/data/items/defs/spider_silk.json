@@ -1,0 +1,9 @@
+{
+  "id": "spider_silk",
+  "name": "Spider Silk",
+  "description": "Stronger than it looks. It sticks to the fingers.",
+  "glyph": "🕸️",
+  "rarity": "uncommon",
+  "stack": 20,
+  "material": true
+}

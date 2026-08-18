@@ -1,0 +1,12 @@
+{
+  "id": "tusk_charm",
+  "name": "Tusk Charm",
+  "description": "A yellow tusk too heavy for a normal boar. It still wants to gore something.",
+  "glyph": "🦷",
+  "rarity": "rare",
+  "stack": 1,
+  "slot": "charm",
+  "bonuses": {
+    "str": 1
+  }
+}

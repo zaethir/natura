@@ -35,7 +35,7 @@
     [true,false,false,false,false,false,false,false,true,true,true,false,false,false,true,true],
     [true,true,false,false,false,false,false,true,true,true,true,false,true,false,true,true],
     [true,true,true,false,false,false,true,true,true,true,false,false,true,false,false,true],
-    [true,true,true,true,true,true,true,true,true,true,false,false,false,false,false,true],
+    [true,true,true,true,true,true,true,true,true,true,false,false,false,true,false,true],
     [true,true,true,true,true,true,true,true,true,true,true,false,false,false,true,true],
     [true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true]
   ],
@@ -48,6 +48,8 @@
     { "id": "dc-06", "assetId": "prop:mushroom", "x": 3, "y": 8, "layer": 1 },
     { "id": "dc-07", "assetId": "prop:bone", "x": 6, "y": 6, "layer": 1 },
     { "id": "dc-08", "assetId": "prop:gem", "x": 13, "y": 9, "layer": 1 },
+    { "id": "dc-spider", "assetId": "monster:grotto_spider", "x": 13, "y": 9, "layer": 2, "meta": { "hideWhen": "grotto_spider:dead" } },
+    { "id": "dc-web", "assetId": "prop:web", "x": 14, "y": 8, "layer": 1 },
     { "id": "dc-09", "assetId": "prop:bone", "x": 12, "y": 10, "layer": 1 },
     { "id": "dc-10", "assetId": "location:stairs_up", "x": 4, "y": 2, "layer": 2 }
   ],
@@ -89,6 +91,32 @@
       "trigger": "interact",
       "label": "Examine the bones",
       "text": "Picked clean and stacked, not scattered. Someone or something tidied up down here."
+    },
+    {
+      "id": "ev-dc-spider",
+      "type": "battle",
+      "x": 13,
+      "y": 9,
+      "trigger": "interact",
+      "label": "Fight",
+      "monsterId": "grotto_spider",
+      "setFlag": "grotto_spider:dead",
+      "hideWhenFlag": "grotto_spider:dead",
+      "text": "The gem is not loose rock. Silk pins it to the floor, and the thing that spun the silk fills the far chamber."
+    },
+    {
+      "id": "ev-dc-gem",
+      "type": "loot",
+      "x": 13,
+      "y": 9,
+      "trigger": "interact",
+      "label": "Pry the gem free",
+      "requireFlag": "grotto_spider:dead",
+      "once": true,
+      "emptyText": "A socket of silk and dust.",
+      "entries": [
+        { "itemId": "cave_pearl", "faceMin": 1, "faceMax": 20, "qty": "1" }
+      ]
     }
   ]
 }

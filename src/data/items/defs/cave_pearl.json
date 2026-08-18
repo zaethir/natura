@@ -1,0 +1,12 @@
+{
+  "id": "cave_pearl",
+  "name": "Cave Pearl",
+  "description": "A dull gem that drank the dark. Luck likes things that should not shine.",
+  "glyph": "💎",
+  "rarity": "rare",
+  "stack": 1,
+  "slot": "charm",
+  "bonuses": {
+    "luk": 1
+  }
+}

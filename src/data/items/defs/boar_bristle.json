@@ -1,0 +1,9 @@
+{
+  "id": "boar_bristle",
+  "name": "Boar Bristle",
+  "description": "Stiff as wire. The King grew a coat of these.",
+  "glyph": "🪮",
+  "rarity": "uncommon",
+  "stack": 20,
+  "material": true
+}
