@@ -3,7 +3,7 @@ export const QUEST_ID_PATTERN = /^[a-z][a-z0-9_]*$/
 export type QuestObjectiveKind = 'talk' | 'defeat' | 'gather' | 'deliver' | 'flag'
 
 export const OBJECTIVE_LABELS: Record<QuestObjectiveKind, string> = {
-  talk: 'Talk — speak to an NPC or interact event',
+  talk: 'Talk — speak to an NPC (use their NPC id)',
   defeat: 'Defeat — kill a monster (scripted or random)',
   gather: 'Gather — hold N of an item',
   deliver: 'Deliver — turn in N of an item (removed on advance)',

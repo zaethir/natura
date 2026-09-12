@@ -1,0 +1,10 @@
+{
+  "id": "seashell",
+  "name": "spiral_shell",
+  "description": "A common seashell.",
+  "glyph": "🐚",
+  "rarity": "common",
+  "stack": 50,
+  "material": true,
+  "value": 2
+}

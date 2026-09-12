@@ -23,6 +23,7 @@ type EditorLeave =
   | 'admin-item-editor'
   | 'admin-monster-editor'
   | 'admin-shop-editor'
+  | 'admin-npc-editor'
   | 'admin-quest-editor'
   | 'game'
 
@@ -112,6 +113,7 @@ export class EncounterEditorScreen implements Screen {
     this.on(root.querySelector('#goto-items-btn'), 'click', () => this.leave('admin-item-editor'))
     this.on(root.querySelector('#goto-monsters-btn'), 'click', () => this.leave('admin-monster-editor'))
     this.on(root.querySelector('#goto-shops-btn'), 'click', () => this.leave('admin-shop-editor'))
+    this.on(root.querySelector('#goto-npcs-btn'), 'click', () => this.leave('admin-npc-editor'))
     this.on(root.querySelector('#goto-quests-btn'), 'click', () => this.leave('admin-quest-editor'))
     this.on(root.querySelector('#back-game-btn'), 'click', () => this.leave('game'))
     this.on(root.querySelector('#new-encounter-btn'), 'click', () => void this.handleNew())

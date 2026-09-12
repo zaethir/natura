@@ -1,0 +1,52 @@
+{
+  "id": "mercato_spilsbury",
+  "name": "Mercato Spilsbury",
+  "title": "Innkeeper",
+  "portrait": "🧔",
+  "spriteId": "npc:innkeep",
+  "lines": [
+    {
+      "phases": ["dusk", "night"],
+      "text": "The innkeeper sets the mug down as if it were a verdict. “Night is what the beds are for. Rest here and the day will move.”",
+      "choices": [
+        {
+          "label": "Take a room",
+          "action": {
+            "kind": "rest",
+            "text": "You sleep. The inn keeps its promises: the ache leaves, and this is where you will return.",
+            "setSpawn": true
+          }
+        },
+        {
+          "label": "Ask about the well",
+          "action": { "kind": "message", "text": "“Ernald will tell you. He tells everyone. That is why the second pint exists.”" }
+        },
+        {
+          "label": "Not tonight",
+          "action": { "kind": "close" }
+        }
+      ]
+    },
+    {
+      "text": "The innkeeper wipes a mug that was already clean. “Beds are upstairs in spirit and downstairs in fact. Rest here and the day will move.”",
+      "choices": [
+        {
+          "label": "Take a room",
+          "action": {
+            "kind": "rest",
+            "text": "You sleep. The inn keeps its promises: the ache leaves, and this is where you will return.",
+            "setSpawn": true
+          }
+        },
+        {
+          "label": "Ask about rooms",
+          "action": { "kind": "message", "text": "“Wool, lumps, a stub of candle. Hildegarde feeds you. I keep the door.”" }
+        },
+        {
+          "label": "Not tonight",
+          "action": { "kind": "close" }
+        }
+      ]
+    }
+  ]
+}

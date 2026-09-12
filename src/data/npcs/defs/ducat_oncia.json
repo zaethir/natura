@@ -1,0 +1,16 @@
+{
+  "id": "ducat_oncia",
+  "name": "Ducat Oncia",
+  "title": "Rare goods",
+  "portrait": "🧑‍💼",
+  "spriteId": "npc:noble",
+  "shopId": "oncia_rare_goods",
+  "lines": [
+    {
+      "text": "Ducat Oncia arranges a tray of things that do not want to be affordable.",
+      "choices": [
+        { "label": "Leave the tray", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

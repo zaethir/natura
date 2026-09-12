@@ -1,0 +1,56 @@
+{
+  "id": "bartholomew_quaren",
+  "name": "Bartholomew Quaren",
+  "portrait": "🧑‍⚖️",
+  "spriteId": "npc:clerk",
+  "lines": [
+    {
+      "text": "The registrar’s lamp is low. “The desk keeps hours even when the city does not. Come back with the sun. The induction ledger will not grow ink in the dark.”",
+      "choices": [
+        {
+          "label": "Ask about papers",
+          "action": {
+            "kind": "message",
+            "text": "“You arrived on Forrest’s ship. That is noted. Citizenship is a stamp. A class is a life. Do not mix them up.”"
+          }
+        },
+        {
+          "label": "Leave the desk",
+          "action": {
+            "kind": "close"
+          }
+        }
+      ],
+      "phases": [
+        "dusk",
+        "night"
+      ]
+    },
+    {
+      "text": "The registrar inks a line that is not yours yet. “Traveler. Renessa will have a class for you — Peddler, Troubadour, or Bandit — when the induction ledger is bound. Walk the city. Come back when the clerk has ink.”",
+      "choices": [
+        {
+          "label": "Ask about papers",
+          "action": {
+            "kind": "message",
+            "text": "“You arrived on Forrest’s ship. That is noted. Citizenship is a stamp. A class is a life. Do not mix them up.”"
+          }
+        },
+        {
+          "label": "Ask about the city",
+          "action": {
+            "kind": "message",
+            "text": "“Plaza south of here. Bank east. Inn south-east. Smith south-west of the north road. The well is not a civic amenity.”"
+          }
+        },
+        {
+          "label": "Leave the desk",
+          "action": {
+            "kind": "close"
+          }
+        }
+      ]
+    }
+  ],
+  "title": "Registrar"
+}

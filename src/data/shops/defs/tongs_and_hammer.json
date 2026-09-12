@@ -13,6 +13,8 @@
     { "itemId": "stick" },
     { "itemId": "split_plank" },
     { "itemId": "bound_boots" },
-    { "itemId": "bent_lockpick", "stock": 6 }
+    { "itemId": "bent_lockpick", "stock": 6 },
+    { "itemId": "copper_bar", "stock": 8 },
+    { "itemId": "coil_of_rope", "stock": 4 }
   ]
 }

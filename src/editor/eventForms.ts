@@ -11,8 +11,10 @@ import { isDiceExpr } from '../data/dice'
 import { listEncounterTables } from '../data/encounters/catalog'
 import { FOCUS_PRESETS } from '../data/encounters/types'
 import { listMonsters } from '../data/monsters/catalog'
+import { listNpcs } from '../data/npcs/catalog'
 import { listQuests } from '../data/quests/catalog'
 import { listShops } from '../data/shops/catalog'
+import { questStageSelectOptions } from './questStageOptions'
 import { openLootModal } from './lootModal'
 import { openFormModal, type ModalField } from './modal'
 
@@ -29,6 +31,7 @@ export const EVENT_TYPE_LABELS: Record<EventType, string> = {
   encounter: 'Encounter — random zone from the area table',
   battle: 'Boss / scripted — a specific monster you can see',
   shop: 'Shop — open a merchant stall',
+  npc: 'NPC — catalog person (portrait, time of day, quests)',
   quest: 'Quest — start or advance a quest',
 }
 
@@ -46,6 +49,7 @@ export const EVENT_TYPE_TAGS: Record<EventType, string> = {
   encounter: 'ZONE',
   battle: 'BOSS',
   shop: 'SHOP',
+  npc: 'NPC',
   quest: 'QUEST',
 }
 
@@ -66,6 +70,8 @@ const FACING_OPTIONS = [
 const CHOICE_HINT =
   'One per line: Label | action. Actions: close, respawn, rest, message: text, warp: mapId, x, y, battle: monsterId, flag, shop: shopId, quest: questId'
 
+export { CHOICE_HINT }
+
 function flagFields(existing: MapEvent | null): ModalField[] {
   return [
     {
@@ -83,14 +89,18 @@ function flagFields(existing: MapEvent | null): ModalField[] {
     {
       name: 'requireQuestStage',
       label: 'Require quest stage',
+      type: 'select',
       value: existing?.requireQuestStage ?? '',
-      hint: 'Optional. questId (started), questId:stageId (reached), or questId:done.',
+      options: questStageSelectOptions(),
+      hint: 'Event stays silent until this journal point.',
     },
     {
       name: 'hideWhenQuestStage',
       label: 'Hide when quest stage',
+      type: 'select',
       value: existing?.hideWhenQuestStage ?? '',
-      hint: 'Optional. Event disappears once this quest/stage is reached.',
+      options: questStageSelectOptions(),
+      hint: 'Event disappears once this journal point is reached.',
     },
   ]
 }
@@ -126,7 +136,7 @@ function labelField(value: string): ModalField {
   }
 }
 
-function serializeChoices(choices: EventChoice[]): string {
+export function serializeChoices(choices: EventChoice[]): string {
   return choices
     .map((choice) => {
       const action = choice.action
@@ -173,7 +183,7 @@ function parseChoiceAction(raw: string): ChoiceAction {
   return { kind: 'close' }
 }
 
-function parseChoices(raw: string): EventChoice[] {
+export function parseChoices(raw: string): EventChoice[] {
   return raw
     .split('\n')
     .map((line) => line.trim())
@@ -498,6 +508,26 @@ function fieldsFor(type: EventType, existing: MapEvent | null, mapIds: string[])
       ]
     }
 
+    case 'npc': {
+      const previous = existing?.type === 'npc' ? existing : null
+      const npcs = listNpcs()
+      return [
+        triggerField(trigger ?? 'interact'),
+        labelField(label || (previous ? '' : 'Talk')),
+        {
+          name: 'npcId',
+          label: 'Person',
+          type: 'select',
+          value: previous?.npcId ?? npcs[0]?.id ?? '',
+          options: npcs.map((npc) => ({
+            value: npc.id,
+            label: npc.title ? `${npc.name} — ${npc.title}` : npc.name,
+          })),
+          hint: 'Portrait, sprite, and dialogue come from the NPC editor. Same person everywhere they are placed.',
+        },
+      ]
+    }
+
     case 'quest': {
       const previous = existing?.type === 'quest' ? existing : null
       const quests = listQuests()
@@ -517,7 +547,7 @@ function fieldsFor(type: EventType, existing: MapEvent | null, mapIds: string[])
           type: 'textarea',
           rows: 3,
           value: previous?.text ?? '',
-          hint: 'Talk lines before the journal updates. The event id is the talk target.',
+          hint: 'Talk lines before the journal updates. For people, prefer an NPC event and set the Talk target to the NPC id.',
         },
       ]
     }
@@ -644,6 +674,18 @@ function build(
         shopId: form.shopId || 'moss_pack',
         text: form.text?.trim() || undefined,
       }
+    case 'npc': {
+      const npcs = listNpcs()
+      return {
+        id,
+        type,
+        x,
+        y,
+        trigger,
+        label: label || npcs.find((npc) => npc.id === form.npcId)?.name,
+        npcId: form.npcId || npcs[0]?.id || '',
+      }
+    }
     case 'quest':
       return {
         id,
@@ -732,6 +774,8 @@ export function describeEvent(event: MapEvent): string {
       return `${event.monsterId}${event.setFlag ? ` → ${event.setFlag}` : ''}`
     case 'shop':
       return event.shopId
+    case 'npc':
+      return event.npcId
     case 'quest':
       return event.questId
     default:

@@ -1,0 +1,19 @@
+{
+  "id": "tassilo_towenfort",
+  "name": "Tassilo Towenfort",
+  "title": "Teller",
+  "portrait": "🧑‍💼",
+  "spriteId": "npc:teller",
+  "lines": [
+    {
+      "text": "“Bars in the back are counted twice. Coins in the tray are counted until they behave. If you hear a click, it is not for you.”",
+      "choices": [
+        {
+          "label": "Ask about the vaults",
+          "action": { "kind": "message", "text": "“West and east. Iron. Gold inlay. Opinions. Yours do not override theirs.”" }
+        },
+        { "label": "Leave the tray", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

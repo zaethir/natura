@@ -12,6 +12,7 @@ import { EncounterEditorScreen } from './editor/EncounterEditorScreen'
 import { ItemEditorScreen } from './editor/ItemEditorScreen'
 import { MapEditorScreen } from './editor/MapEditorScreen'
 import { MonsterEditorScreen } from './editor/MonsterEditorScreen'
+import { NpcEditorScreen } from './editor/NpcEditorScreen'
 import { QuestEditorScreen } from './editor/QuestEditorScreen'
 import { ShopEditorScreen } from './editor/ShopEditorScreen'
 import { navigate, onRoute, startRouter } from './router'
@@ -19,6 +20,7 @@ import { AdminGateScreen } from './screens/AdminGateScreen'
 import { CharacterCreationScreen } from './screens/CharacterCreationScreen'
 import { GameShellScreen } from './screens/GameShellScreen'
 import { PrologueScreen } from './screens/PrologueScreen'
+import { AttributionsScreen } from './screens/AttributionsScreen'
 import { LandingScreen } from './screens/LandingScreen'
 import { LoginScreen } from './screens/LoginScreen'
 import { RegisterScreen } from './screens/RegisterScreen'
@@ -43,6 +45,8 @@ onRoute('login', () => show(new LoginScreen()))
 onRoute('register', () => show(new RegisterScreen()))
 
 onRoute('character-create', () => show(new CharacterCreationScreen()))
+
+onRoute('attributions', () => show(new AttributionsScreen()))
 
 onRoute('prologue', () => {
   const account = getSessionAccount()
@@ -75,6 +79,8 @@ onRoute('admin-item-editor', () => show(new ItemEditorScreen()))
 onRoute('admin-monster-editor', () => show(new MonsterEditorScreen()))
 
 onRoute('admin-shop-editor', () => show(new ShopEditorScreen()))
+
+onRoute('admin-npc-editor', () => show(new NpcEditorScreen()))
 
 onRoute('admin-quest-editor', () => show(new QuestEditorScreen()))
 

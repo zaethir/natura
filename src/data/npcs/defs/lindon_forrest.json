@@ -1,0 +1,48 @@
+{
+  "id": "lindon_forrest",
+  "name": "Lindon Forrest",
+  "title": "Captain",
+  "portrait": "🧝",
+  "spriteId": "npc:captain",
+  "lines": [
+    {
+      "phases": ["dusk", "night"],
+      "text": "Lanterns bead along the quay. The elf still does not look back at the sea. “Night does not change the order. Town Hall first. Bartholomew Quaren keeps the ledger.”",
+      "choices": [
+        {
+          "label": "Ask about Exilus",
+          "action": { "kind": "message", "text": "“Exilus is the name the old books give this place. Walk it before you decide what the books were worth.”" }
+        },
+        {
+          "label": "Ask about the hold",
+          "action": { "kind": "message", "text": "“Sealed. Not your mystery. Not tonight either.”" }
+        },
+        {
+          "label": "Leave him to the dark",
+          "action": { "kind": "close" }
+        }
+      ]
+    },
+    {
+      "text": "The elf does not look back at the sea. “The ship is behind you. Walk. Town Hall first — Bartholomew Quaren keeps the ledger. After that, the city can try to swallow you.”",
+      "choices": [
+        {
+          "label": "Ask about Exilus",
+          "action": { "kind": "message", "text": "“Exilus is the name the old books give this place. Walk it before you decide what the books were worth.”" }
+        },
+        {
+          "label": "Ask about the hold",
+          "action": { "kind": "message", "text": "“Sealed. Not your mystery. Not today.”" }
+        },
+        {
+          "label": "Ask about the city",
+          "action": { "kind": "message", "text": "“North off the quay. Plaza, hall, bank, inn, smith. If you get lost, you are still new.”" }
+        },
+        {
+          "label": "Leave him to the wind",
+          "action": { "kind": "close" }
+        }
+      ]
+    }
+  ]
+}

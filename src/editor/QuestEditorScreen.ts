@@ -93,6 +93,7 @@ export class QuestEditorScreen implements Screen {
     this.on(root.querySelector('#goto-items-btn'), 'click', () => this.leave('admin-item-editor'))
     this.on(root.querySelector('#goto-monsters-btn'), 'click', () => this.leave('admin-monster-editor'))
     this.on(root.querySelector('#goto-shops-btn'), 'click', () => this.leave('admin-shop-editor'))
+    this.on(root.querySelector('#goto-npcs-btn'), 'click', () => this.leave('admin-npc-editor'))
     this.on(root.querySelector('#goto-encounters-btn'), 'click', () => this.leave('admin-encounter-editor'))
     this.on(root.querySelector('#back-game-btn'), 'click', () => this.leave('game'))
     this.on(root.querySelector('#new-quest-btn'), 'click', () => void this.handleNew())
@@ -115,7 +116,7 @@ export class QuestEditorScreen implements Screen {
     })
   }
 
-  private leave(route: 'admin-map-editor' | 'admin-item-editor' | 'admin-monster-editor' | 'admin-shop-editor' | 'admin-encounter-editor' | 'game'): void {
+  private leave(route: 'admin-map-editor' | 'admin-item-editor' | 'admin-monster-editor' | 'admin-shop-editor' | 'admin-npc-editor' | 'admin-encounter-editor' | 'game'): void {
     if (!this.confirmLeave()) return
     navigate(route)
   }

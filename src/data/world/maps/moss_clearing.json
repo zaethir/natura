@@ -392,8 +392,8 @@
       false,
       false,
       false,
-      true,
-      true,
+      false,
+      false,
       true,
       false,
       false,
@@ -1111,17 +1111,10 @@
       "layer": 1
     },
     {
-      "id": "obj-5b7a4a8e",
+      "id": "obj-9226cba1",
       "assetId": "npc:merchant",
       "x": 6,
-      "y": 8,
-      "layer": 2
-    },
-    {
-      "id": "obj-3a720293",
-      "assetId": "npc:fairy",
-      "x": 5,
-      "y": 8,
+      "y": 7,
       "layer": 2
     }
   ],
@@ -1544,20 +1537,10 @@
       ]
     },
     {
-      "id": "ev-mc-quest-board",
-      "type": "quest",
-      "x": 5,
-      "y": 8,
-      "trigger": "interact",
-      "label": "Read the notice",
-      "questId": "clearing_errand",
-      "text": "A scrap of bark is nailed to the tree. 'Slimes. Daisy. Coin if you come back.'"
-    },
-    {
-      "id": "ev-mc-peddler",
+      "id": "obj-1d32a336",
       "type": "shop",
       "x": 6,
-      "y": 8,
+      "y": 7,
       "trigger": "interact",
       "label": "Trade with the peddler",
       "shopId": "moss_pack",

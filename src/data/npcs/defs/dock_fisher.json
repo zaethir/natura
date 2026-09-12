@@ -1,0 +1,22 @@
+{
+  "id": "dock_fisher",
+  "name": "Fisher",
+  "title": "On the quay",
+  "portrait": "🎣",
+  "spriteId": "npc:fisher",
+  "lines": [
+    {
+      "phases": ["dawn", "morning"],
+      "text": "“Shells on the wet sand, if you like pocket junk. Dawn is when they show. The deep water will keep the rest.”",
+      "choices": [
+        { "label": "Leave the line", "action": { "kind": "close" } }
+      ]
+    },
+    {
+      "text": "“Shells on the wet sand, if you like pocket junk. The deep water will keep the rest.”",
+      "choices": [
+        { "label": "Leave the line", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

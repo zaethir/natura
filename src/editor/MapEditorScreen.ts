@@ -1,3 +1,4 @@
+import { getNpc } from '../data/npcs/catalog'
 import { CATEGORY_LABELS } from '../data/world/builtinAssets'
 import {
   createMapScreen,
@@ -62,7 +63,8 @@ export class MapEditorScreen implements Screen {
   private paletteFilter = ''
   private brush = 1
   private zoom = 2
-  private view = { showGrid: true, showCollision: true, showEdges: true, showEvents: true }
+  private view = { showGrid: true, showCollision: true, showRaised: true, showEdges: true, showEvents: true }
+  private paintLiveRaised = false
 
   private dirty = false
   private painting: 'apply' | 'remove' | null = null
@@ -157,6 +159,7 @@ export class MapEditorScreen implements Screen {
             </label>
             <label class="toggle-field"><input type="checkbox" id="view-grid" checked /><span>Grid</span></label>
             <label class="toggle-field"><input type="checkbox" id="view-collision" checked /><span>Collision</span></label>
+            <label class="toggle-field"><input type="checkbox" id="view-raised" checked /><span>Live box</span></label>
             <label class="toggle-field"><input type="checkbox" id="view-events" checked /><span>Events</span></label>
             <label class="toggle-field"><input type="checkbox" id="view-edges" checked /><span>Edges</span></label>
           </div>
@@ -257,7 +260,7 @@ export class MapEditorScreen implements Screen {
                 .join('')}
             </div>
             <p class="muted inspector-note">
-              Green bar = open exit, red bar = blocked. Collision squares are editor-only and stay invisible in game.
+              Green bar = open exit, red bar = blocked. Collision still blocks in game. Gold live-box overlay is a gameplay cue only.
             </p>
 
             <h4>Events</h4>
@@ -267,9 +270,14 @@ export class MapEditorScreen implements Screen {
             <div class="event-list" id="event-list"></div>
 
             <h4>Collision</h4>
+            <label class="toggle-field">
+              <input type="checkbox" id="paint-live-raised" />
+              <span>Paint live-view box</span>
+            </label>
             <div class="inspector-buttons">
               <button type="button" class="btn btn-secondary btn-small" id="autofill-collision-btn">Auto-fill from solid</button>
-              <button type="button" class="btn btn-secondary btn-small" id="clear-collision-btn">Clear all</button>
+              <button type="button" class="btn btn-secondary btn-small" id="clear-collision-btn">Clear collision</button>
+              <button type="button" class="btn btn-secondary btn-small" id="clear-raised-btn">Clear live boxes</button>
             </div>
             <p class="muted" id="collision-count">—</p>
 
@@ -342,6 +350,7 @@ export class MapEditorScreen implements Screen {
     }
     bindToggle('view-grid', 'showGrid')
     bindToggle('view-collision', 'showCollision')
+    bindToggle('view-raised', 'showRaised')
     bindToggle('view-edges', 'showEdges')
     bindToggle('view-events', 'showEvents')
 
@@ -368,6 +377,7 @@ export class MapEditorScreen implements Screen {
     this.on(root.querySelector('#goto-items-btn'), 'click', () => void this.handleGotoItems())
     this.on(root.querySelector('#goto-monsters-btn'), 'click', () => void this.handleGotoMonsters())
     this.on(root.querySelector('#goto-shops-btn'), 'click', () => void this.handleGotoShops())
+    this.on(root.querySelector('#goto-npcs-btn'), 'click', () => void this.handleGotoNpcs())
     this.on(root.querySelector('#goto-quests-btn'), 'click', () => void this.handleGotoQuests())
     this.on(root.querySelector('#goto-encounters-btn'), 'click', () => void this.handleGotoEncounters())
     this.on(root.querySelector('#edit-area-table-btn'), 'click', () => void this.handleGotoEncounters())
@@ -402,6 +412,15 @@ export class MapEditorScreen implements Screen {
 
     this.on(root.querySelector('#autofill-collision-btn'), 'click', () => void this.handleAutofillCollision())
     this.on(root.querySelector('#clear-collision-btn'), 'click', () => this.handleClearCollision())
+    this.on(root.querySelector('#clear-raised-btn'), 'click', () => this.handleClearRaised())
+    this.on(root.querySelector('#paint-live-raised'), 'change', (event: Event) => {
+      this.paintLiveRaised = (event.target as HTMLInputElement).checked
+      this.setStatus(
+        this.paintLiveRaised
+          ? 'Collision tool now paints live-view boxes (gold). Uncheck to paint real collision.'
+          : 'Collision tool paints blocking tiles again.',
+      )
+    })
 
     this.on(root.querySelector('#import-asset-btn'), 'click', () => {
       root.querySelector<HTMLInputElement>('#asset-file-input')?.click()
@@ -675,8 +694,9 @@ export class MapEditorScreen implements Screen {
     const el = this.root?.querySelector('#collision-count')
     if (!el || !this.map) return
     const blocked = this.map.collision.flat().filter(Boolean).length
+    const raised = this.map.raised?.flat().filter(Boolean).length ?? 0
     const total = this.map.width * this.map.height
-    el.textContent = `${blocked} of ${total} tiles blocked`
+    el.textContent = `${blocked} of ${total} blocked · ${raised} live boxes`
   }
 
   // -------------------------------------------------------------- map editing
@@ -716,7 +736,13 @@ export class MapEditorScreen implements Screen {
         }
       } else if (this.tool === 'collision') {
         const next = !removing
-        if (this.map.collision[y][x] !== next) {
+        if (this.paintLiveRaised) {
+          this.ensureRaisedLayer()
+          if (this.map.raised[y][x] !== next) {
+            this.map.raised[y][x] = next
+            changed = true
+          }
+        } else if (this.map.collision[y][x] !== next) {
           this.map.collision[y][x] = next
           changed = true
         }
@@ -857,6 +883,7 @@ export class MapEditorScreen implements Screen {
     const created = await promptNewEvent(createObjectId(), x, y, this.mapIds())
     if (!created) return
     this.map.events.push(created)
+    this.bindNpcToTile(created)
     this.afterEventChange(`Added ${EVENT_TYPE_TAGS[created.type]} event at ${x}, ${y}.`)
   }
 
@@ -869,6 +896,7 @@ export class MapEditorScreen implements Screen {
     if (!updated) return
 
     this.map.events[index] = updated
+    this.bindNpcToTile(updated)
     this.afterEventChange(`Updated ${EVENT_TYPE_TAGS[updated.type]} event.`)
   }
 
@@ -907,10 +935,6 @@ export class MapEditorScreen implements Screen {
   private placeStamp(x: number, y: number): void {
     if (!this.map || !this.stamp) return
 
-    for (const event of this.stamp.events) {
-      this.map.events.push({ ...structuredClone(event), id: createObjectId(), x, y })
-    }
-
     if (this.stamp.object) {
       const existingIndex = this.map.objects.findIndex((object) => object.x === x && object.y === y)
       if (existingIndex >= 0) this.map.objects.splice(existingIndex, 1)
@@ -919,6 +943,12 @@ export class MapEditorScreen implements Screen {
       copy.x = x
       copy.y = y
       this.map.objects.push(copy)
+    }
+
+    for (const event of this.stamp.events) {
+      const placed = { ...structuredClone(event), id: createObjectId(), x, y }
+      this.map.events.push(placed)
+      this.bindNpcToTile(placed)
     }
 
     this.markDirty()
@@ -943,6 +973,15 @@ export class MapEditorScreen implements Screen {
       parts.push(name)
     }
     return parts.join(' + ') || 'nothing'
+  }
+
+  private bindNpcToTile(event: MapEvent): void {
+    if (!this.map || event.type !== 'npc') return
+    const object = this.map.objects.find((entry) => entry.x === event.x && entry.y === event.y)
+    if (!object) return
+    object.meta = { ...object.meta, npcId: event.npcId }
+    const npc = getNpc(event.npcId)
+    if (npc?.spriteId) object.assetId = npc.spriteId
   }
 
   private afterEventChange(message: string): void {
@@ -1225,6 +1264,23 @@ export class MapEditorScreen implements Screen {
     this.setStatus('Collision cleared.')
   }
 
+  private handleClearRaised(): void {
+    if (!this.map) return
+    this.ensureRaisedLayer()
+    for (const row of this.map.raised) row.fill(false)
+    this.markDirty()
+    this.canvas?.render()
+    this.updateCollisionCount()
+    this.setStatus('Live-view boxes cleared.')
+  }
+
+  private ensureRaisedLayer(): void {
+    const map = this.map
+    if (!map) return
+    if (map.raised?.length === map.height && map.raised[0]?.length === map.width) return
+    map.raised = Array.from({ length: map.height }, () => Array.from({ length: map.width }, () => false))
+  }
+
   private async handleImportAsset(file: File): Promise<void> {
     const result = await openFormModal({
       title: 'Import Asset',
@@ -1301,6 +1357,12 @@ export class MapEditorScreen implements Screen {
     if (!(await this.confirmDiscard())) return
     this.clearDirty()
     navigate('admin-shop-editor')
+  }
+
+  private async handleGotoNpcs(): Promise<void> {
+    if (!(await this.confirmDiscard())) return
+    this.clearDirty()
+    navigate('admin-npc-editor')
   }
 
   private async handleGotoQuests(): Promise<void> {

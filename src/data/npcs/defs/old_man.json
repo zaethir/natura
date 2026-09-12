@@ -1,0 +1,25 @@
+{
+  "id": "old_man",
+  "name": "Hooded Old Man",
+  "title": "Unfinished",
+  "portrait": "🥷",
+  "spriteId": "npc:robed",
+  "lines": [
+    {
+      "phases": ["night"],
+      "text": "The man is nearly 7ft tall, or at least looks that way due to being two feet off the ground. He chuckles when he sees you and speaks in a voice unimaginably old, and young:\n\n“Stories prefer the dark. You have walked into one yet unfinished. Is it yours?”",
+      "choices": [
+        { "label": "Yes", "action": { "kind": "quest", "questId": "thirteen" } },
+        { "label": "No", "action": { "kind": "close" } }
+      ]
+    },
+    {
+      "text": "The man is nearly 7ft tall, or at least looks that way due to being two feet off the ground. He chuckles when he sees you and speaks in a voice unimaginably old, and young:\n\n“You have just walked into a story yet unfinished, is it yours?.”",
+      "choices": [
+        { "label": "Yes", "action": { "kind": "quest", "questId": "thirteen" } },
+        { "label": "Ask who he is", "action": { "kind": "message", "text": "He smiles as if the question were a door he has already walked through. “Names come later. Stories come first.”" } },
+        { "label": "No", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

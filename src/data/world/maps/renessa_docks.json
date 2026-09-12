@@ -1,0 +1,1106 @@
+{
+  "id": "renessa_docks",
+  "name": "Renessa Docks",
+  "width": 16,
+  "height": 12,
+  "tileSize": 32,
+  "spawn": {
+    "x": 8,
+    "y": 6
+  },
+  "edges": {
+    "north": {
+      "mapId": "renessa_city",
+      "blocked": false
+    },
+    "south": {
+      "mapId": null,
+      "blocked": true
+    },
+    "east": {
+      "mapId": null,
+      "blocked": true
+    },
+    "west": {
+      "mapId": null,
+      "blocked": true
+    }
+  },
+  "ground": [
+    [
+      "tile:roof",
+      "tile:roof",
+      "tile:roof",
+      "tile:roof",
+      "tile:roof",
+      "tile:roof",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:roof",
+      "tile:roof",
+      "tile:roof",
+      "tile:roof",
+      "tile:roof",
+      "tile:roof"
+    ],
+    [
+      "tile:building",
+      "tile:building",
+      "tile:building",
+      "tile:building",
+      "tile:building",
+      "tile:building",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:building",
+      "tile:building",
+      "tile:building",
+      "tile:building",
+      "tile:building",
+      "tile:building"
+    ],
+    [
+      "tile:building",
+      "tile:building",
+      "tile:cobble",
+      "tile:cobble",
+      "tile:cobble",
+      "tile:cobble",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:building",
+      "tile:building",
+      "tile:building",
+      "tile:building",
+      "tile:building",
+      "tile:building"
+    ],
+    [
+      "tile:city_wall",
+      "tile:city_wall",
+      "tile:city_wall",
+      "tile:city_wall",
+      "tile:city_wall",
+      "tile:city_wall",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:cobble_road",
+      "tile:city_wall",
+      "tile:city_wall",
+      "tile:city_wall",
+      "tile:city_wall",
+      "tile:city_wall",
+      "tile:city_wall"
+    ],
+    [
+      "tile:sand",
+      "tile:sand",
+      "tile:sand",
+      "tile:sand",
+      "tile:sand",
+      "tile:dock_plank",
+      "tile:boardwalk",
+      "tile:boardwalk",
+      "tile:boardwalk",
+      "tile:boardwalk",
+      "tile:dock_plank",
+      "tile:sand",
+      "tile:sand",
+      "tile:sand",
+      "tile:sand",
+      "tile:sand"
+    ],
+    [
+      "tile:sand",
+      "tile:sand",
+      "tile:sand",
+      "tile:sand",
+      "tile:sand",
+      "tile:dock_plank",
+      "tile:boardwalk",
+      "tile:boardwalk",
+      "tile:boardwalk",
+      "tile:boardwalk",
+      "tile:dock_plank",
+      "tile:sand",
+      "tile:dock_plank_wet",
+      "tile:dock_plank_wet",
+      "tile:wet_sand",
+      "tile:sand"
+    ],
+    [
+      "tile:wet_sand",
+      "tile:sand",
+      "tile:sand",
+      "tile:wet_sand",
+      "tile:sand",
+      "tile:wet_sand",
+      "tile:dock_plank",
+      "tile:boardwalk",
+      "tile:boardwalk",
+      "tile:dock_plank",
+      "tile:wet_sand",
+      "tile:dock_plank_wet",
+      "tile:dock_plank_wet",
+      "tile:dock_plank_wet",
+      "tile:dock_plank_wet",
+      "tile:sand"
+    ],
+    [
+      "tile:sand",
+      "tile:wet_sand",
+      "tile:sand",
+      "tile:wet_sand",
+      "tile:wet_sand",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:dock_plank",
+      "tile:dock_plank",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water",
+      "tile:dock_plank_wet",
+      "tile:dock_plank_wet",
+      "tile:water",
+      "tile:wet_sand"
+    ],
+    [
+      "tile:wet_sand",
+      "tile:sand",
+      "tile:wet_sand",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water",
+      "tile:water",
+      "tile:dock_plank_wet",
+      "tile:dock_plank_wet",
+      "tile:water",
+      "tile:water"
+    ],
+    [
+      "tile:water_shallow",
+      "tile:wet_sand",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water_shallow",
+      "tile:water",
+      "tile:water",
+      "tile:dock_plank_wet",
+      "tile:dock_plank_wet",
+      "tile:dock_plank_wet",
+      "tile:dock_plank_wet",
+      "tile:water"
+    ],
+    [
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water_shallow",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:dock_plank_wet",
+      "tile:dock_plank_wet",
+      "tile:water",
+      "tile:water"
+    ],
+    [
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water",
+      "tile:water"
+    ]
+  ],
+  "collision": [
+    [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ],
+    [
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true
+    ],
+    [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  ],
+  "objects": [
+    {
+      "id": "rd-warehouse-l",
+      "assetId": "location:warehouse",
+      "x": 2,
+      "y": 1,
+      "layer": 2
+    },
+    {
+      "id": "rd-barrel-b",
+      "assetId": "prop:barrel",
+      "x": 6,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "rd-crate-b",
+      "assetId": "prop:crate",
+      "x": 10,
+      "y": 7,
+      "layer": 1
+    },
+    {
+      "id": "rd-shell-a",
+      "assetId": "prop:shell",
+      "x": 2,
+      "y": 8,
+      "layer": 1
+    },
+    {
+      "id": "rd-weed",
+      "assetId": "prop:seaweed",
+      "x": 8,
+      "y": 9,
+      "layer": 1
+    },
+    {
+      "id": "rd-sailor",
+      "assetId": "npc:sailor",
+      "x": 9,
+      "y": 6,
+      "layer": 2
+    },
+    {
+      "id": "obj-d866c093",
+      "assetId": "location:house",
+      "x": 13,
+      "y": 9,
+      "layer": 2
+    },
+    {
+      "id": "obj-7039fdf3",
+      "assetId": "location:warehouse",
+      "x": 13,
+      "y": 1,
+      "layer": 2
+    },
+    {
+      "id": "obj-4fe4e47a",
+      "assetId": "location:warehouse",
+      "x": 11,
+      "y": 2,
+      "layer": 2
+    },
+    {
+      "id": "obj-07db811c",
+      "assetId": "prop:sign",
+      "x": 9,
+      "y": 2,
+      "layer": 1
+    },
+    {
+      "id": "obj-ba2f0883",
+      "assetId": "npc:captain",
+      "x": 13,
+      "y": 6,
+      "layer": 2,
+      "meta": {
+        "npcId": "lindon_forrest"
+      }
+    },
+    {
+      "id": "obj-ce687074",
+      "assetId": "prop:wheel",
+      "x": 13,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-b304030c",
+      "assetId": "npc:fisher",
+      "x": 1,
+      "y": 9,
+      "layer": 2,
+      "meta": {
+        "npcId": "dock_fisher"
+      }
+    },
+    {
+      "id": "obj-370ffb94",
+      "assetId": "prop:rope",
+      "x": 9,
+      "y": 4,
+      "layer": 1
+    },
+    {
+      "id": "obj-290d647b",
+      "assetId": "prop:starfish",
+      "x": 15,
+      "y": 5,
+      "layer": 1
+    },
+    {
+      "id": "obj-74f7f9f3",
+      "assetId": "prop:bollard",
+      "x": 11,
+      "y": 10,
+      "layer": 1
+    },
+    {
+      "id": "obj-0e338a18",
+      "assetId": "npc:dockhand",
+      "x": 1,
+      "y": 4,
+      "layer": 2,
+      "meta": {
+        "npcId": "dockhand"
+      }
+    },
+    {
+      "id": "obj-c53976db",
+      "assetId": "prop:rock",
+      "x": 3,
+      "y": 6,
+      "layer": 1
+    },
+    {
+      "id": "obj-7c4a01b9",
+      "assetId": "prop:ladder",
+      "x": 11,
+      "y": 6,
+      "layer": 1
+    },
+    {
+      "id": "obj-5657a29c",
+      "assetId": "prop:hatch",
+      "x": 12,
+      "y": 10,
+      "layer": 2
+    },
+    {
+      "id": "obj-87774568",
+      "assetId": "prop:rope",
+      "x": 12,
+      "y": 5,
+      "layer": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-rd-from-city",
+      "type": "arrival",
+      "x": 8,
+      "y": 0,
+      "trigger": "enter",
+      "name": "from_city"
+    },
+    {
+      "id": "ev-rd-spawn",
+      "type": "arrival",
+      "x": 8,
+      "y": 6,
+      "trigger": "enter",
+      "name": "gangplank"
+    },
+    {
+      "id": "obj-70bd5bfd",
+      "type": "warp",
+      "x": 13,
+      "y": 9,
+      "trigger": "enter",
+      "label": "Enter Lindon's cabin",
+      "mapId": "ship_cabin",
+      "arrival": "cabin_door",
+      "toX": 0,
+      "toY": 0,
+      "facing": "north"
+    },
+    {
+      "id": "obj-5cb2aefc",
+      "type": "sign",
+      "x": 9,
+      "y": 2,
+      "trigger": "interact",
+      "label": "Read the quay board",
+      "title": "Renessa Quay",
+      "text": "NORTH — the city.\n\nLindon Forrest’s ship is tied at the east pier. Town Hall handles papers. Do not swim."
+    },
+    {
+      "id": "obj-5e46577a",
+      "type": "npc",
+      "x": 13,
+      "y": 6,
+      "trigger": "interact",
+      "label": "Speak with Lindon",
+      "npcId": "lindon_forrest"
+    },
+    {
+      "id": "obj-c6bbc540",
+      "type": "choice",
+      "x": 9,
+      "y": 6,
+      "trigger": "interact",
+      "label": "Talk to Harbormaster",
+      "text": "",
+      "choices": [
+        {
+          "label": "Get on",
+          "action": {
+            "kind": "warp",
+            "mapId": "renessa_docks",
+            "toX": 12,
+            "toY": 6
+          }
+        },
+        {
+          "label": "Leave",
+          "action": {
+            "kind": "close"
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-e31b9e7c",
+      "type": "warp",
+      "x": 2,
+      "y": 1,
+      "trigger": "enter",
+      "label": "Empty Warehouse",
+      "mapId": "renessa_docks",
+      "toX": 0,
+      "toY": 0
+    },
+    {
+      "id": "obj-f4832cb7",
+      "type": "npc",
+      "x": 1,
+      "y": 9,
+      "trigger": "interact",
+      "label": "Talk to the fisher",
+      "npcId": "dock_fisher"
+    },
+    {
+      "id": "obj-17e5a560",
+      "type": "npc",
+      "x": 1,
+      "y": 4,
+      "trigger": "interact",
+      "label": "Talk to the dockhand",
+      "npcId": "dockhand"
+    },
+    {
+      "id": "obj-b001a07d",
+      "type": "gather",
+      "x": 2,
+      "y": 8,
+      "trigger": "enter",
+      "label": "Harvest",
+      "skill": "forage",
+      "difficulty": 2,
+      "cooldownMs": 30000,
+      "failText": "You did a 'smashing' job and broke it.",
+      "successText": "You gather {shell}.",
+      "entries": [
+        {
+          "itemId": "spiral_shell",
+          "faceMin": 3,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "obj-cd36c325",
+      "type": "choice",
+      "x": 11,
+      "y": 6,
+      "trigger": "interact",
+      "label": "Disembark",
+      "text": "",
+      "choices": [
+        {
+          "label": "Leave the ship",
+          "action": {
+            "kind": "warp",
+            "mapId": "renessa_docks",
+            "toX": 8,
+            "toY": 6
+          }
+        },
+        {
+          "label": "Stay aboard",
+          "action": {
+            "kind": "close"
+          }
+        }
+      ]
+    },
+    {
+      "id": "obj-49072296",
+      "type": "blocked_message",
+      "x": 12,
+      "y": 10,
+      "trigger": "bump",
+      "label": "Hold hatch",
+      "text": "The hold is sealed. The hatch will not lift."
+    },
+    {
+      "id": "obj-b7b6fc9c",
+      "type": "examine",
+      "x": 12,
+      "y": 10,
+      "trigger": "interact",
+      "label": "Inspect the hatch",
+      "text": "A cargo hatch set into the boards. It is locked from below."
+    },
+    {
+      "id": "obj-f4d1a628",
+      "type": "gather",
+      "x": 3,
+      "y": 6,
+      "trigger": "bump",
+      "label": "Harvest",
+      "skill": "forage",
+      "difficulty": 3,
+      "cooldownMs": 30000,
+      "entries": [
+        {
+          "itemId": "river_pebble",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1"
+        },
+        {
+          "itemId": "coal",
+          "faceMin": 5,
+          "faceMax": 15,
+          "qty": "1"
+        },
+        {
+          "itemId": "shiny_pebble",
+          "faceMin": 10,
+          "faceMax": 12,
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "obj-522e9083",
+      "type": "gather",
+      "x": 8,
+      "y": 9,
+      "trigger": "bump",
+      "label": "Harvest",
+      "skill": "forage",
+      "difficulty": 2,
+      "cooldownMs": 30000,
+      "failText": "Slipped.",
+      "entries": [
+        {
+          "itemId": "Kelp",
+          "faceMin": 4,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "obj-a531ad2b",
+      "type": "gather",
+      "x": 15,
+      "y": 5,
+      "trigger": "bump",
+      "label": "Harvest",
+      "skill": "forage",
+      "difficulty": 3,
+      "cooldownMs": 30000,
+      "failText": "It slipped back into the sea.",
+      "entries": [
+        {
+          "itemId": "starfish",
+          "faceMin": 15,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
+    },
+    {
+      "id": "obj-b8ce4a1c",
+      "type": "loot",
+      "x": 6,
+      "y": 5,
+      "trigger": "bump",
+      "label": "Open the crate",
+      "once": true,
+      "emptyText": "The crate is empty.",
+      "entries": [
+        {
+          "itemId": "field_bandage",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "2"
+        },
+        {
+          "itemId": "map",
+          "faceMin": 1,
+          "faceMax": 20,
+          "qty": "1"
+        }
+      ]
+    }
+  ],
+  "raised": [
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  ]
+}

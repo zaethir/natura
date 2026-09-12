@@ -67,6 +67,8 @@ export interface Character {
   flags?: Record<string, boolean>
   /** Quest journal, keyed by quest id. */
   quests?: Record<string, QuestProgress>
+  /** Day clock. Rest jumps this forward; walking will feed it in step 19. */
+  ticks?: number
   /** Remaining limited shop stock, keyed by shop id then item id. */
   shopStock?: Record<string, Record<string, number>>
 }

@@ -1,15 +1,25 @@
 {
   "version": 2,
-  "defaultMapId": "moss_clearing",
+  "defaultMapId": "renessa_docks",
   "tileSize": 32,
   "assets": [],
   "maps": [
+    "renessa_docks",
+    "renessa_city",
+    "renessa_outskirts",
+    "ship_cabin",
+    "town_hall",
+    "bank_denarius",
+    "the_inn",
+    "tongs_and_hammer",
+    "well_cellar",
     "moss_clearing",
     "deep_woods",
     "farmlands",
     "standing_stones",
     "cave_entrance",
     "damp_cave",
-    "grave_crypt"
+    "grave_crypt",
+    "renessa_market"
   ]
 }

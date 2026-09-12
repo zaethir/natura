@@ -10,6 +10,8 @@
   "inventory": [
     { "itemId": "tusk_charm", "stock": 1 },
     { "itemId": "cave_pearl", "stock": 1 },
-    { "itemId": "copper_key", "stock": 2 }
+    { "itemId": "copper_key", "stock": 2 },
+    { "itemId": "gold_bar", "stock": 1 },
+    { "itemId": "silver_bar", "stock": 1 }
   ]
 }

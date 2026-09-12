@@ -1,0 +1,23 @@
+{
+  "id": "hildegarde_brewer",
+  "name": "Hildegarde Brewer",
+  "title": "Cook",
+  "portrait": "🧑‍🍳",
+  "spriteId": "npc:cook",
+  "shopId": "inn_kitchen",
+  "lines": [
+    {
+      "phases": ["dawn", "morning"],
+      "text": "Hildegarde Brewer points at the pot as if it has a name. “Breakfast is the only honest hour in this house.”",
+      "choices": [
+        { "label": "Leave the kitchen", "action": { "kind": "close" } }
+      ]
+    },
+    {
+      "text": "Hildegarde Brewer points at the pot as if it has a name.",
+      "choices": [
+        { "label": "Leave the kitchen", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

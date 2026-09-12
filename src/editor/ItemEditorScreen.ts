@@ -109,6 +109,10 @@ export class ItemEditorScreen implements Screen {
       if (!this.confirmLeave()) return
       navigate('admin-shop-editor')
     })
+    this.on(root.querySelector('#goto-npcs-btn'), 'click', () => {
+      if (!this.confirmLeave()) return
+      navigate('admin-npc-editor')
+    })
     this.on(root.querySelector('#goto-quests-btn'), 'click', () => {
       if (!this.confirmLeave()) return
       navigate('admin-quest-editor')

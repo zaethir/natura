@@ -1,0 +1,10 @@
+{
+  "id": "silver_bar",
+  "name": "Silver Bar",
+  "description": "Bright enough for a temple plate. Soft enough to dent in a pocket.",
+  "glyph": "⬜",
+  "rarity": "uncommon",
+  "stack": 20,
+  "material": true,
+  "value": 10
+}

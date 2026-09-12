@@ -1,0 +1,10 @@
+{
+  "id": "gold_bar",
+  "name": "Gold Bar",
+  "description": "Stamped by the Bank of Denarius. Heavy enough to feel like a decision.",
+  "glyph": "🟨",
+  "rarity": "rare",
+  "stack": 20,
+  "material": true,
+  "value": 100
+}

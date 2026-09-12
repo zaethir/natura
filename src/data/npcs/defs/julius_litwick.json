@@ -1,0 +1,16 @@
+{
+  "id": "julius_litwick",
+  "name": "Julius Litwick",
+  "title": "Alchemist",
+  "portrait": "🧑‍🔬",
+  "spriteId": "npc:alchemist",
+  "shopId": "litwick_alchemy",
+  "lines": [
+    {
+      "text": "Julius Litwick uncorks nothing. That is how you know he is working.",
+      "choices": [
+        { "label": "Leave the bottles", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

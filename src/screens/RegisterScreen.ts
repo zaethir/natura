@@ -39,6 +39,7 @@ export class RegisterScreen implements Screen {
       footer: `
         <p>Already registered? ${linkButton('Sign in', 'login')}</p>
         <p>${linkButton('Back to landing', 'landing')}</p>
+        <p>${linkButton('Attributions', 'attributions')}</p>
       `,
     })
 

@@ -1,0 +1,30 @@
+{
+  "id": "winnifred_axen_heerlez",
+  "name": "Winnifred Axen-Heerlez",
+  "title": "In the alley",
+  "portrait": "👩",
+  "spriteId": "npc:woman",
+  "lines": [
+    {
+      "phases": ["dusk", "night"],
+      "text": "She keeps to the alley shade even after the lanterns. “If you are heading for the farms, do not tell Seymour you saw me. And do not tell me if you do.”",
+      "choices": [
+        {
+          "label": "Ask about the farms",
+          "action": { "kind": "message", "text": "“North of the wall, when the road is a road. Until then I am not there, and you did not see me here.”" }
+        },
+        { "label": "Leave her the shade", "action": { "kind": "close" } }
+      ]
+    },
+    {
+      "text": "She keeps to the alley shade. “If you are heading for the farms, do not tell Seymour you saw me. And do not tell me if you do.”",
+      "choices": [
+        {
+          "label": "Ask about the farms",
+          "action": { "kind": "message", "text": "“North of the wall, when the road is a road. Until then I am not there, and you did not see me here.”" }
+        },
+        { "label": "Leave her the shade", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

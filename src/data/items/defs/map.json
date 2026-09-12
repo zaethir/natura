@@ -1,0 +1,10 @@
+{
+  "id": "map",
+  "name": "World Map",
+  "description": "Wow, the whole map of Exilus! Except for all those bits missing - wait is that gnaw marks?",
+  "glyph": "🗺️",
+  "rarity": "common",
+  "stack": 1,
+  "consumable": true,
+  "satchelW": 3
+}

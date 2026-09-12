@@ -7,7 +7,20 @@ export type AssetKind = 'tile' | 'sprite'
 export type AssetCategory = 'terrain' | 'prop' | 'location' | 'monster' | 'npc' | 'imported'
 
 /** Simple procedural detail drawn over a tile's base colour. */
-export type TileTexture = 'flat' | 'noise' | 'grass' | 'waves' | 'dots' | 'rocks' | 'dunes'
+export type TileTexture =
+  | 'flat'
+  | 'noise'
+  | 'grass'
+  | 'waves'
+  | 'dots'
+  | 'rocks'
+  | 'dunes'
+  | 'planks'
+  | 'tiles'
+  | 'bricks'
+  | 'carpet'
+  | 'shells'
+  | 'books'
 
 export interface WorldAsset {
   id: string
@@ -77,6 +90,7 @@ export type EventType =
   | 'encounter'
   | 'battle'
   | 'shop'
+  | 'npc'
   | 'quest'
 
 interface MapEventBase {
@@ -222,6 +236,11 @@ export interface ShopEvent extends MapEventBase {
   text?: string
 }
 
+export interface NpcEvent extends MapEventBase {
+  type: 'npc'
+  npcId: string
+}
+
 export interface QuestEvent extends MapEventBase {
   type: 'quest'
   questId: string
@@ -241,6 +260,7 @@ export type MapEvent =
   | EncounterEvent
   | BattleEvent
   | ShopEvent
+  | NpcEvent
   | QuestEvent
 
 export interface MapObject {
@@ -261,8 +281,13 @@ export interface MapScreen {
   edges: MapEdges
   /** Row-major ground layer: ground[y][x] */
   ground: (string | null)[][]
-  /** Row-major blocked flags: collision[y][x]. Invisible in game. */
+  /** Row-major blocked flags: collision[y][x]. Invisible in the editor overlay sense; live view may cue it. */
   collision: boolean[][]
+  /**
+   * Gameplay-only raised-box overlay, painted by hand. Drawn in live view even when
+   * autodraw would skip the tile (objects, walkable ground, etc.).
+   */
+  raised: boolean[][]
   objects: MapObject[]
   /** Tile-anchored triggers: warps, signs, prompts. */
   events: MapEvent[]
@@ -316,6 +341,7 @@ export function createMapScreen(options: {
     edges: createDefaultEdges(),
     ground: createGrid<string | null>(width, height, options.defaultGroundId ?? 'tile:plains'),
     collision: createGrid(width, height, false),
+    raised: createGrid(width, height, false),
     objects: [],
     events: [],
   }
@@ -331,12 +357,15 @@ export function normalizeMap(raw: MapScreen): MapScreen {
 
   const ground: (string | null)[][] = []
   const collision: boolean[][] = []
+  const raised: boolean[][] = []
 
   for (let y = 0; y < height; y++) {
     const groundRow = raw.ground?.[y] ?? []
     const collisionRow = raw.collision?.[y] ?? []
+    const raisedRow = raw.raised?.[y] ?? []
     ground.push(Array.from({ length: width }, (_, x) => groundRow[x] ?? null))
     collision.push(Array.from({ length: width }, (_, x) => collisionRow[x] === true))
+    raised.push(Array.from({ length: width }, (_, x) => raisedRow[x] === true))
   }
 
   return {
@@ -347,6 +376,7 @@ export function normalizeMap(raw: MapScreen): MapScreen {
     edges: { ...createDefaultEdges(), ...raw.edges },
     ground,
     collision,
+    raised,
     objects: (raw.objects ?? []).filter(
       (object) => object.x >= 0 && object.y >= 0 && object.x < width && object.y < height,
     ),

@@ -31,6 +31,7 @@ export class LoginScreen implements Screen {
       footer: `
         <p>New to these trails? ${linkButton('Create an account', 'register')}</p>
         <p>${linkButton('Back to landing', 'landing')}</p>
+        <p>${linkButton('Attributions', 'attributions')}</p>
       `,
     })
 

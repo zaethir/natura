@@ -1,0 +1,19 @@
+{
+  "id": "dockhand",
+  "name": "Dockhand",
+  "title": "Quay",
+  "portrait": "👷",
+  "spriteId": "npc:dockhand",
+  "lines": [
+    {
+      "text": "“Watch the wet boards. Last week that pompous merchant kissed the deck with his teeth.”",
+      "choices": [
+        {
+          "label": "Ask about Lindon",
+          "action": { "kind": "message", "text": "“East pier. Does not look at the water. Makes the rest of us look twice.”" }
+        },
+        { "label": "Watch your step", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

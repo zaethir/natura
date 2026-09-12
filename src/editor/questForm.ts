@@ -1,4 +1,5 @@
 import { formatArc } from '../data/currency'
+import { listNpcs } from '../data/npcs/catalog'
 import { listItems } from '../data/items/catalog'
 import { listMonsters } from '../data/monsters/catalog'
 import { escapeHtml } from '../router'
@@ -27,6 +28,11 @@ function kindOptions(selected: QuestObjectiveKind): string {
 }
 
 function targetList(kind: QuestObjectiveKind): string {
+  if (kind === 'talk') {
+    return listNpcs()
+      .map((npc) => `<option value="${escapeHtml(npc.id)}">${escapeHtml(npc.name)} (${escapeHtml(npc.id)})</option>`)
+      .join('')
+  }
   if (kind === 'defeat') {
     return listMonsters()
       .map((monster) => `<option value="${escapeHtml(monster.id)}">${escapeHtml(monster.name)}</option>`)
@@ -43,7 +49,7 @@ function targetList(kind: QuestObjectiveKind): string {
 function targetHint(kind: QuestObjectiveKind): string {
   switch (kind) {
     case 'talk':
-      return 'Map event id of the NPC or board that advances this stage.'
+      return 'NPC id from the NPC editor (preferred), or a map event id.'
     case 'defeat':
       return 'Monster id. Counts kills from scripted battles and random encounters.'
     case 'gather':

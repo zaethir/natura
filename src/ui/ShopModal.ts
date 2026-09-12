@@ -1,3 +1,4 @@
+import { findNpcByShop } from '../data/npcs/catalog'
 import { formatArc, purseArclight, purseCopper } from '../data/currency'
 import { getItem } from '../data/items/catalog'
 import type { ItemDef } from '../data/items/types'
@@ -146,8 +147,8 @@ export function openShop(options: ShopModalOptions): Promise<void> {
         <div class="shop-stall">
           <div class="shop-portrait">
             ${
-              options.shop.portrait
-                ? `<span class="shop-portrait-glyph">${escapeHtml(options.shop.portrait)}</span>`
+              portraitFor(options.shop)
+                ? `<span class="shop-portrait-glyph">${escapeHtml(portraitFor(options.shop)!)}</span>`
                 : `<span class="sprite-well" aria-hidden="true"><span class="sprite-well-head"></span><span class="sprite-well-body"></span></span>`
             }
             <span class="shop-portrait-name">${escapeHtml(shortMerchant(options.shop.merchantName))}</span>
@@ -285,6 +286,10 @@ function paintHoneycomb(
       if (hover && cell) hover.textContent = `${cell.name} · ${cell.price}`
     })
   })
+}
+
+function portraitFor(shop: ShopDef): string | undefined {
+  return shop.portrait || findNpcByShop(shop.id)?.portrait
 }
 
 function shortMerchant(name: string): string {

@@ -1,0 +1,44 @@
+{
+  "id": "idarin",
+  "name": "Idarin",
+  "title": "Mage",
+  "portrait": "🧙",
+  "spriteId": "npc:mage",
+  "lines": [
+    {
+      "phases": ["golden", "dusk"],
+      "text": "The staff’s tick slows with the light. “Waypoints prefer dusk. I have still not bound this fountain. Walk like other people until I do.”",
+      "choices": [
+        {
+          "label": "Ask about fast travel",
+          "action": { "kind": "message", "text": "“Later. Stones remember feet. Yours have barely arrived.”" }
+        },
+        {
+          "label": "Ask about the well",
+          "action": { "kind": "message", "text": "“People dare it. I dare not. That is not the same as advice.”" }
+        },
+        {
+          "label": "Step back",
+          "action": { "kind": "close" }
+        }
+      ]
+    },
+    {
+      "text": "The mage’s staff ticks softly, like a clock that has not decided on an hour. “This fountain is a waypoint, in time. I have not bound it. Walk like other people until I do.”",
+      "choices": [
+        {
+          "label": "Ask about fast travel",
+          "action": { "kind": "message", "text": "“Later. Stones remember feet. Yours have barely arrived.”" }
+        },
+        {
+          "label": "Ask about the well",
+          "action": { "kind": "message", "text": "“People dare it. I dare not. That is not the same as advice.”" }
+        },
+        {
+          "label": "Step back",
+          "action": { "kind": "close" }
+        }
+      ]
+    }
+  ]
+}

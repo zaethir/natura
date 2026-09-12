@@ -1,4 +1,4 @@
-import { authShell, bindNavigation, type Screen } from './screenUtils'
+import { authShell, bindNavigation, linkButton, type Screen } from './screenUtils'
 
 export class LandingScreen implements Screen {
   mount(container: HTMLElement): void {
@@ -20,6 +20,7 @@ export class LandingScreen implements Screen {
       `,
       footer: `
         <p class="muted">Early woodland prototype · saves locally in your browser</p>
+        <p>${linkButton('Attributions', 'attributions')}</p>
       `,
     })
 

@@ -1,0 +1,34 @@
+{
+  "id": "ernal_beers",
+  "name": "Ernald Beers",
+  "title": "Regular",
+  "portrait": "🥴",
+  "spriteId": "npc:drunk",
+  "lines": [
+    {
+      "phases": ["night"],
+      "text": "“The well. People dare it. I dared a third pint instead. Smarter. Also, the alley west of the plaza has a woman who does not want to be found by farms. I did not say that.”",
+      "choices": [
+        {
+          "label": "Ask about the well",
+          "action": { "kind": "message", "text": "“Down. Wet. Secrets. I have a mug. We are not the same.”" }
+        },
+        { "label": "Leave him to it", "action": { "kind": "close" } }
+      ]
+    },
+    {
+      "text": "“The well. People dare it. I dared a second pint instead. Smarter. Also, the alley west of the plaza has a woman who does not want to be found by farms.”",
+      "choices": [
+        {
+          "label": "Ask about the well",
+          "action": { "kind": "message", "text": "“Down. Wet. Secrets. I have a mug. We are not the same.”" }
+        },
+        {
+          "label": "Ask about Winnifred",
+          "action": { "kind": "message", "text": "“I did not say a name. You said a name. That is on you.”" }
+        },
+        { "label": "Leave him to it", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

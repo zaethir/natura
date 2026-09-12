@@ -1,3 +1,4 @@
+import { resolveObjectSpriteId } from '../data/npcs/catalog'
 import { eventZone, type MapScreen, type WorldAsset } from '../data/world/types'
 import { EVENT_TYPE_TAGS } from './eventForms'
 import { TilePainter } from '../render/TilePainter'
@@ -7,6 +8,7 @@ export type EditorTool = 'paint' | 'sprite' | 'erase' | 'collision' | 'event' | 
 export interface MapCanvasView {
   showGrid: boolean
   showCollision: boolean
+  showRaised: boolean
   showEdges: boolean
   showEvents: boolean
 }
@@ -39,6 +41,7 @@ export class MapCanvas {
     this.view = {
       showGrid: true,
       showCollision: true,
+      showRaised: true,
       showEdges: true,
       showEvents: true,
       ...options.view,
@@ -108,9 +111,10 @@ export class MapCanvas {
     this.ctx.imageSmoothingEnabled = false
 
     this.painter.drawGround(this.map, scale)
-    this.painter.drawObjects(this.map, scale)
+    this.painter.drawObjects(this.map, scale, undefined, (object) => resolveObjectSpriteId(this.map, object))
 
     if (this.view.showCollision) this.drawCollision(scale)
+    if (this.view.showRaised) this.drawRaised(scale)
     if (this.view.showGrid) this.drawGrid(scale)
     if (this.view.showEvents) this.drawEvents(scale)
     if (this.view.showEdges) this.drawEdgeMarkers(scale)
@@ -177,6 +181,21 @@ export class MapCanvas {
         this.ctx.moveTo(px, py)
         this.ctx.lineTo(px + tilePx, py + tilePx)
         this.ctx.stroke()
+      }
+    }
+  }
+
+  private drawRaised(scale: number): void {
+    const tilePx = this.map.tileSize * scale
+
+    for (let y = 0; y < this.map.height; y++) {
+      for (let x = 0; x < this.map.width; x++) {
+        if (!this.map.raised?.[y]?.[x]) continue
+        const px = x * tilePx
+        const py = y * tilePx
+        this.ctx.strokeStyle = 'rgba(201, 168, 76, 0.85)'
+        this.ctx.lineWidth = 2
+        this.ctx.strokeRect(px + 2, py + 2, tilePx - 4, tilePx - 4)
       }
     }
   }

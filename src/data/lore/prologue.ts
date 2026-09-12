@@ -8,8 +8,30 @@ export const LANDING_STORAGE_KEY = 'rpg-natura-landed-from-prologue'
 export const CODEX_ID = 'exilus'
 export const CODEX_TITLE = 'The Origins of Exilus'
 
-/** Old crawl was ~10px/s; 40% faster. */
-export const SCROLL_PX_PER_SEC = 14
+/** 14px/s after the first speed-up, then +20%. */
+export const SCROLL_PX_PER_SEC = 16.8
+
+export type PrologueFxId = 'glitch' | 'burst' | 'rip' | 'flames'
+
+export const PROLOGUE_FX: Array<{
+  id: PrologueFxId
+  phrase: string
+  delayMs: number
+  durationMs: number
+}> = [
+  { id: 'glitch', phrase: 'benevolent entity', delayMs: 9400, durationMs: 1650 },
+  {
+    id: 'burst',
+    phrase: 'a new god being born from their conviction, the God of Light',
+    delayMs: 7280,
+    durationMs: 560,
+  },
+  { id: 'rip', phrase: 'was ripped apart.', delayMs: 7200, durationMs: 1400 },
+  { id: 'flames', phrase: 'a terrible war', delayMs: 5350, durationMs: 10_000 },
+]
+export const AUDIO_FADE_IN_DELAY_MS = 10_000
+export const AUDIO_FADE_IN_MS = 4_000
+export const AUDIO_FADE_OUT_DELAY_MS = 10_000
 export const AUDIO_FADE_MS = 8_000
 export const SKIP_FADE_MS = 400
 export const HINT_MS = 3_000
@@ -24,6 +46,12 @@ export const FIGURE_OPACITY = 0.38
 export const CLOSE_OUT_MS = 1_400
 
 export const PRELUDE_SRC = '/audio/prelude.wav'
+export const PROLOGUE_SFX: Record<PrologueFxId, string> = {
+  glitch: '/audio/glitch.mp3',
+  burst: '/audio/camera-flash.mp3',
+  rip: '/audio/paper-rip.mp3',
+  flames: '/audio/fire-whoosh.mp3',
+}
 export const EPILOGUE_LINE = 'Perhaps, that knowledge is yours to discover.'
 
 export interface ProloguePlate {

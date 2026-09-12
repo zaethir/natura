@@ -2,6 +2,10 @@ import { escapeHtml } from '../router'
 
 export interface DialogueOptions {
   title?: string
+  /** Line under the title, e.g. Registrar. */
+  subtitle?: string
+  /** Glyph in the talk portrait well. */
+  portrait?: string
   /** Blank lines split the body into paragraphs. */
   text: string
   /** Defaults to a single dismiss button. */
@@ -37,7 +41,27 @@ export function openDialogue(options: DialogueOptions): Promise<number> {
     overlay.className = 'dialogue-overlay'
     overlay.innerHTML = `
       <div class="dialogue-panel" role="dialog" aria-modal="true">
-        ${options.title ? `<h2 class="dialogue-title">${escapeHtml(options.title)}</h2>` : ''}
+        ${
+          options.portrait || options.title || options.subtitle
+            ? `<div class="dialogue-head">
+          ${
+            options.portrait
+              ? `<div class="dialogue-portrait">
+                  <span class="dialogue-portrait-glyph">${escapeHtml(options.portrait)}</span>
+                </div>`
+              : ''
+          }
+          ${
+            options.title || options.subtitle
+              ? `<div class="dialogue-heading">
+                  ${options.title ? `<h2 class="dialogue-title">${escapeHtml(options.title)}</h2>` : ''}
+                  ${options.subtitle ? `<p class="dialogue-subtitle">${escapeHtml(options.subtitle)}</p>` : ''}
+                </div>`
+              : ''
+          }
+        </div>`
+            : ''
+        }
         <div class="dialogue-body">${renderBody(options.text)}</div>
         ${options.warning ? `<p class="dialogue-warning">${escapeHtml(options.warning)}</p>` : ''}
         <div class="dialogue-choices">

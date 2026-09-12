@@ -30,3 +30,10 @@ export function isNight(ticks: number): boolean {
 export function canCampRest(_ticks = 0): boolean {
   return true
 }
+
+/** Inn / camp rest moves the clock one phase so time-of-day lines can change. */
+export function ticksAfterRest(current: number): number {
+  const span = Math.max(1, STEPS_PER_DAY)
+  const slot = span / DAY_PHASES.length
+  return Math.floor(Math.max(0, current) + slot)
+}

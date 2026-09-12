@@ -12,6 +12,7 @@ interface EditorPaths {
   itemsDir: string
   monstersDir: string
   shopsDir: string
+  npcsDir: string
   questsDir: string
   encountersDir: string
   assetsDir: string
@@ -27,6 +28,7 @@ function getPaths(root: string): EditorPaths {
     itemsDir: path.join(root, 'src', 'data', 'items', 'defs'),
     monstersDir: path.join(root, 'src', 'data', 'monsters', 'defs'),
     shopsDir: path.join(root, 'src', 'data', 'shops', 'defs'),
+    npcsDir: path.join(root, 'src', 'data', 'npcs', 'defs'),
     questsDir: path.join(root, 'src', 'data', 'quests', 'defs'),
     encountersDir: path.join(root, 'src', 'data', 'encounters', 'defs'),
     assetsDir: path.join(root, 'public', 'assets', 'world'),
@@ -202,6 +204,11 @@ export function editorPlugin(): Plugin {
         return
       }
 
+      if (req.method === 'GET' && pathname === `${EDITOR_PREFIX}/npcs`) {
+        sendJson(res, 200, { npcs: readJsonDefs(paths.npcsDir) })
+        return
+      }
+
       if (req.method === 'GET' && pathname === `${EDITOR_PREFIX}/quests`) {
         sendJson(res, 200, { quests: readJsonDefs(paths.questsDir) })
         return
@@ -335,6 +342,47 @@ export function editorPlugin(): Plugin {
         }
       }
 
+      const npcMatch = pathname.match(new RegExp(`^${EDITOR_PREFIX}/npc/([a-z][a-z0-9_]*)$`))
+      if (npcMatch) {
+        const npcId = sanitizeItemId(npcMatch[1])
+        if (!npcId) {
+          sendJson(res, 400, { ok: false, error: 'Invalid NPC id.' })
+          return
+        }
+        const npcPath = path.join(paths.npcsDir, `${npcId}.json`)
+
+        if (req.method === 'GET') {
+          if (!fs.existsSync(npcPath)) {
+            sendJson(res, 404, { ok: false, error: 'NPC not found.' })
+            return
+          }
+          sendJson(res, 200, JSON.parse(fs.readFileSync(npcPath, 'utf8')))
+          return
+        }
+
+        if (req.method === 'POST') {
+          const body = JSON.parse(await readBody(req)) as { id?: string }
+          if (!body || typeof body !== 'object' || Array.isArray(body)) {
+            sendJson(res, 400, { ok: false, error: 'NPC body must be a single object.' })
+            return
+          }
+          if (body.id && body.id !== npcId) {
+            sendJson(res, 400, { ok: false, error: 'NPC id must match the filename.' })
+            return
+          }
+          ensureDir(paths.npcsDir)
+          writeJsonFile(npcPath, { ...body, id: npcId })
+          sendJson(res, 200, { ok: true })
+          return
+        }
+
+        if (req.method === 'DELETE') {
+          if (fs.existsSync(npcPath)) fs.unlinkSync(npcPath)
+          sendJson(res, 200, { ok: true })
+          return
+        }
+      }
+
       const questMatch = pathname.match(new RegExp(`^${EDITOR_PREFIX}/quest/([a-z][a-z0-9_]*)$`))
       if (questMatch) {
         const questId = sanitizeItemId(questMatch[1])
@@ -433,6 +481,7 @@ export function editorPlugin(): Plugin {
       ensureDir(paths.itemsDir)
       ensureDir(paths.monstersDir)
       ensureDir(paths.shopsDir)
+      ensureDir(paths.npcsDir)
       ensureDir(paths.questsDir)
       ensureDir(paths.encountersDir)
       ensureDir(paths.assetsDir)

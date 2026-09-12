@@ -225,6 +225,13 @@
   white-space: nowrap;
 }
 
+.palette-glyph {
+  width: 1.5rem;
+  text-align: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
 .palette-solid {
   color: var(--danger);
   font-size: 0.6rem;
@@ -617,6 +624,13 @@
 
 .item-form-wide {
   grid-column: 1 / -1;
+}
+
+.npc-phase-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin-top: 0.4rem;
 }
 
 .item-glyph-row {

@@ -1,0 +1,16 @@
+{
+  "id": "inn_kitchen",
+  "name": "Inn Kitchen",
+  "merchantName": "Hildegarde Brewer",
+  "greeting": "Sit. Eat. The stew is honest even if the mattresses are not.",
+  "farewell": "Take bread for the road. The docks sell rumours, not meals.",
+  "buyMultiplier": 1,
+  "sellMultiplier": 0.5,
+  "allowBuy": true,
+  "allowSell": true,
+  "inventory": [
+    { "itemId": "trail_ration" },
+    { "itemId": "brook_chub", "stock": 8 },
+    { "itemId": "field_bandage", "stock": 4 }
+  ]
+}

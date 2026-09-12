@@ -1,0 +1,19 @@
+{
+  "id": "denarius_augustalis",
+  "name": "Denarius Augustalis",
+  "title": "Banker",
+  "portrait": "🤵",
+  "spriteId": "npc:banker",
+  "lines": [
+    {
+      "text": "“Deposits are a courtesy we do not yet extend to travelers. Look at the vaults. Do not touch the vaults. The difference is the entire profession.”",
+      "choices": [
+        {
+          "label": "Ask about arclight",
+          "action": { "kind": "message", "text": "“Not a stall coin. Do not try to spend it on bread. The vault would take it. The vault is not open.”" }
+        },
+        { "label": "Leave the counter", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

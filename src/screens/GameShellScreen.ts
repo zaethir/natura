@@ -96,6 +96,7 @@ export class GameShellScreen implements Screen {
                    <button type="button" class="btn btn-secondary btn-block" id="item-editor-btn">Item Editor (Dev)</button>
                    <button type="button" class="btn btn-secondary btn-block" id="monster-editor-btn">Monster Editor (Dev)</button>
                    <button type="button" class="btn btn-secondary btn-block" id="shop-editor-btn">Shop Editor (Dev)</button>
+                   <button type="button" class="btn btn-secondary btn-block" id="npc-editor-btn">NPC Editor (Dev)</button>
                    <button type="button" class="btn btn-secondary btn-block" id="quest-editor-btn">Quest Editor (Dev)</button>
                    <button type="button" class="btn btn-secondary btn-block" id="encounter-editor-btn">Encounter Editor (Dev)</button>
                  </div>`
@@ -136,6 +137,9 @@ export class GameShellScreen implements Screen {
     })
     container.querySelector('#shop-editor-btn')?.addEventListener('click', () => {
       navigate('admin-shop-editor')
+    })
+    container.querySelector('#npc-editor-btn')?.addEventListener('click', () => {
+      navigate('admin-npc-editor')
     })
     container.querySelector('#quest-editor-btn')?.addEventListener('click', () => {
       navigate('admin-quest-editor')

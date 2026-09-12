@@ -1,0 +1,11 @@
+{
+  "id": "kelp",
+  "name": "Kelp",
+  "description": "Really, really REALLY slimy. Yuck.",
+  "glyph": "🌿",
+  "rarity": "common",
+  "stack": 50,
+  "material": true,
+  "value": 1,
+  "healHp": 5
+}

@@ -1,4 +1,5 @@
 .prologue {
+  --fire-spread: 0;
   position: relative;
   height: 100vh;
   overflow: hidden;
@@ -152,4 +153,227 @@
 
 .prologue-black.is-on {
   opacity: 1;
+}
+
+.prologue-fx-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.prologue-fx-band {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  height: 8px;
+  opacity: 0;
+  background: var(--accent-gold);
+}
+
+.prologue-fx-band.is-1 {
+  background: var(--accent-moss);
+}
+
+.prologue-fx-band.is-2 {
+  background: var(--danger);
+}
+
+.prologue.is-fx-glitch .prologue-fx-band {
+  opacity: 0.55;
+}
+
+.prologue-fx-blink {
+  position: absolute;
+  inset: 0;
+  background: #f3ead0;
+  opacity: 0;
+}
+
+.prologue.is-fx-glitch .prologue-fx-blink {
+  animation: prologue-glitch-blink 1.65s steps(2) forwards;
+}
+
+.prologue.is-fx-glitch .prologue-stage {
+  animation: prologue-glitch-shake 0.08s steps(2) infinite;
+}
+
+.prologue.is-fx-glitch .prologue-still {
+  filter: contrast(1.35) saturate(1.4);
+}
+
+.prologue-fx-burst {
+  position: absolute;
+  inset: 0;
+  background: #f3ead0;
+  opacity: 0;
+}
+
+.prologue.is-fx-burst .prologue-fx-burst {
+  animation: prologue-burst 0.56s steps(4) forwards;
+}
+
+.prologue-fx-rip {
+  grid-area: 1 / 1;
+  display: grid;
+  width: min(92vw, calc((100vh - 40vh) * 16 / 9));
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prologue.is-fx-rip .prologue-fx-rip {
+  opacity: 1;
+}
+
+.prologue.is-fx-rip .prologue-still {
+  visibility: hidden;
+}
+
+.prologue-fx-rip-half {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.prologue-fx-rip-half.is-left {
+  clip-path: polygon(0 0, 52% 0, 46% 18%, 55% 38%, 44% 58%, 53% 78%, 48% 100%, 0 100%);
+}
+
+.prologue-fx-rip-half.is-right {
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 48% 100%, 53% 78%, 44% 58%, 55% 38%, 46% 18%);
+}
+
+.prologue.is-fx-rip .prologue-fx-rip-half.is-left {
+  animation: prologue-rip-left 1.4s steps(6) forwards;
+}
+
+.prologue.is-fx-rip .prologue-fx-rip-half.is-right {
+  animation: prologue-rip-right 1.4s steps(6) forwards;
+}
+
+.prologue-fx-flames {
+  grid-area: 1 / 1;
+  position: relative;
+  width: min(92vw, calc((100vh - 40vh) * 16 / 9));
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prologue.is-fx-flames .prologue-fx-flames {
+  opacity: 1;
+  clip-path: inset(
+    calc((1 - var(--fire-spread, 0)) * 88%)
+    calc((1 - var(--fire-spread, 0)) * 46%)
+    0
+    calc((1 - var(--fire-spread, 0)) * 46%)
+  );
+}
+
+.prologue.is-fx-flames .prologue-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #c45c5c;
+  opacity: calc(var(--fire-spread, 0) * 0.42);
+  pointer-events: none;
+}
+
+.prologue-fx-flame {
+  position: absolute;
+  bottom: 0;
+  width: 6px;
+  background: var(--danger);
+  animation-name: prologue-flame;
+  animation-timing-function: steps(6);
+  animation-iteration-count: infinite;
+}
+
+.prologue-fx-flame:nth-child(3n) {
+  width: 8px;
+  background: var(--accent-amber);
+}
+
+.prologue-fx-flame:nth-child(3n + 1) {
+  background: var(--accent-gold);
+}
+
+@keyframes prologue-glitch-blink {
+  0%,
+  12%,
+  28%,
+  44%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  18%,
+  36%,
+  52% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes prologue-glitch-shake {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-6px, 2px);
+  }
+  100% {
+    transform: translate(5px, -2px);
+  }
+}
+
+@keyframes prologue-burst {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes prologue-rip-left {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  40%,
+  55% {
+    transform: translate(-18%, -2%);
+  }
+}
+
+@keyframes prologue-rip-right {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  40%,
+  55% {
+    transform: translate(18%, 3%);
+  }
+}
+
+@keyframes prologue-flame {
+  0% {
+    transform: translateY(4px);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-70vh);
+    opacity: 0;
+  }
 }

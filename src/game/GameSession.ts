@@ -31,6 +31,8 @@ import {
   questStageReached,
   type QuestMutation,
 } from '../data/quests/progress'
+import { getNpc } from '../data/npcs/catalog'
+import { pickNpcLine, withShopChoice } from '../data/npcs/talk'
 import { getShop } from '../data/shops/catalog'
 import { performSkillCheck, SKILL_LABELS } from '../data/skills'
 import { applyXp, describeLevelGrowth, luckXp } from '../data/vitals'
@@ -43,7 +45,7 @@ import type { FightRecap, LogKind, LogWriter } from './log'
 import { getDefaultMapId, getGameMap } from './mapRegistry'
 import { FACING_VECTORS, WorldView, type Facing } from './WorldView'
 import { openShop } from '../ui/ShopModal'
-import { canCampRest } from './time'
+import { canCampRest, ticksAfterRest } from './time'
 import { actionForCode, isTypingTarget, loadBindings } from '../storage/keybindings'
 
 const MOVE_ACTIONS: Array<'north' | 'south' | 'west' | 'east'> = ['north', 'south', 'west', 'east']
@@ -251,6 +253,9 @@ export class GameSession {
       case 'shop':
         return this.openMerchant(event)
 
+      case 'npc':
+        return this.talkToNpc(event)
+
       case 'quest':
         return this.runQuest(event)
 
@@ -267,7 +272,41 @@ export class GameSession {
     }
   }
 
-  private async runChoiceAction(action: ChoiceAction): Promise<boolean> {
+  private async talkToNpc(event: Extract<MapEvent, { type: 'npc' }>): Promise<boolean> {
+    const npc = getNpc(event.npcId)
+    if (!npc) {
+      this.log('system', 'They are not here.')
+      return false
+    }
+    const character = getSessionAccount()?.character
+    if (!character) return false
+
+    let live = character
+    for (const questId of npc.questIds ?? [undefined]) {
+      const mutation = handleQuestTalk(live, npc.id, questId)
+      if (mutation) {
+        this.persistQuestMutation(mutation)
+        live = getSessionAccount()?.character ?? live
+      }
+    }
+
+    const latest = getSessionAccount()?.character ?? live
+    const line = pickNpcLine(npc, latest)
+    const choices = withShopChoice(npc, line.choices)
+    const picked = await this.talk({
+      title: npc.name,
+      subtitle: npc.title,
+      portrait: npc.portrait,
+      text: line.text,
+      choices: choices.map((choice) => choice.label),
+    })
+    const chosen = choices[picked]
+    if (!chosen) return false
+    this.log('examine', `You speak with ${npc.name}.`)
+    return this.runChoiceAction(chosen.action, npc.id)
+  }
+
+  private async runChoiceAction(action: ChoiceAction, talkId?: string): Promise<boolean> {
     switch (action.kind) {
       case 'close':
         return false
@@ -300,7 +339,7 @@ export class GameSession {
         })
       case 'quest':
         return this.runQuest({
-          id: 'choice-quest',
+          id: talkId ?? 'choice-quest',
           type: 'quest',
           x: this.x,
           y: this.y,
@@ -368,7 +407,11 @@ export class GameSession {
     if (setSpawn) this.setRespawn()
     const maxHp = character.stats.hp
     const maxSp = character.stats.sp
-    const latest = updateCharacter(this.accountId, { hp: maxHp, sp: maxSp })
+    const latest = updateCharacter(this.accountId, {
+      hp: maxHp,
+      sp: maxSp,
+      ticks: ticksAfterRest(character.ticks ?? 0),
+    })
     if (latest) this.onCharacterChange?.(latest)
     await this.talk({
       text: text ?? 'You sleep. When you wake, the ache is gone and this is where you will return.',
@@ -962,6 +1005,8 @@ function eventPrompt(event: MapEvent): string {
       return 'Fight'
     case 'shop':
       return 'Shop'
+    case 'npc':
+      return 'Talk'
     case 'quest':
       return 'Talk'
     case 'choice':

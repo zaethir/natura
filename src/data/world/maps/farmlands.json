@@ -15,8 +15,8 @@
       "blocked": false
     },
     "south": {
-      "mapId": null,
-      "blocked": true
+      "mapId": "renessa_outskirts",
+      "blocked": false
     },
     "east": {
       "mapId": null,

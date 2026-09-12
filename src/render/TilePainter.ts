@@ -17,6 +17,7 @@ export class TilePainter {
   private ctx: CanvasRenderingContext2D
   private assets: Map<string, WorldAsset>
   private imageCache = new Map<string, HTMLImageElement>()
+  private haloCanvas?: HTMLCanvasElement
 
   constructor(ctx: CanvasRenderingContext2D, assets: Map<string, WorldAsset>) {
     this.ctx = ctx
@@ -62,15 +63,153 @@ export class TilePainter {
     }
   }
 
-  drawObjects(map: MapScreen, scale: number, visible?: (object: MapScreen['objects'][number]) => boolean): void {
+  drawObjects(
+    map: MapScreen,
+    scale: number,
+    visible?: (object: MapScreen['objects'][number]) => boolean,
+    spriteId?: (object: MapScreen['objects'][number]) => string,
+  ): void {
     const tilePx = map.tileSize * scale
 
     for (const object of [...map.objects].sort((a, b) => a.layer - b.layer)) {
       if (visible && !visible(object)) continue
-      const asset = this.assets.get(object.assetId)
+      const assetId = spriteId?.(object) ?? object.assetId
+      const asset = this.assets.get(assetId)
       const overhang = asset ? Math.max(0, asset.height - map.tileSize) * scale : 0
-      this.drawAsset(object.assetId, object.x * tilePx, object.y * tilePx - overhang, scale, object.x, object.y)
+      this.drawAsset(assetId, object.x * tilePx, object.y * tilePx - overhang, scale, object.x, object.y)
     }
+  }
+
+  /**
+   * Soft coloured halo that follows the sprite's opaque pixels, plus an optional
+   * gold ring a few pixels outside the silhouette. Live view only.
+   */
+  drawSilhouetteHalo(
+    assetId: string,
+    px: number,
+    py: number,
+    scale: number,
+    tileX: number,
+    tileY: number,
+    halo: {
+      r: number
+      g: number
+      b: number
+      a: number
+      blur: number
+      outline?: { r: number; g: number; b: number; a: number; spread: number; blur: number }
+    },
+  ): void {
+    const asset = this.assets.get(assetId)
+    const w = (asset?.width ?? 32) * scale
+    const h = (asset?.height ?? 32) * scale
+    const blur = Math.max(1, halo.blur)
+    const spread = Math.max(0, halo.outline?.spread ?? 0)
+    const outlineBlur = Math.max(0, halo.outline?.blur ?? 0)
+    const pad = Math.ceil(Math.max(blur, outlineBlur) * 2 + spread) + 4
+    const bw = Math.ceil(w + pad * 2)
+    const bh = Math.ceil(h + pad * 2)
+    const buf = this.ensureHaloBuffer(bw, bh)
+    const bctx = buf.getContext('2d', { willReadFrequently: true })
+    if (!bctx) return
+
+    bctx.clearRect(0, 0, buf.width, buf.height)
+    const previous = this.ctx
+    this.ctx = bctx
+    this.drawAsset(assetId, pad, pad, scale, tileX, tileY)
+    this.ctx = previous
+
+    let pixels: ImageData
+    try {
+      pixels = bctx.getImageData(0, 0, bw, bh)
+    } catch {
+      this.ctx.save()
+      this.ctx.shadowColor = `rgba(${halo.r}, ${halo.g}, ${halo.b}, ${halo.a})`
+      this.ctx.shadowBlur = blur
+      this.drawAsset(assetId, px, py, scale, tileX, tileY)
+      this.ctx.restore()
+      return
+    }
+
+    const data = pixels.data
+    const count = bw * bh
+    const opaque = new Uint8Array(count)
+    for (let i = 0; i < count; i++) {
+      opaque[i] = data[i * 4 + 3] >= 28 ? 1 : 0
+    }
+
+    for (let i = 0; i < count; i++) {
+      const p = i * 4
+      if (!opaque[i]) {
+        data[p + 3] = 0
+        continue
+      }
+      data[p] = halo.r
+      data[p + 1] = halo.g
+      data[p + 2] = halo.b
+      data[p + 3] = 255
+    }
+    bctx.putImageData(pixels, 0, 0)
+
+    this.ctx.save()
+    this.ctx.imageSmoothingEnabled = true
+    this.ctx.filter = `blur(${blur}px)`
+    this.ctx.globalAlpha = halo.a
+    this.ctx.drawImage(buf, 0, 0, bw, bh, px - pad, py - pad, bw, bh)
+    this.ctx.restore()
+
+    const outline = halo.outline
+    if (!outline || spread < 1) return
+
+    const radius = Math.max(1, Math.round(spread))
+    const radiusSq = radius * radius
+    for (let y = 0; y < bh; y++) {
+      for (let x = 0; x < bw; x++) {
+        const i = y * bw + x
+        const p = i * 4
+        if (opaque[i]) {
+          data[p + 3] = 0
+          continue
+        }
+        let near = false
+        for (let dy = -radius; dy <= radius && !near; dy++) {
+          const ny = y + dy
+          if (ny < 0 || ny >= bh) continue
+          for (let dx = -radius; dx <= radius; dx++) {
+            if (dx * dx + dy * dy > radiusSq) continue
+            const nx = x + dx
+            if (nx < 0 || nx >= bw) continue
+            if (opaque[ny * bw + nx]) {
+              near = true
+              break
+            }
+          }
+        }
+        if (!near) {
+          data[p + 3] = 0
+          continue
+        }
+        data[p] = outline.r
+        data[p + 1] = outline.g
+        data[p + 2] = outline.b
+        data[p + 3] = 255
+      }
+    }
+    bctx.putImageData(pixels, 0, 0)
+
+    this.ctx.save()
+    this.ctx.imageSmoothingEnabled = true
+    this.ctx.filter = `blur(${Math.max(0.6, outlineBlur)}px)`
+    this.ctx.globalAlpha = outline.a
+    this.ctx.drawImage(buf, 0, 0, bw, bh, px - pad, py - pad, bw, bh)
+    this.ctx.restore()
+  }
+
+  private ensureHaloBuffer(width: number, height: number): HTMLCanvasElement {
+    if (!this.haloCanvas) this.haloCanvas = document.createElement('canvas')
+    if (this.haloCanvas.width < width) this.haloCanvas.width = width
+    if (this.haloCanvas.height < height) this.haloCanvas.height = height
+    return this.haloCanvas
   }
 
   drawAsset(assetId: string, px: number, py: number, scale: number, tileX = 0, tileY = 0): void {
@@ -196,6 +335,67 @@ export class TilePainter {
           const offset = hash2(tileX, tileY, row + 11) * (w / 2)
           this.ctx.fillRect(px + offset, y, w / 2.5, unit)
         }
+        break
+      }
+      case 'planks': {
+        const boards = 4
+        for (let row = 0; row < boards; row++) {
+          const y = py + ((row + 0.5) * h) / boards
+          this.ctx.fillRect(px, y, w, Math.max(1, unit * 0.7))
+          const seam = hash2(tileX, tileY, row + 21) * (w * 0.6) + w * 0.15
+          this.ctx.fillRect(px + seam, py + (row * h) / boards, unit, h / boards)
+        }
+        break
+      }
+      case 'tiles': {
+        this.ctx.strokeRect(px + unit, py + unit, w / 2 - unit * 1.5, h / 2 - unit * 1.5)
+        this.ctx.strokeRect(px + w / 2 + unit * 0.5, py + unit, w / 2 - unit * 1.5, h / 2 - unit * 1.5)
+        this.ctx.strokeRect(px + unit, py + h / 2 + unit * 0.5, w / 2 - unit * 1.5, h / 2 - unit * 1.5)
+        this.ctx.strokeRect(
+          px + w / 2 + unit * 0.5,
+          py + h / 2 + unit * 0.5,
+          w / 2 - unit * 1.5,
+          h / 2 - unit * 1.5,
+        )
+        break
+      }
+      case 'bricks': {
+        const rows = 4
+        const brickH = h / rows
+        for (let row = 0; row < rows; row++) {
+          const offset = row % 2 === 0 ? 0 : w / 4
+          const y = py + row * brickH
+          this.ctx.fillRect(px, y, w, unit * 0.6)
+          for (let col = 0; col < 3; col++) {
+            const x = px + ((col * w) / 2 + offset) % w
+            this.ctx.fillRect(x, y, unit * 0.6, brickH)
+          }
+        }
+        break
+      }
+      case 'carpet': {
+        this.ctx.strokeRect(px + 2 * unit, py + 2 * unit, w - 4 * unit, h - 4 * unit)
+        this.ctx.fillRect(px + w / 2 - unit, py + 3 * unit, 2 * unit, h - 6 * unit)
+        this.ctx.fillRect(px + 3 * unit, py + h / 2 - unit, w - 6 * unit, 2 * unit)
+        break
+      }
+      case 'shells': {
+        for (let i = 0; i < 5; i++) {
+          const rx = hash2(tileX, tileY, i + 40) * (w - 5 * unit)
+          const ry = hash2(tileX, tileY, i + 61) * (h - 4 * unit)
+          this.ctx.beginPath()
+          this.ctx.ellipse(px + rx + 2 * unit, py + ry + 2 * unit, 2.2 * unit, 1.4 * unit, 0, 0, Math.PI * 2)
+          this.ctx.stroke()
+        }
+        break
+      }
+      case 'books': {
+        for (let i = 0; i < 5; i++) {
+          const x = px + (i + 0.35) * (w / 5)
+          const bh = h * (0.45 + hash2(tileX, tileY, i + 8) * 0.4)
+          this.ctx.fillRect(x, py + h - bh - unit, 2.2 * unit, bh)
+        }
+        this.ctx.fillRect(px, py + h - unit * 1.4, w, unit * 1.4)
         break
       }
     }

@@ -1,0 +1,23 @@
+{
+  "id": "greta_mansell",
+  "name": "Greta Mansell",
+  "title": "Smith",
+  "portrait": "🧑‍🏭",
+  "spriteId": "npc:smith",
+  "shopId": "tongs_and_hammer",
+  "lines": [
+    {
+      "phases": ["night"],
+      "text": "The forge is banked. Greta Mansell still does not look up. “Iron keeps. You can wait, or you can buy what is already honest.”",
+      "choices": [
+        { "label": "Leave the smithy", "action": { "kind": "close" } }
+      ]
+    },
+    {
+      "text": "Greta Mansell does not look up from the iron. You are expected to know why.",
+      "choices": [
+        { "label": "Leave the smithy", "action": { "kind": "close" } }
+      ]
+    }
+  ]
+}

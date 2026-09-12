@@ -1,5 +1,8 @@
 import {
   AUDIO_FADE_MS,
+  AUDIO_FADE_IN_DELAY_MS,
+  AUDIO_FADE_IN_MS,
+  AUDIO_FADE_OUT_DELAY_MS,
   CLOSE_OUT_MS,
   CROSSFADE_MS,
   EPILOGUE_LINE,
@@ -15,10 +18,13 @@ import {
   LINE_HOLD_MS,
   POST_FADE_HOLD_MS,
   PRELUDE_SRC,
+  PROLOGUE_FX,
   PROLOGUE_PLATES,
+  PROLOGUE_SFX,
   SCROLL_PX_PER_SEC,
   SKIP_FADE_MS,
   SKIP_HOLD_MS,
+  type PrologueFxId,
 } from '../data/lore/prologue'
 import { escapeHtml, navigate } from '../router'
 import { getSessionAccount, updateCharacter } from '../storage/auth'
@@ -41,6 +47,11 @@ export class PrologueScreen implements Screen {
   private exiting = false
   private playing = false
   private dead = false
+  private musicOutElapsed = 0
+  private readonly fxArmedAt = new Map<PrologueFxId, number>()
+  private readonly fxUntil = new Map<PrologueFxId, number>()
+  private readonly fxDone = new Set<PrologueFxId>()
+  private readonly sfx = new Map<PrologueFxId, HTMLAudioElement>()
   private readonly onKeyDown = (event: KeyboardEvent) => this.handleKeyDown(event)
   private readonly onKeyUp = (event: KeyboardEvent) => this.handleKeyUp(event)
 
@@ -58,6 +69,11 @@ export class PrologueScreen implements Screen {
             (plate) =>
               `<img class="prologue-still" data-plate="${plate.id}" src="${plate.src}" alt="" draggable="false" />`,
           ).join('')}
+          <div class="prologue-fx-rip" aria-hidden="true">
+            <img class="prologue-fx-rip-half is-left" alt="" draggable="false" />
+            <img class="prologue-fx-rip-half is-right" alt="" draggable="false" />
+          </div>
+          <div class="prologue-fx-flames" aria-hidden="true">${flameBits()}</div>
           <p class="prologue-paused" hidden>Paused</p>
         </div>
         <div class="prologue-bar is-top"></div>
@@ -66,7 +82,7 @@ export class PrologueScreen implements Screen {
             ${PROLOGUE_PLATES.map(
               (plate, index) => `
                 <section class="prologue-stanza" data-stanza="${index}">
-                  ${plate.paragraphs.map((para) => `<p class="prologue-body">${escapeHtml(para)}</p>`).join('')}
+                  ${plate.paragraphs.map((para) => `<p class="prologue-body">${decorateCrawl(para)}</p>`).join('')}
                 </section>
               `,
             ).join('')}
@@ -78,6 +94,11 @@ export class PrologueScreen implements Screen {
         </div>
         <p class="prologue-hint is-gone">Space  pause &nbsp;·&nbsp; S  rush &nbsp;·&nbsp; Esc  skip</p>
         <p class="prologue-begin">Space to begin</p>
+        <div class="prologue-fx-screen" aria-hidden="true">
+          <div class="prologue-fx-burst"></div>
+          <div class="prologue-fx-blink"></div>
+          ${glitchBands()}
+        </div>
         <div class="prologue-black"></div>
       </div>
     `
@@ -94,6 +115,7 @@ export class PrologueScreen implements Screen {
 
     this.lastTs = performance.now()
     this.raf = requestAnimationFrame((ts) => this.tick(ts))
+    this.loadSfx()
     void this.tryStart()
   }
 
@@ -107,6 +129,7 @@ export class PrologueScreen implements Screen {
       this.audio.src = ''
       this.audio = null
     }
+    this.stopSfx(true)
     this.root = null
   }
 
@@ -114,8 +137,12 @@ export class PrologueScreen implements Screen {
     if (this.dead || this.playing) return
     try {
       await this.audio?.play()
-      if (this.dead) return
+      if (this.dead || !this.audio) return
+      this.audio.pause()
+      this.audio.currentTime = 0
+      this.audio.volume = 0
       this.playing = true
+      await this.unlockSfx()
     } catch {
       /* browsers may block autoplay; Space starts the crawl */
     }
@@ -130,6 +157,9 @@ export class PrologueScreen implements Screen {
     if (this.playing && !this.paused && !this.exiting) {
       this.elapsed += dt * rate
       this.advance(dt * rate)
+      if (this.phase === 'fade-black' || this.phase === 'line' || this.phase === 'figure' || this.phase === 'out') {
+        this.musicOutElapsed += dt * rate
+      }
     }
 
     this.paint()
@@ -239,6 +269,7 @@ export class PrologueScreen implements Screen {
     this.setHidden('.prologue-begin', this.playing || this.exiting)
 
     this.paintAudio()
+    this.paintFx()
   }
 
   private stillOpacity(index: number, fade: number): number {
@@ -256,16 +287,146 @@ export class PrologueScreen implements Screen {
     return 0
   }
 
+  private paintFx(): void {
+    const root = this.root
+    if (!root) return
+    const well = root.querySelector<HTMLElement>('.prologue-bar.is-bottom')
+    if (!well) return
+
+    for (const fx of PROLOGUE_FX) {
+      const until = this.fxUntil.get(fx.id)
+      if (until !== undefined && this.elapsed >= until) {
+        this.fxUntil.delete(fx.id)
+        root.classList.remove(`is-fx-${fx.id}`)
+      }
+      if (fx.id === 'flames' && this.fxUntil.has('flames')) {
+        const spec = PROLOGUE_FX.find((row) => row.id === 'flames')
+        const until = this.fxUntil.get('flames') ?? 0
+        const start = until - (spec?.durationMs ?? 1)
+        const spread = Math.min(1, Math.max(0, (this.elapsed - start) / (spec?.durationMs ?? 1)))
+        root.style.setProperty('--fire-spread', spread.toFixed(3))
+      }
+      if (fx.id === 'glitch' && this.fxUntil.has('glitch') && Math.random() < 0.4) {
+        this.scatterGlitch()
+      }
+      if (this.fxDone.has(fx.id) || this.phase !== 'scroll') continue
+
+      const span = root.querySelector<HTMLElement>(`[data-fx="${fx.id}"]`)
+      if (span && overlaps(span, well) && !this.fxArmedAt.has(fx.id)) {
+        this.fxArmedAt.set(fx.id, this.elapsed)
+      }
+      const armed = this.fxArmedAt.get(fx.id)
+      if (armed === undefined || this.elapsed - armed < fx.delayMs) continue
+
+      this.fireFx(fx.id, fx.durationMs)
+    }
+  }
+
+  private fireFx(id: PrologueFxId, durationMs: number): void {
+    const root = this.root
+    if (!root) return
+    this.fxDone.add(id)
+    this.fxUntil.set(id, this.elapsed + durationMs)
+    root.classList.add(`is-fx-${id}`)
+
+    if (id === 'glitch') this.scatterGlitch()
+    this.playSfx(id)
+    if (id === 'rip') {
+      const src = PROLOGUE_PLATES[this.plate]?.src ?? ''
+      root.querySelectorAll<HTMLImageElement>('.prologue-fx-rip-half').forEach((img) => {
+        img.src = src
+      })
+    }
+  }
+
+  private scatterGlitch(): void {
+    this.root?.querySelectorAll<HTMLElement>('.prologue-fx-band').forEach((band) => {
+      band.style.top = `${Math.floor(Math.random() * 92)}%`
+      band.style.height = `${4 + Math.floor(Math.random() * 18)}px`
+      band.style.transform = `translateX(${(Math.random() * 2 - 1) * 28}px)`
+    })
+  }
+
+  private loadSfx(): void {
+    for (const id of Object.keys(PROLOGUE_SFX) as PrologueFxId[]) {
+      const clip = new Audio(PROLOGUE_SFX[id])
+      clip.preload = 'auto'
+      clip.volume = 0.85
+      this.sfx.set(id, clip)
+    }
+  }
+
+  private async unlockSfx(): Promise<void> {
+    for (const clip of this.sfx.values()) {
+      const volume = clip.volume
+      clip.volume = 0
+      try {
+        await clip.play()
+        clip.pause()
+        clip.currentTime = 0
+      } catch {
+        /* wait for a later gesture */
+      }
+      clip.volume = volume
+    }
+  }
+
+  private playSfx(id: PrologueFxId): void {
+    const clip = this.sfx.get(id)
+    if (!clip || this.paused) return
+    clip.currentTime = 0
+    clip.playbackRate = 1
+    void clip.play().catch(() => undefined)
+  }
+
+  private pauseSfx(): void {
+    this.sfx.forEach((clip) => {
+      if (!clip.paused) clip.pause()
+    })
+  }
+
+  private resumeSfx(): void {
+    this.sfx.forEach((clip) => {
+      if (clip.currentTime > 0 && clip.currentTime < (clip.duration || Infinity) && clip.paused) {
+        void clip.play().catch(() => undefined)
+      }
+    })
+  }
+
+  private stopSfx(clear: boolean): void {
+    this.sfx.forEach((clip) => {
+      clip.pause()
+      clip.currentTime = 0
+      if (clear) clip.src = ''
+    })
+    if (clear) this.sfx.clear()
+  }
+
   private paintAudio(): void {
     if (!this.audio || !this.playing || this.exiting) return
     this.audio.playbackRate = this.paused ? this.audio.playbackRate : this.rushing ? 3 : 1
-    const duration = this.audio.duration
-    if (Number.isFinite(duration) && duration > 0) {
-      const remain = (duration - this.audio.currentTime) * 1000
-      const wavFade = remain <= AUDIO_FADE_MS ? Math.max(0, remain / AUDIO_FADE_MS) : 1
-      const closeFade = this.phase === 'out' ? 1 - Math.min(1, this.phaseT / CLOSE_OUT_MS) : 1
-      this.audio.volume = Math.max(0, Math.min(wavFade, closeFade))
+
+    if (this.elapsed < AUDIO_FADE_IN_DELAY_MS) {
+      this.audio.volume = 0
+      if (!this.audio.paused) this.audio.pause()
+      return
     }
+
+    if (this.audio.paused && !this.paused) {
+      this.audio.volume = 0
+      void this.audio.play().catch(() => undefined)
+    }
+
+    let volume = 1
+    if (this.elapsed < AUDIO_FADE_IN_DELAY_MS + AUDIO_FADE_IN_MS) {
+      volume = (this.elapsed - AUDIO_FADE_IN_DELAY_MS) / AUDIO_FADE_IN_MS
+    }
+
+    if (this.musicOutElapsed > AUDIO_FADE_OUT_DELAY_MS) {
+      volume *= 1 - Math.min(1, (this.musicOutElapsed - AUDIO_FADE_OUT_DELAY_MS) / AUDIO_FADE_MS)
+    }
+
+    this.audio.volume = Math.max(0, Math.min(1, volume))
   }
 
   private wellHeight(): number {
@@ -318,15 +479,22 @@ export class PrologueScreen implements Screen {
   private togglePause(): void {
     if (!this.playing || this.exiting) return
     this.paused = !this.paused
-    if (!this.audio) return
-    if (this.paused) this.audio.pause()
-    else void this.audio.play().catch(() => undefined)
+    if (this.paused) {
+      this.audio?.pause()
+      this.pauseSfx()
+      return
+    }
+    if (this.audio && this.elapsed >= AUDIO_FADE_IN_DELAY_MS) {
+      void this.audio.play().catch(() => undefined)
+    }
+    this.resumeSfx()
   }
 
   private async finish(skipped: boolean): Promise<void> {
     if (this.exiting || this.dead) return
     this.exiting = true
     this.rushing = false
+    this.stopSfx(false)
     this.root?.querySelector('.prologue-black')?.classList.add('is-on')
 
     const fade = skipped ? SKIP_FADE_MS : 280
@@ -369,4 +537,41 @@ function savePrologueFlags(): void {
 
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms))
+}
+
+function decorateCrawl(text: string): string {
+  const hits = PROLOGUE_FX.map((fx) => ({ fx, index: text.indexOf(fx.phrase) }))
+    .filter((hit) => hit.index >= 0)
+    .sort((a, b) => a.index - b.index)
+  if (!hits.length) return escapeHtml(text)
+
+  let cursor = 0
+  let html = ''
+  for (const hit of hits) {
+    if (hit.index < cursor) continue
+    html += escapeHtml(text.slice(cursor, hit.index))
+    html += `<span data-fx="${hit.fx.id}">${escapeHtml(hit.fx.phrase)}</span>`
+    cursor = hit.index + hit.fx.phrase.length
+  }
+  return html + escapeHtml(text.slice(cursor))
+}
+
+function overlaps(span: HTMLElement, well: HTMLElement): boolean {
+  const a = span.getBoundingClientRect()
+  const b = well.getBoundingClientRect()
+  return a.bottom > b.top + 4 && a.top < b.bottom - 4 && a.width > 0 && a.height > 0
+}
+
+function glitchBands(): string {
+  return Array.from({ length: 10 }, (_, i) => `<div class="prologue-fx-band is-${i % 3}"></div>`).join('')
+}
+
+function flameBits(): string {
+  return Array.from({ length: 40 }, (_, i) => {
+    const left = 2 + ((i * 13) % 96)
+    const delay = (i * 180) % 7000
+    const tall = 16 + (i % 7) * 8
+    const rise = 2.2 + (i % 5) * 0.35
+    return `<span class="prologue-fx-flame" style="left:${left}%;animation-delay:${delay}ms;animation-duration:${rise}s;height:${tall}px"></span>`
+  }).join('')
 }

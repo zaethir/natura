@@ -11,6 +11,8 @@ import { forgetMonster, listMonsters, rememberMonster } from '../data/monsters/c
 import { normalizeMonster, serializeMonster, type MonsterDef } from '../data/monsters/types'
 import { forgetQuest, listQuests, rememberQuest } from '../data/quests/catalog'
 import { normalizeQuest, serializeQuest, type QuestDef } from '../data/quests/types'
+import { forgetNpc, listNpcs, rememberNpc } from '../data/npcs/catalog'
+import { normalizeNpc, serializeNpc, type NpcDef } from '../data/npcs/types'
 import { forgetShop, listShops, rememberShop } from '../data/shops/catalog'
 import { normalizeShop, serializeShop, type ShopDef } from '../data/shops/types'
 import { normalizeMap, type MapScreen, type WorldAsset, type WorldManifest } from '../data/world/types'
@@ -240,6 +242,39 @@ export async function saveShop(shop: ShopDef): Promise<ShopDef> {
 export async function deleteShop(shopId: string): Promise<void> {
   await editorFetch(`/shop/${shopId}`, { method: 'DELETE' })
   forgetShop(shopId)
+}
+
+export async function loadNpcs(): Promise<NpcDef[]> {
+  if (!isDevEnvironment()) return listNpcs()
+  try {
+    const result = await editorFetch<{ npcs: unknown[] }>('/npcs')
+    return result.npcs
+      .flatMap((raw) => {
+        try {
+          return [normalizeNpc(raw)]
+        } catch {
+          return []
+        }
+      })
+      .sort((a, b) => a.name.localeCompare(b.name))
+  } catch {
+    return listNpcs()
+  }
+}
+
+export async function saveNpc(npc: NpcDef): Promise<NpcDef> {
+  const normalized = serializeNpc(npc)
+  await editorFetch(`/npc/${normalized.id}`, {
+    method: 'POST',
+    body: JSON.stringify(normalized),
+  })
+  rememberNpc(normalized)
+  return normalized
+}
+
+export async function deleteNpc(npcId: string): Promise<void> {
+  await editorFetch(`/npc/${npcId}`, { method: 'DELETE' })
+  forgetNpc(npcId)
 }
 
 export async function loadQuests(): Promise<QuestDef[]> {

@@ -1,0 +1,30 @@
+{
+  "id": "thirteen",
+  "title": "Thirteen",
+  "giver": "Hooded Old Man",
+  "summary": "",
+  "track": "main",
+  "autoAccept": true,
+  "stages": [
+    {
+      "id": "accepted",
+      "label": "Speak with the giver",
+      "logText": "Find the Old Man you saw on the docks, he's waiting for you. You can just tell...somehow.",
+      "objective": {
+        "kind": "talk",
+        "targetId": "old_man",
+        "count": 1
+      },
+      "reward": {
+        "xp": 20,
+        "copper": 10,
+        "items": [
+          {
+            "itemId": "idol",
+            "qty": 1
+          }
+        ]
+      }
+    }
+  ]
+}

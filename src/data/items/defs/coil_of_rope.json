@@ -1,0 +1,10 @@
+{
+  "id": "coil_of_rope",
+  "name": "Coil of Rope",
+  "description": "Tarred hemp. Useful, until it is the thing you trip on.",
+  "glyph": "🪢",
+  "rarity": "common",
+  "stack": 20,
+  "material": true,
+  "value": 6
+}

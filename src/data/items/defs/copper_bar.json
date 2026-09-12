@@ -1,0 +1,10 @@
+{
+  "id": "copper_bar",
+  "name": "Copper Bar",
+  "description": "Raw stock for nails, fittings, and anything Greta has not yet shouted at.",
+  "glyph": "🟧",
+  "rarity": "common",
+  "stack": 50,
+  "material": true,
+  "value": 8
+}

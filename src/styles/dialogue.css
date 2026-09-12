@@ -26,11 +26,50 @@
 }
 
 .dialogue-title {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.15rem;
   font-size: 1rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-gold, #c9a84c);
+}
+
+.dialogue-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.dialogue-heading {
+  min-width: 0;
+}
+
+.dialogue-subtitle {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--text-muted, #b7a78c);
+}
+
+.dialogue-portrait {
+  width: 56px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  background: var(--panel-well, #101a13);
+  border: 1px solid var(--frame-rule, #7d6930);
+}
+
+.dialogue-portrait-glyph {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: #080c09;
+  border: 1px solid var(--rule, #2f4a37);
 }
 
 .dialogue-body p {
